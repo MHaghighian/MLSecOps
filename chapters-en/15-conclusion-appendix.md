@@ -566,7 +566,7 @@ This appendix maps key claims in the guide to verifiable references:
 | `SILENT SABOTAGE / ClearML` | HiddenLayer Research; https://hiddenlayer.com/research/silent-sabotage/ ; https://www.hiddenlayer.com/innovation-hub (CVE-2024-24590) |
 | `PoisonGPT` supply-chain demo | Mithril Security, *PoisonGPT* (2023); https://blog.mithrilsecurity.io/ · https://github.com/mithril-security |
 | Agent API key exposure pattern | Design anti-pattern (illustrative); see Chapter 13 |
-| 22 MLOps security controls | OpenSSF *MLSecOps Whitepaper* (2025) |
+| 9-stage MLOps lifecycle & control themes | OpenSSF *Visualizing Secure MLOps* Whitepaper (2025) |
 | Shadow AI (Samsung pattern) | Ch.13 case study; CTAIO / Proofpoint shadow-AI references in Ch.11 |
 | MCP security lab | Ch.13 MCP red team lab; OWASP MCP Top 10 (2025); `mcps-audit`, Agent Scan |
 | BentoML / LangChain deserialization RCE | CVE-2025-27520 (BentoML, GHSA-33xw-247w-6hmc); CVE-2025-68664 (LangChain core, GHSA-c67j-w6g6-q2cm) |
