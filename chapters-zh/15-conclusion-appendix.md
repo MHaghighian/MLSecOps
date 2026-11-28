@@ -459,7 +459,7 @@
 - OWASP (2025). *Top 10 for LLM Applications (2025)*. https://owasp.org/www-project-top-10-for-large-language-model-applications/
 - OWASP. *Top 10 for Agentic Applications* / *Agentic Security Initiative*.
 - OWASP. *Machine Learning Security Top 10*（`draft` 状态）。
-- OWASP. *LLM Verification Standard (LLMSVS)* 与 *AI Security Verification Standard (AISVS)*。https://github.com/OWASP/AISVS
+- OWASP. *LLM Verification Standard (LLMSVS)* 与 *AI Security Verification Standard (AISVS)*（`v1.01`、`1.02-dev` 及 `Appendix C: AI for Code Generation`）。https://github.com/OWASP/AISVS
 - OWASP. *Non-Human Identities Top 10 (2025)*. https://owasp.org/projects/non-human-identities-top-10
 - OWASP. *MCP Top 10* (2025). https://owasp.org/www-project-mcp-top-10/
 - OWASP Cheat Sheet Series. *MCP Security*. https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
@@ -621,7 +621,7 @@ AI 安全无法通过单一工具、一条安全提示词或一次简单测试�
 2. **明确分离：** 将证据生成步骤与**阻断式发布决策**（`CP 4、7、8`；`CP 7` 在成熟度 2 级及以上为阻断式）以及绑定至已批准 CP 8 摘要的强约束 **CP 9 完整性/准入检查点**清晰区分。
 3. **机器可读的 `Evidence Pack`**（[`schemas/`](../schemas/zh/README.md)）：完整封装于 `in-toto` v1 证明信封（[`schemas/mlsecops-attestation.v1.schema.json`](../schemas/mlsecops-attestation.v1.schema.json)）中，并配套可执行的 **OPA/Conftest 准入控制示例**（[`policies/`](../policies/zh/README.md)）。
 4. **`Secure-by-Design` 蓝图**（[附录 E.7](17-appendix-e-implementation-reference.md#e7-安全设计实践示例)）与分布式集群参考卡（`E.1.8`），端到端打通威胁建模、运行时遏制、SOC 与治理体系。
-5. **可执行的一致性规范与受控评估：** 形式化的 `MLS-*` 一致性配置（1–3 级），配套条款级 `OWASP AISVS v1.0 (C1–C12)`、`CSA MAESTRO` 七层模型、`MITRE ATLAS`、`ISO/IEC 42001` 与 `NIST AI RMF` 桥接映射表（[`references/STANDARDS-ALIGNMENT.md`](../references/zh/STANDARDS-ALIGNMENT.md)）以及可复现的受控基准测试（[`references/EVALUATION-BENCHMARK.md`](../references/zh/EVALUATION-BENCHMARK.md)）。
+5. **可执行的一致性规范与受控评估：** 形式化的 `MLS-*` 一致性配置（1–3 级），配套条款级 `OWASP AISVS v1.01 & 1.02-dev (C1–C12 + Appendix C)`、`CSA MAESTRO` 七层模型、`MITRE ATLAS`、`ISO/IEC 42001` 与 `NIST AI RMF` 桥接映射表（[`references/STANDARDS-ALIGNMENT.md`](../references/zh/STANDARDS-ALIGNMENT.md)）以及可复现的受控基准测试（[`references/EVALUATION-BENCHMARK.md`](../references/zh/EVALUATION-BENCHMARK.md)）。
 
 计划在生产环境中落地的团队应结合使用[附录 E：实施参考](17-appendix-e-implementation-reference.md)（架构卡、决策矩阵、模板、应急剧本、主控制矩阵及完整实战架构示例）。
 

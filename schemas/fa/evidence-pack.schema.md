@@ -17,13 +17,13 @@
 | `cryptographicProvenance` | بله | `cp9_checkpointVerified` (`boolean`)، `signatureMethod` (`minLength: 1`)، `teeAttestationProvider` اختیاری، `mcpSchemaHashes` اختیاری (`serverName -> 64-hex SHA-256`) |
 | `conformanceProfile` | اختیاری | `profileVersion`، `targetLevel` (`1` / `2` / `3`)، آرایه `controlIds[]` منطبق با `^MLS-(?:CP\|SC\|DT\|AG\|RT\|TR)-[0-9]{2}$` |
 | `components` | اختیاری | آرایه BOM (`name`، `type`، `hashes[]`، `properties[]` مانند `aisbom:unreadable`) |
-| `modelArtifact` | شرطی | الزامی مگر آنکه `systemScope == "Managed-API"`؛ `sha256Digest` (`sha256:<64-hex>`) |
+| `modelArtifact` | شرطی | الزامی مگر آنکه `systemScope == "Managed-API"`؛ `sha256Digest` (`sha256:<64-hex>`)، فیلد اختیاری `quantizationReEvaluated` (`AISVS C3.2.2`) |
 | `managedApiConfig` | شرطی | الزامی هنگام `systemScope == "Managed-API"`؛ `configSnapshotHash` (`sha256:<64-hex>`)، `provider`، `deploymentId`، `region`، `apiVersion` |
-| `dataProvenance` | اختیاری | `datasetVersion`، `lineageUri`، `piiScanResult` (`PASS`/`FAIL`)، `vectorIndexVersionHash`، `backupRevocationVerified` |
+| `dataProvenance` | اختیاری | `datasetVersion`، `lineageUri`، `piiScanResult` (`PASS`/`FAIL`)، `vectorIndexVersionHash`، `backupRevocationVerified`، `metadataTagsImmutable` (`C8.1.2`)، `embeddingAnomalyQuarantineActive` (`C8.2.2`) |
 | `localRunnerConfig` | اختیاری | فیلدهای پیوست `E.1.7` (`modelOciDigest`، `modelRegistry`، `engineVersion`، `tcpHostExposed`، `networkIsolated`) |
-| `trainingClusterConfig` | شرطی | الزامی هنگام `systemScope == "Pretraining-Distributed"` (`E.1.8`)؛ `topology` (`DDP`/`FSDP`/`Zero-3`/`RLHF-PPO`/`DPO`/`Hybrid`)، `collectiveNetworkIsolated`، `workerAttestationVerified`، `checkpointSignedAndDigestBound`، `preferenceDataProvenanceVerified`، `gradientClippingActive`، `intermediateStageValidated`، `dpTrainingApplied` |
-| `inferenceConfig` | اختیاری | `crossModelKvCacheReuse`، `kvAlignmentControlActive`، `tenantKvPartitioned` |
-| `runtimeAgentConfig` | شرطی | الزامی هنگام `systemScope == "Agentic-MCP"` (نیازمند `killSwitchEnabled`، `scopedCredentialsRequired`)؛ همچنین شامل نوع‌دهی `intentGateEnabled`، `memoryStoreEnabled`، `memoryProvenanceVerified`، `delegationDepthMax` (`0..10`)، `samplingEnabled`، `samplingBudgetCapped` و `mcpTools[]` (`serverName`، `transport`، `endpoint`، `currentSchemaHash`) |
+| `trainingClusterConfig` | شرطی | الزامی هنگام `systemScope == "Pretraining-Distributed"` (`E.1.8`)؛ `topology` (`DDP`/`FSDP`/`Zero-3`/`RLHF-PPO`/`DPO`/`Hybrid`)، `collectiveNetworkIsolated`، `workerAttestationVerified`، `checkpointSignedAndDigestBound`، `preferenceDataProvenanceVerified`، `gradientClippingActive`، `intermediateStageValidated`، `dpTrainingApplied`، `rewardModelHackingChecked` (`C3.5.2`) |
+| `inferenceConfig` | اختیاری | `crossModelKvCacheReuse`، `kvAlignmentControlActive`، `tenantKvPartitioned`، `samplingParamsBounded` (`C11.3.5`) |
+| `runtimeAgentConfig` | شرطی | الزامی هنگام `systemScope == "Agentic-MCP"` (نیازمند `killSwitchEnabled`، `scopedCredentialsRequired`)؛ همچنین شامل نوع‌دهی `intentGateEnabled`، `pdpTimeoutFailClosed` (`C9.5.8`)، `skillsPinned` (`C9.3.10`–`14`)، `memoryStoreEnabled`، `memoryProvenanceVerified`، `delegationDepthMax` (`0..10`)، `samplingEnabled`، `samplingBudgetCapped`، `mcpLaunchConfigBound` (`C10.4.22`)، `mcpElicitationNoSecrets` (`C10.4.18`)، `senderConstrainedTokensRequired` (`C10.3.5`) و `mcpTools[]` (`serverName`، `transport`، `endpoint`، `currentSchemaHash`) |
 | `runtimeTelemetry` | اختیاری | `siemFeedActive`، `rawPromptLoggingDisabled` |
 
 ## محدودیت‌های شرطی `allOf` و تضمین‌های QA منفی

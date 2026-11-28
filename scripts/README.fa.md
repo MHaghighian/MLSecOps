@@ -34,6 +34,9 @@
 | `MCP09-SHADOW-02` | HIGH | نام‌های سرور خالی، تکراری یا دارای تعارض حروف بزرگ/کوچک، فاصله سفید یا هموگلیف NFKC در `mcpServers` + `servers` |
 | `MCP-SAMP-01` | HIGH | `samplingEnabled: true` بدون `samplingBudgetCapped: true` |
 | `MCP-AUTHZ-01` | HIGH | الگوی عام `autoApprove: ["*"]` / `alwaysAllow: ["*"]` یا `dangerouslySkipPermissions: true` |
+| `MCP-REF-01` | CRITICAL | ارجاع‌های JSON Schema `$ref` از راه دور با `http(s)://` / `ftp://` درون `inputSchema`، `outputSchema` یا `requestedSchema` (SSRF/مسموم‌سازی طرح‌واره `AISVS C10.4.14`) |
+| `MCP-SCHEMADEPTH-01` | HIGH | اشیاء JSON Schema در MCP با تودرتویی عمیق (`depth > 16`) یا بیش‌ازحد بزرگ (`> 200` کلید) با ریسک DoS تجزیه‌گر (`AISVS C10.4.13`) |
+| `MCP-ELICIT-01` | HIGH | فیلدهای اعتبارنامه، راز، کلید API یا کارت پرداخت درون `requestedSchema` مربوط به فراخوانی MCP Elicitation (`AISVS C10.4.18`) |
 | `MCP09-UNPINNED-01` / `MCP-RUGPULL-01` | CRITICAL | غیبت سرور در `mcpSchemaHashes` پین‌شده یا انحراف خلاصه رمزنگاری متعارف SHA-256 در `tools/list` (از هر دو مانیفست MCP و `runtimeAgentConfig.mcpTools` بسته شواهد پشتیبانی می‌کند) |
 
 ### سریال‌سازی مدل و یکپارچگی سرآیند (`--model`)

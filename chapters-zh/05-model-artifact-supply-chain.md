@@ -344,6 +344,7 @@ NIST 的《Cyber AI Profile》（IR 8596 初步草案）在 `GV.SC-02` 下提及
 | 后门激活（`Backdoor Activation`） | 隐藏行为激活必须为零 |
 | 严重漏洞（`Critical Vulnerability`） | 制品（`Artifact`）中不允许存在严重漏洞 |
 | 模型签名 | 模型与证据必须使用有效密钥进行签名 |
+| 量化后安全性复测 | 量化后的模型制品（`AWQ`、`GPTQ`、`GGUF`、`INT4`）必须在量化权重上通过 `CP 7` 安全性/对齐评估套件（`modelArtifact.quantizationReEvaluated`） |
 
 如果任何标准超出所定义的阈值，模型不得进入生产环境（`Production`），必须执行加固或重新训练。
 
@@ -352,6 +353,7 @@ NIST 的《Cyber AI Profile》（IR 8596 初步草案）在 `GV.SC-02` 下提及
 **框架与标准**
 - NIST AI RMF：测量 / 管理（Measure / Manage，验收阈值与风险处置）
 - OWASP ML Top 10（草案）：部署前验证主题
+- OWASP AISVS v1.01：`C3.2.2`（在量化后重新评估安全性与对齐度）
 
 **实施指南（本指南）**
 - [发布决策模型](06-pipeline.md#发布决策模型)（第 6 章）

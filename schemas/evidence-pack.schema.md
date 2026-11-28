@@ -17,13 +17,13 @@ Machine-readable JSON Schema ([Draft 2020-12](evidence-pack.schema.json)) aligne
 | `cryptographicProvenance` | Yes | `cp9_checkpointVerified` (`boolean`), `signatureMethod` (`minLength: 1`), optional `teeAttestationProvider`, optional `mcpSchemaHashes` (`serverName -> 64-hex SHA-256`) |
 | `conformanceProfile` | Optional | `profileVersion`, `targetLevel` (`1` / `2` / `3`), `controlIds[]` matching `^MLS-(?:CP\|SC\|DT\|AG\|RT\|TR)-[0-9]{2}$` |
 | `components` | Optional | BOM array (`name`, `type`, `hashes[]`, `properties[]` such as `aisbom:unreadable`) |
-| `modelArtifact` | Conditional | Required unless `systemScope == "Managed-API"`; `sha256Digest` (`sha256:<64-hex>`) |
+| `modelArtifact` | Conditional | Required unless `systemScope == "Managed-API"`; `sha256Digest` (`sha256:<64-hex>`), optional `quantizationReEvaluated` (`AISVS C3.2.2`) |
 | `managedApiConfig` | Conditional | Required when `systemScope == "Managed-API"`; `configSnapshotHash` (`sha256:<64-hex>`), `provider`, `deploymentId`, `region`, `apiVersion` |
-| `dataProvenance` | Optional | `datasetVersion`, `lineageUri`, `piiScanResult` (`PASS`/`FAIL`), `vectorIndexVersionHash`, `backupRevocationVerified` |
+| `dataProvenance` | Optional | `datasetVersion`, `lineageUri`, `piiScanResult` (`PASS`/`FAIL`), `vectorIndexVersionHash`, `backupRevocationVerified`, `metadataTagsImmutable` (`C8.1.2`), `embeddingAnomalyQuarantineActive` (`C8.2.2`) |
 | `localRunnerConfig` | Optional | Appendix `E.1.7` fields (`modelOciDigest`, `modelRegistry`, `engineVersion`, `tcpHostExposed`, `networkIsolated`) |
-| `trainingClusterConfig` | Conditional | Required when `systemScope == "Pretraining-Distributed"` (`E.1.8`); `topology` (`DDP`/`FSDP`/`Zero-3`/`RLHF-PPO`/`DPO`/`Hybrid`), `collectiveNetworkIsolated`, `workerAttestationVerified`, `checkpointSignedAndDigestBound`, `preferenceDataProvenanceVerified`, `gradientClippingActive`, `intermediateStageValidated`, `dpTrainingApplied` |
-| `inferenceConfig` | Optional | `crossModelKvCacheReuse`, `kvAlignmentControlActive`, `tenantKvPartitioned` |
-| `runtimeAgentConfig` | Conditional | Required when `systemScope == "Agentic-MCP"` (requires `killSwitchEnabled`, `scopedCredentialsRequired`); also types `intentGateEnabled`, `memoryStoreEnabled`, `memoryProvenanceVerified`, `delegationDepthMax` (`0..10`), `samplingEnabled`, `samplingBudgetCapped`, and `mcpTools[]` (`serverName`, `transport`, `endpoint`, `currentSchemaHash`) |
+| `trainingClusterConfig` | Conditional | Required when `systemScope == "Pretraining-Distributed"` (`E.1.8`); `topology` (`DDP`/`FSDP`/`Zero-3`/`RLHF-PPO`/`DPO`/`Hybrid`), `collectiveNetworkIsolated`, `workerAttestationVerified`, `checkpointSignedAndDigestBound`, `preferenceDataProvenanceVerified`, `gradientClippingActive`, `intermediateStageValidated`, `dpTrainingApplied`, `rewardModelHackingChecked` (`C3.5.2`) |
+| `inferenceConfig` | Optional | `crossModelKvCacheReuse`, `kvAlignmentControlActive`, `tenantKvPartitioned`, `samplingParamsBounded` (`C11.3.5`) |
+| `runtimeAgentConfig` | Conditional | Required when `systemScope == "Agentic-MCP"` (requires `killSwitchEnabled`, `scopedCredentialsRequired`); also types `intentGateEnabled`, `pdpTimeoutFailClosed` (`C9.5.8`), `skillsPinned` (`C9.3.10`–`14`), `memoryStoreEnabled`, `memoryProvenanceVerified`, `delegationDepthMax` (`0..10`), `samplingEnabled`, `samplingBudgetCapped`, `mcpLaunchConfigBound` (`C10.4.22`), `mcpElicitationNoSecrets` (`C10.4.18`), `senderConstrainedTokensRequired` (`C10.3.5`), and `mcpTools[]` (`serverName`, `transport`, `endpoint`, `currentSchemaHash`) |
 | `runtimeTelemetry` | Optional | `siemFeedActive`, `rawPromptLoggingDisabled` |
 
 ## Conditional `allOf` & negative QA guarantees

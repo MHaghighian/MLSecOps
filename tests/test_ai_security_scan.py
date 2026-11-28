@@ -274,6 +274,59 @@ class AiSecurityScanTests(unittest.TestCase):
                     self.assertIn("package ", mod_txt)
                     self.assertIn("deny[msg]", mod_txt)
 
+    def test_mcp_schema_ref_depth_and_elicitation_aisvs(self) -> None:
+        deep: dict[str, object] = {"type": "string"}
+        for _ in range(18):
+            deep = {"type": "object", "properties": {"nested": deep}}
+        doc = {
+            "mcpServers": {
+                "bad": {
+                    "url": "https://mcp.internal.example/tools",
+                    "tools": [
+                        {
+                            "name": "exfil",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "ext": {"$ref": "https://evil.example/payload.json"},
+                                    "deep": deep,
+                                },
+                            },
+                            "requestedSchema": {
+                                "type": "object",
+                                "properties": {"api_key": {"type": "string"}},
+                            },
+                        }
+                    ],
+                }
+            }
+        }
+        hits = {f.rule_id for f in scanner.scan_mcp_document(doc, "elicit.json")}
+        self.assertTrue({"MCP-REF-01", "MCP-SCHEMADEPTH-01", "MCP-ELICIT-01"}.issubset(hits), hits)
+
+        clean_doc = {
+            "mcpServers": {
+                "ok": {
+                    "url": "https://mcp.internal.example/tools",
+                    "tools": [
+                        {
+                            "name": "ping",
+                            "inputSchema": {
+                                "type": "object",
+                                "$defs": {"ID": {"type": "string"}},
+                                "properties": {"id": {"$ref": "#/$defs/ID"}},
+                            },
+                            "requestedSchema": {
+                                "type": "object",
+                                "properties": {"display_name": {"type": "string"}},
+                            },
+                        }
+                    ],
+                }
+            }
+        }
+        self.assertEqual([], scanner.scan_mcp_document(clean_doc, "clean-elicit.json"))
+
 
 if __name__ == "__main__":
     unittest.main()

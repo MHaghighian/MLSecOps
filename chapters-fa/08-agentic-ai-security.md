@@ -230,7 +230,7 @@ flowchart LR
 
 ## دروازه قصد (Intent Gate)
 
-`Intent Gate` پیش از فراخوانی ابزار تصمیم می‌گیرد که آیا اقدام درخواستی مجاز است یا خیر. این تصمیم نباید تنها به متن کاربر تکیه کند؛ بلکه باید نقش کاربر، ابزار، نوع عملیات، حساسیت داده، بافت و سطح ریسک را بررسی کند.
+`Intent Gate` پیش از فراخوانی ابزار تصمیم می‌گیرد که آیا اقدام درخواستی مجاز است یا خیر. این تصمیم نباید تنها به متن کاربر تکیه کند؛ بلکه باید نقش کاربر، ابزار، نوع عملیات، حساسیت داده، بافت و سطح ریسک را بررسی کند. وقوع وقفه زمانی (`Timeout`) در نقطه تصمیم‌گیری سیاست (`PDP`) باید به‌صورت Fail-Closed عمل کند (`runtimeAgentConfig.pdpTimeoutFailClosed: true`): اگر بررسی مجوز دچار وقفه زمانی یا خطا شود، اقدام باید رد شود نه اینکه به‌صورت پیش‌فرض مجاز گردد.
 
 | پرسش | نمونه |
 |---|---|
@@ -243,6 +243,7 @@ flowchart LR
 
 **چارچوب‌ها و استانداردها**
 - OWASP Agentic: `ASI02`؛ محورهای نظارت انسانی
+- OWASP AISVS v1.02-dev: `C9.5.8` (محدودیت وقفه زمانی Fail-Closed در PDP)
 - OWASP AI Exchange: [نظارت (Oversight)](https://owaspai.org/go/oversight/)
 - [کمترین امتیاز مدل](https://owaspai.org/go/leastmodelprivilege/)
 
@@ -756,7 +757,13 @@ flowchart TB
 
 عامل‌ها در Cursor، Claude Code و میزبان‌های مشابه اغلب ابزارها را از طریق سرورهای **Model Context Protocol (MCP)** فراخوانی می‌کنند. تهدیدهای اختصاصی MCP (مسموم‌سازی ابزار، Rug Pull، سرورهای سایه، `MCP09`) نیازمند درگاه + تثبیت طرح‌واره (Schema Pinning) + پویش ایستا هستند — نه `Intent Gate` به‌تنهایی.
 
-در مصنوعات مرجع مخزن، [`schemas/evidence-pack.schema.json`](../schemas/fa/evidence-pack.schema.md) و [`policies/cp8_cp9_admission.rego`](../policies/fa/cp8_cp9_admission.md) موارد `intentGateEnabled` (`ASI02`/`ASI03`)، `memoryProvenanceVerified` (`ASI06`)، `delegationDepthMax <= 4` (`ASI07`/`ASI08`)، نمونه‌برداری محدودشده MCP (Capped MCP Sampling) و راستی‌آزمایی هش‌های تثبیت‌شده `mcpSchemaHashes` (`scripts/ai_security_scan.py`) را مدل‌سازی و اعمال می‌کنند.
+در مصنوعات مرجع مخزن، [`schemas/evidence-pack.schema.json`](../schemas/fa/evidence-pack.schema.md) و [`policies/cp8_cp9_admission.rego`](../policies/fa/cp8_cp9_admission.md) موارد `intentGateEnabled` (`ASI02`/`ASI03`)، `memoryProvenanceVerified` (`ASI06`)، `delegationDepthMax <= 4` (`ASI07`/`ASI08`)، نمونه‌برداری محدودشده MCP (Capped MCP Sampling)، `pdpTimeoutFailClosed` (`AISVS C9.5.8`)، `skillsPinned` (`C9.3.10`–`C9.3.14`)، `mcpLaunchConfigBound` (`C10.4.22`)، `mcpElicitationNoSecrets` (`C10.4.18`)، `senderConstrainedTokensRequired` (`C10.3.5` به‌صورت mTLS/DPoP) و راستی‌آزمایی هش‌های تثبیت‌شده `mcpSchemaHashes` (`scripts/ai_security_scan.py`) را مدل‌سازی و اعمال می‌کنند.
+
+کنترل‌های مهندسی مشخص MCP و سیستم‌های عاملی برگرفته از OWASP AISVS (`v1.01` و `v1.02-dev`):
+- **تثبیت مهارت‌ها و دستورالعمل‌ها (`C9.3.10`–`C9.3.14`):** تثبیت نسخه بسته‌های مهارت عامل، بازبینی اسکریپت‌های اجرایی و دامنه‌های `allowed-tools`، و جلوگیری از تزریق پویا و پاک‌سازی‌نشده مهارت‌ها (`skillsPinned`).
+- **انتقال HTTP و مقیدسازی توکن (`C10.3.3`، `C10.3.5`):** اعتبارسنجی سرآیندهای `Origin`/`Host` روی بستر Streamable HTTP در MCP برای مسدودسازی حمله بازاتصال DNS (`DNS rebinding`)، و استفاده ترجیحی از توکن‌های مقید به فرستنده (mTLS یا DPoP) در مرزهای نامعتمد.
+- **مقابله با SSRF در طرح‌واره، DoS و بهداشت فراخوانی اطلاعات (`C10.4.13`–`C10.4.15`، `C10.4.18`، `C10.4.22`):** رد ارجاع‌های `$ref` راه دور (`MCP-REF-01`)، کران‌دار کردن عمق تودرتویی و تعداد کلیدهای طرح‌واره (`MCP-SCHEMADEPTH-01`)، ممنوعیت فیلدهای اعتبارنامه یا پرداخت درون فرم‌های فراخوانی MCP Elicitation (`MCP-ELICIT-01`) و قفل کردن پیکربندی راه‌اندازی STDIO/URL به رضایت صریح کاربر (`mcpLaunchConfigBound`).
+- **لاگ‌های نشست عامل‌های کدنویسی هوش مصنوعی (`AISVS v1.01 Appendix C: AC.3.7, AC.8`):** پویش دوره‌ای تاریخچه گفت‌وگوی IDE/عامل و لاگ‌های نشست MCP برای کشف کلیدهای API، توکن‌ها و PII نشت‌یافته و حذف خودکار پیش از نگهداری یا نمایه‌سازی.
 
 برای نگاشت فهرست ۱۰ ریسک برتر MCP از OWASP، الگوهای درگاه، `mcps-audit` و Snyk Agent Scan (`mcp-scan`) برای پیکربندی‌های نصب‌شده، به [فصل ۷ — امنیت MCP](07-llm-rag-security.md#امنیت-پروتکل-زمینه-مدل-mcp) مراجعه کنید.
 

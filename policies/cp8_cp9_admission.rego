@@ -391,3 +391,53 @@ deny contains msg if {
 	count(object.get(input.conformanceProfile, "controlIds", [])) == 0
 	msg := "HIGH [Conformance]: Level 2+ conformanceProfile must declare non-empty MLS-* controlIds"
 }
+
+# OWASP AISVS v1.01 / 1.02-dev verification gates (quantization, immutable RAG tags, fail-closed PDP, skills, MCP elicitation/launch binding, RLHF reward hacking).
+deny contains msg if {
+	input.modelArtifact.quantizationReEvaluated == false
+	msg := "HIGH [Ch.5/7 AISVS C3.2.2]: post-training quantized model requires safety/alignment re-evaluation"
+}
+
+deny contains msg if {
+	input.dataProvenance.metadataTagsImmutable == false
+	msg := "HIGH [Ch.4/7 AISVS C8.1.2]: RAG document metadata tags must be immutable after initial write"
+}
+
+deny contains msg if {
+	input.runtimeAgentConfig.pdpTimeoutFailClosed == false
+	msg := "HIGH [Ch.8 AISVS C9.5.8]: runtime Policy Decision Point / Intent Gate must fail closed on timeout"
+}
+
+deny contains msg if {
+	input.runtimeAgentConfig.skillsPinned == false
+	msg := "HIGH [Ch.8 AISVS C9.3.10]: agent skills/plugins must be hash-pinned and reviewed before load"
+}
+
+deny contains msg if {
+	input.runtimeAgentConfig.mcpLaunchConfigBound == false
+	msg := "HIGH [Ch.8 AISVS C10.4.22]: local MCP launch config must be bound to approved consent"
+}
+
+deny contains msg if {
+	input.runtimeAgentConfig.mcpElicitationNoSecrets == false
+	msg := "HIGH [Ch.8 AISVS C10.4.18]: MCP elicitation must not solicit passwords, tokens, or payment secrets"
+}
+
+deny contains msg if {
+	input.trainingClusterConfig.rewardModelHackingChecked == false
+	msg := "HIGH [E.1.8 AISVS C3.5.2]: RLHF pipeline must check for reward-hacking / over-optimization"
+}
+
+deny contains msg if {
+	input.conformanceProfile.targetLevel == 3
+	input.metadata.systemScope == "Agentic-MCP"
+	not input.runtimeAgentConfig.pdpTimeoutFailClosed == true
+	msg := "HIGH [Conformance AISVS C9.5.8]: Level 3 Agentic-MCP requires pdpTimeoutFailClosed=true"
+}
+
+deny contains msg if {
+	input.conformanceProfile.targetLevel == 3
+	input.metadata.systemScope == "Agentic-MCP"
+	not input.runtimeAgentConfig.skillsPinned == true
+	msg := "HIGH [Conformance AISVS C9.3.10]: Level 3 Agentic-MCP requires skillsPinned=true"
+}

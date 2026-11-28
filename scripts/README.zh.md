@@ -34,6 +34,9 @@
 | `MCP09-SHADOW-02` | HIGH | 跨 `mcpServers` + `servers` 中为空、重复或存在大小写/空白字符/NFKC 同形字冲突的服务器名称 |
 | `MCP-SAMP-01` | HIGH | 开启 `samplingEnabled: true` 但未开启 `samplingBudgetCapped: true` |
 | `MCP-AUTHZ-01` | HIGH | 通配符 `autoApprove: ["*"]` / `alwaysAllow: ["*"]` 或 `dangerouslySkipPermissions: true` |
+| `MCP-REF-01` | CRITICAL | 在 `inputSchema`、`outputSchema` 或 `requestedSchema` 中出现的远程 `http(s)://` / `ftp://` JSON Schema `$ref` URI（`AISVS C10.4.14` SSRF/Schema 投毒） |
+| `MCP-SCHEMADEPTH-01` | HIGH | 嵌套过深（`depth > 16`）或体积过大（`> 200` 个键）的 MCP JSON Schema 对象导致解析器 DoS 风险（`AISVS C10.4.13`） |
+| `MCP-ELICIT-01` | HIGH | 在 MCP Elicitation `requestedSchema` 表单中包含凭据、密钥、API Key 或支付卡属性字段（`AISVS C10.4.18`） |
 | `MCP09-UNPINNED-01` / `MCP-RUGPULL-01` | CRITICAL | 服务器未包含在已固定的 `mcpSchemaHashes` 中，或规范 SHA-256 `tools/list` 摘要发生漂移（同时支持 MCP 清单与证据包 `runtimeAgentConfig.mcpTools`） |
 
 ### 模型序列化与头部完整性（`--model`）

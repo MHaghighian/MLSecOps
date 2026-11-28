@@ -196,14 +196,15 @@ flowchart LR
 | 阶段 | 攻击方式 | 技术控制 |
 |---|---|---|
 | `Ingestion`（摄取） | 受投毒文档进入 | 来源白名单、防病毒与元数据扫描、新来源人工审批、隔离存储桶（quarantine bucket） |
-| `Index`（索引） | 存储被投毒的向量 | 索引前计算内容哈希、索引版本控制、按租户划分独立索引 |
+| `Index`（索引） | 存储被投毒的向量 | 索引前计算内容哈希、索引版本控制、按租户划分独立索引、不可变的文档 ACL/租户元数据标签（`dataProvenance.metadataTagsImmutable`）以及离群嵌入向量隔离（`dataProvenance.embeddingAnomalyQuarantineActive`） |
 | `Retrieval`（检索） | top-k 结果偏离 | 结合安全信号进行重排、最低来源数量要求、阻断可疑聚类 |
-| `Response`（响应） | 执行上下文中的指令 | 强制引用来源、事实依据锚定检查与输出门禁 |
+| `Response`（响应） | 执行上下文中的指令 | 强制引用由检索元数据确定性生成而非由 LLM 生成的来源、事实依据锚定检查与输出门禁 |
 
 ### 参考资料 / 来源映射
 
 **框架与标准**
 - OWASP LLM Top 10 (2025)：`LLM08` 向量与嵌入弱点
+- OWASP AISVS v1.01：`C8.1.2`（不可变元数据标签）、`C8.2.2`（嵌入异常隔离）、`C7.4.2`（基于检索元数据的引用）
 - MITRE ATLAS：`AML.T0070` RAG 投毒
 
 **实施指南（本指南）**
@@ -610,8 +611,8 @@ LLM 的输出常被传递给解析器、数据库、Shell 或浏览器。如果�
 | 模式 | 风险 | 控制措施 |
 |---|---|---|
 | LLM 生成 SQL 或 Shell | 数据库或主机沦陷 | 参数化查询；禁止直接执行模型文本；输出编码 |
-| LLM 输出渲染为 HTML/MD | 聊天界面中的 `XSS` | 渲染时编码；CSP；对 Markdown 进行净化 |
-| 工具/智能体将 LLM 文本传给 API | 二次跳转注入（Second-hop injection） | 校验工具输入；仅使用严格 Schema 约束的 API；[Intent Gate](08-agentic-ai-security.md#intent-gate)（第 8 章） |
+| LLM 输出渲染为 HTML/MD | 聊天界面中的 `XSS` / 数据外泄 | 渲染时编码；通过 CSP 阻断未经批准的出站图片/Markdown 请求；筛查隐藏同形字符或控制字符；对 Markdown 进行净化 |
+| 工具/智能体将 LLM 文本传给 API | 二次跳转注入 / 被拒绝动作绕过 | 校验工具输入；仅使用严格 Schema 约束的 API；将策略拒绝与执行层强耦合，确保被拒绝的动作绝不在下游执行；[Intent Gate](08-agentic-ai-security.md#intent-gate)（第 8 章） |
 
 应将模型输出视为流向每个下游组件的**不可信输入**——与传统 AppSec 中对待用户提供的数据完全一致。
 
@@ -619,6 +620,7 @@ LLM 的输出常被传递给解析器、数据库、Shell 或浏览器。如果�
 
 **框架与标准**
 - OWASP LLM Top 10 (2025)：`LLM05` 不当输出处理
+- OWASP AISVS v1.01：`C7.1.3`（动作拒绝强耦合）、`C7.3.3`–`C7.3.4`（未经批准的 Markdown/图片外泄及不可见同形字符过滤）
 - OWASP AI Exchange：[输出包含传统注入（Output contains conventional injection）](https://owaspai.org/go/outputcontainsconventionalinjection/)
 - [对模型输出进行编码（Encode model output）](https://owaspai.org/go/encodemodeloutput/)
 

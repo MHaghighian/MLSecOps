@@ -196,14 +196,15 @@ Sample scenario: an attacker introduces a poisoned document through a webhook, u
 | Stage | Attack | Technical control |
 |---|---|---|
 | `Ingestion` | entry of poisoned document | source allowlist, antivirus scan and metadata, human approval for new sources, quarantine bucket |
-| `Index` | storage of poisoned vector | content hash before indexing, index versioning, separate index per tenant |
+| `Index` | storage of poisoned vector | content hash before indexing, index versioning, separate index per tenant, immutable ACL/tenant document metadata tags (`dataProvenance.metadataTagsImmutable`), and quarantine for out-of-cluster embeddings (`dataProvenance.embeddingAnomalyQuarantineActive`) |
 | `Retrieval` | deviation in top-k | reranking with security signals, minimum number of sources, blocking suspicious clusters |
-| `Response` | execution of instructions from context | mandatory citation, grounding check and output gate |
+| `Response` | execution of instructions from context | mandatory citation derived deterministically from retrieval metadata rather than LLM generation, grounding check, and output gate |
 
 ### References / Source mapping
 
 **Frameworks and standards**
 - OWASP LLM Top 10 (2025): `LLM08` Vector and Embedding Weaknesses
+- OWASP AISVS v1.01: `C8.1.2` (immutable metadata tags), `C8.2.2` (embedding anomaly quarantine), `C7.4.2` (retrieval-derived citations)
 - MITRE ATLAS: `AML.T0070` RAG Poisoning
 
 **Implementation guidance (this guide)**
@@ -610,8 +611,8 @@ LLM output is often passed to parsers, databases, shells, or browsers. If output
 | Pattern | Risk | Control |
 |---|---|---|
 | LLM generates SQL or shell | Database or host compromise | Parameterized queries; no direct execution of model text; output encoding |
-| LLM output rendered as HTML/MD | `XSS` in chat UI | Encode on render; CSP; sanitize markdown |
-| Tool/agent passes LLM text to API | Second-hop injection | Validate tool inputs; schema-only APIs; [Intent Gate](08-agentic-ai-security.md#intent-gate) (Chapter 8) |
+| LLM output rendered as HTML/MD | `XSS` / exfiltration in chat UI | Encode on render; CSP blocking unapproved outbound image/Markdown fetches; screen for hidden homoglyphs or control characters; sanitize markdown |
+| Tool/agent passes LLM text to API | Second-hop / refused-action bypass | Validate tool inputs; schema-only APIs; couple policy refusals so denied actions cannot execute downstream; [Intent Gate](08-agentic-ai-security.md#intent-gate) (Chapter 8) |
 
 Treat model output as **untrusted input** to every downstream component—same as user-supplied data in classic AppSec.
 
@@ -619,6 +620,7 @@ Treat model output as **untrusted input** to every downstream component—same a
 
 **Frameworks and standards**
 - OWASP LLM Top 10 (2025): `LLM05` Improper Output Handling
+- OWASP AISVS v1.01: `C7.1.3` (action-refusal coupling), `C7.3.3`–`C7.3.4` (unapproved Markdown/image exfiltration & invisible homoglyph filtering)
 - OWASP AI Exchange: [Output contains conventional injection](https://owaspai.org/go/outputcontainsconventionalinjection/)
 - [Encode model output](https://owaspai.org/go/encodemodeloutput/)
 

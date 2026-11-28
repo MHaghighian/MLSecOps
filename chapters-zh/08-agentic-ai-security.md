@@ -230,7 +230,7 @@ flowchart LR
 
 ## Intent Gate
 
-`Intent Gate` 在工具调用之前决定所请求的动作是否被允许。此决策不能仅依赖用户文本；它必须综合审查用户角色、工具、操作类型、数据敏感度、上下文和风险等级。
+`Intent Gate` 在工具调用之前决定所请求的动作是否被允许。此决策不能仅依赖用户文本；它必须综合审查用户角色、工具、操作类型、数据敏感度、上下文和风险等级。策略决策点（`PDP`）上的评估超时必须遵循 Fail-Closed 原则（`runtimeAgentConfig.pdpTimeoutFailClosed: true`）：一旦授权检查超时或发生错误，必须拒绝该动作，而绝不能默认放行。
 
 | 问题 | 示例 |
 |---|---|
@@ -243,6 +243,7 @@ flowchart LR
 
 **框架与标准**
 - OWASP Agentic：`ASI02`；人类监督（Human Oversight）主题
+- OWASP AISVS v1.02-dev：`C9.5.8`（PDP 超时 Fail-Closed 机制）
 - OWASP AI Exchange：[Oversight](https://owaspai.org/go/oversight/)
 - [Least model privilege](https://owaspai.org/go/leastmodelprivilege/)
 
@@ -756,7 +757,13 @@ flowchart TB
 
 Cursor、Claude Code 及类似宿主环境中的智能体经常通过 **Model Context Protocol（MCP）** 服务器调用工具。MCP 特有的威胁（工具投毒、Rug Pulls、影子服务器、`MCP09`）需要网关 + Schema 固定（Pinning）+ 静态扫描——仅靠 Intent Gate 并不够。
 
-在本仓库的参考产物中，[`schemas/evidence-pack.schema.json`](../schemas/zh/evidence-pack.schema.md) 与 [`policies/cp8_cp9_admission.rego`](../policies/zh/cp8_cp9_admission.md) 对以下内容进行了建模与强制执行：`intentGateEnabled`（`ASI02`/`ASI03`）、`memoryProvenanceVerified`（`ASI06`）、`delegationDepthMax <= 4`（`ASI07`/`ASI08`）、受限的 MCP 采样（Sampling），以及已固定的 `mcpSchemaHashes` 校验（`scripts/ai_security_scan.py`）。
+在本仓库的参考产物中，[`schemas/evidence-pack.schema.json`](../schemas/zh/evidence-pack.schema.md) 与 [`policies/cp8_cp9_admission.rego`](../policies/zh/cp8_cp9_admission.md) 对以下内容进行了建模与强制执行：`intentGateEnabled`（`ASI02`/`ASI03`）、`memoryProvenanceVerified`（`ASI06`）、`delegationDepthMax <= 4`（`ASI07`/`ASI08`）、受限的 MCP 采样（Sampling）、`pdpTimeoutFailClosed`（`AISVS C9.5.8`）、`skillsPinned`（`C9.3.10`–`C9.3.14`）、`mcpLaunchConfigBound`（`C10.4.22`）、`mcpElicitationNoSecrets`（`C10.4.18`）、`senderConstrainedTokensRequired`（`C10.3.5` mTLS/DPoP），以及已固定的 `mcpSchemaHashes` 校验（`scripts/ai_security_scan.py`）。
+
+采自 OWASP AISVS（`v1.01` 与 `v1.02-dev`）的具体 MCP 与智能体工程控制措施：
+- **技能 / 指令固定（`C9.3.10`–`C9.3.14`）：** 对智能体技能包进行版本固定，审查可执行脚本与 `allowed-tools` 权限范围，并防止未经净化的动态技能注入（`skillsPinned`）。
+- **HTTP 传输与令牌绑定（`C10.3.3`、`C10.3.5`）：** 在 Streamable HTTP MCP 传输中校验 `Origin`/`Host` 请求头以阻止 DNS 重绑定攻击，并在不可信边界上优先使用发送方约束令牌（mTLS 或 DPoP）。
+- **Schema SSRF、DoS 与 Elicitation 表单卫生（`C10.4.13`–`C10.4.15`、`C10.4.18`、`C10.4.22`）：** 拒绝远程 `$ref` URI（`MCP-REF-01`），限制 Schema 嵌套深度与属性键数量（`MCP-SCHEMADEPTH-01`），禁止在 MCP Elicitation 请求表单中包含凭据或支付字段（`MCP-ELICIT-01`），并将 STDIO/URL 启动配置绑定到用户的明确授权（`mcpLaunchConfigBound`）。
+- **AI 代码生成智能体会话日志（`AISVS v1.01 Appendix C: AC.3.7, AC.8`）：** 定期扫描 IDE/智能体对话记录与 MCP 会话日志中的 API 密钥、令牌和 PII 泄露，并在留存或建立索引前执行自动脱敏。
 
 关于 OWASP MCP Top 10 映射、网关模式、`mcps-audit` 以及用于扫描已安装配置的 Snyk Agent Scan (mcp-scan)，请参阅[第 7 章 — MCP 安全](07-llm-rag-security.md#模型上下文协议mcp安全)。
 

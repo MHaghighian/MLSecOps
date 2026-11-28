@@ -459,7 +459,7 @@
 - OWASP (۲۰۲۵). *Top 10 for LLM Applications (2025)*. https://owasp.org/www-project-top-10-for-large-language-model-applications/
 - OWASP. *Top 10 for Agentic Applications* / *Agentic Security Initiative*.
 - OWASP. *Machine Learning Security Top 10* (وضعیت `draft`).
-- OWASP. *LLM Verification Standard (LLMSVS)* و *AI Security Verification Standard (AISVS)*. https://github.com/OWASP/AISVS
+- OWASP. *LLM Verification Standard (LLMSVS)* و *AI Security Verification Standard (AISVS)* (`v1.01`، `1.02-dev` و `Appendix C: AI for Code Generation`). https://github.com/OWASP/AISVS
 - OWASP. *Non-Human Identities Top 10 (2025)*. https://owasp.org/projects/non-human-identities-top-10
 - OWASP. *MCP Top 10* (۲۰۲۵). https://owasp.org/www-project-mcp-top-10/
 - OWASP Cheat Sheet Series. *MCP Security*. https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
@@ -621,7 +621,7 @@
 2. **جداسازی صریح** گام‌های تولیدکننده شواهد از **تصمیم‌های مسدودکننده انتشار** (`CP 4, 7, 8`؛ `CP 7` در سطح ۲+ مسدودکننده است) و یک **نقطه بررسی یکپارچگی/پذیرش سخت‌گیرانه CP 9** متصل به خلاصه (Digest) تأییدشده CP 8.
 3. **`Evidence Pack` ماشین‌خوان** ([`schemas/`](../schemas/fa/README.md)) بسته‌بندی‌شده به‌صورت تمیز در پاکت‌های گواهی `in-toto` v1 ([`schemas/mlsecops-attestation.v1.schema.json`](../schemas/mlsecops-attestation.v1.schema.json))، به‌همراه **نمونه‌های پذیرش قابل اجرای OPA/Conftest** ([`policies/`](../policies/fa/README.md)).
 4. **طرح‌های اولیه `Secure-by-Design`** ([پیوست E.7](17-appendix-e-implementation-reference.md#e7-مثالهای-عملی-امنیت-در-طراحی-secure-by-design-worked-examples)) و کارت‌های خوشه توزیع‌شده (`E.1.8`) که مدل‌سازی تهدید، مهار زمان اجرا، SOC و حاکمیت را سرتاسری به هم متصل می‌کنند.
-5. **انطباق‌پذیری قابل اجرا و ارزیابی کنترل‌شده:** نمایه رسمی انطباق `MLS-*` (سطوح ۱ تا ۳) همراه با جداول پل سطح بند به `OWASP AISVS v1.0 (C1–C12)`، مدل ۷ لایه‌ای `CSA MAESTRO`، `MITRE ATLAS`، `ISO/IEC 42001` و `NIST AI RMF` ([`references/STANDARDS-ALIGNMENT.md`](../references/fa/STANDARDS-ALIGNMENT.md)) در کنار بنچمارک‌های کنترل‌شده تکرارپذیر ([`references/EVALUATION-BENCHMARK.md`](../references/fa/EVALUATION-BENCHMARK.md)).
+5. **انطباق‌پذیری قابل اجرا و ارزیابی کنترل‌شده:** نمایه رسمی انطباق `MLS-*` (سطوح ۱ تا ۳) همراه با جداول پل سطح بند به `OWASP AISVS v1.01 & 1.02-dev (C1–C12 + Appendix C)`، مدل ۷ لایه‌ای `CSA MAESTRO`، `MITRE ATLAS`، `ISO/IEC 42001` و `NIST AI RMF` ([`references/STANDARDS-ALIGNMENT.md`](../references/fa/STANDARDS-ALIGNMENT.md)) در کنار بنچمارک‌های کنترل‌شده تکرارپذیر ([`references/EVALUATION-BENCHMARK.md`](../references/fa/EVALUATION-BENCHMARK.md)).
 
 تیم‌هایی که در محیط تولید پیاده‌سازی می‌کنند باید از [پیوست E: مرجع پیاده‌سازی](17-appendix-e-implementation-reference.md) (کارت‌های معماری، ماتریس تصمیم، الگوها، پلی‌بوک‌ها، ماتریس جامع کنترل و معماری‌های عملی) استفاده کنند.
 

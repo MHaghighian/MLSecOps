@@ -302,3 +302,45 @@ test_pretraining_distributed_and_conformance_rules if {
 	some m6 in main.deny with input as bad_pre
 	contains(m6, "MLS-* controlIds")
 }
+
+test_aisvs_granular_controls if {
+	ok_l3 := object.union(base_pack, {
+		"modelArtifact": {"quantizationReEvaluated": true},
+		"dataProvenance": {"metadataTagsImmutable": true},
+		"runtimeAgentConfig": {
+			"skillsPinned": true,
+			"pdpTimeoutFailClosed": true,
+			"mcpLaunchConfigBound": true,
+			"mcpElicitationNoSecrets": true,
+		},
+		"conformanceProfile": {"targetLevel": 3, "controlIds": ["MLS-CP-01", "MLS-AG-03"]},
+	})
+	main.allow with input as ok_l3
+
+	bad_aisvs := object.union(base_pack, {
+		"modelArtifact": {"quantizationReEvaluated": false},
+		"dataProvenance": {"metadataTagsImmutable": false},
+		"trainingClusterConfig": {"rewardModelHackingChecked": false},
+		"runtimeAgentConfig": {
+			"skillsPinned": false,
+			"pdpTimeoutFailClosed": false,
+			"mcpLaunchConfigBound": false,
+			"mcpElicitationNoSecrets": false,
+		},
+		"conformanceProfile": {"targetLevel": 3, "controlIds": ["MLS-AG-03"]},
+	})
+	some m1 in main.deny with input as bad_aisvs
+	contains(m1, "AISVS C3.2.2")
+	some m2 in main.deny with input as bad_aisvs
+	contains(m2, "AISVS C8.1.2")
+	some m3 in main.deny with input as bad_aisvs
+	contains(m3, "AISVS C9.5.8")
+	some m4 in main.deny with input as bad_aisvs
+	contains(m4, "AISVS C9.3.10")
+	some m5 in main.deny with input as bad_aisvs
+	contains(m5, "AISVS C10.4.22")
+	some m6 in main.deny with input as bad_aisvs
+	contains(m6, "AISVS C10.4.18")
+	some m7 in main.deny with input as bad_aisvs
+	contains(m7, "AISVS C3.5.2")
+}

@@ -97,6 +97,10 @@
         "sha256Digest": {
           "type": "string",
           "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "quantizationReEvaluated": {
+          "type": "boolean",
+          "description": "AISVS C3.2.2: post-training quantized model re-evaluated against CP7 safety/alignment suite"
         }
       }
     },
@@ -125,7 +129,15 @@
           "type": "string",
           "pattern": "^sha256:[a-f0-9]{64}$"
         },
-        "backupRevocationVerified": { "type": "boolean" }
+        "backupRevocationVerified": { "type": "boolean" },
+        "metadataTagsImmutable": {
+          "type": "boolean",
+          "description": "AISVS C8.1.2: vector/RAG document ACL & tenant metadata tags immutable after initial write"
+        },
+        "embeddingAnomalyQuarantineActive": {
+          "type": "boolean",
+          "description": "AISVS C8.2.2: out-of-cluster embeddings flagged and quarantined before indexing"
+        }
       }
     },
     "localRunnerConfig": {
@@ -215,7 +227,11 @@
       "properties": {
         "crossModelKvCacheReuse": { "type": "boolean" },
         "kvAlignmentControlActive": { "type": "boolean" },
-        "tenantKvPartitioned": { "type": "boolean" }
+        "tenantKvPartitioned": { "type": "boolean" },
+        "samplingParamsBounded": {
+          "type": "boolean",
+          "description": "AISVS C11.3.5: untrusted callers' decoding params (temperature, top_k, top_p, max_tokens) bounded"
+        }
       }
     },
     "runtimeAgentConfig": {
@@ -229,6 +245,26 @@
         "delegationDepthMax": { "type": "integer", "minimum": 0, "maximum": 10 },
         "samplingEnabled": { "type": "boolean" },
         "samplingBudgetCapped": { "type": "boolean" },
+        "skillsPinned": {
+          "type": "boolean",
+          "description": "AISVS 1.02-dev C9.3.10-14: agent skills pinned to reviewed hashes; declared tool perms not auto-trusted"
+        },
+        "pdpTimeoutFailClosed": {
+          "type": "boolean",
+          "description": "AISVS 1.02-dev C9.5.8: runtime Policy Decision Point / Intent Gate blocks on evaluation timeout"
+        },
+        "mcpLaunchConfigBound": {
+          "type": "boolean",
+          "description": "AISVS 1.02-dev C10.4.22: local MCP server consent bound to exact command/args/env launch config"
+        },
+        "mcpElicitationNoSecrets": {
+          "type": "boolean",
+          "description": "AISVS C10.4.18-19: form/URL elicitation does not solicit credentials, secrets, or expose PII"
+        },
+        "senderConstrainedTokensRequired": {
+          "type": "boolean",
+          "description": "AISVS C10.3.5: mTLS or DPoP sender-constrained OAuth tokens for MCP client-server links"
+        },
         "mcpTools": {
           "type": "array",
           "items": {
@@ -269,7 +305,11 @@
         "preferenceDataProvenanceVerified": { "type": "boolean" },
         "gradientClippingActive": { "type": "boolean" },
         "intermediateStageValidated": { "type": "boolean" },
-        "dpTrainingApplied": { "type": "boolean" }
+        "dpTrainingApplied": { "type": "boolean" },
+        "rewardModelHackingChecked": {
+          "type": "boolean",
+          "description": "AISVS C3.5.2: automated checks for RLHF reward-hacking / over-optimization active"
+        }
       }
     },
     "conformanceProfile": {

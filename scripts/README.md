@@ -34,6 +34,9 @@ Designed to inspect multi-GB artifacts safely without running `pickle.loads` or 
 | `MCP09-SHADOW-02` | HIGH | Empty, duplicate, or case/whitespace/NFKC-homoglyph-colliding server names across `mcpServers` + `servers` |
 | `MCP-SAMP-01` | HIGH | `samplingEnabled: true` without `samplingBudgetCapped: true` |
 | `MCP-AUTHZ-01` | HIGH | Wildcard `autoApprove: ["*"]` / `alwaysAllow: ["*"]` or `dangerouslySkipPermissions: true` |
+| `MCP-REF-01` | CRITICAL | Remote `http(s)://` / `ftp://` JSON Schema `$ref` URIs inside `inputSchema`, `outputSchema`, or `requestedSchema` (`AISVS C10.4.14` SSRF/schema poisoning) |
+| `MCP-SCHEMADEPTH-01` | HIGH | Deeply nested (`depth > 16`) or oversized (`> 200` keys) MCP JSON Schema objects risking parser DoS (`AISVS C10.4.13`) |
+| `MCP-ELICIT-01` | HIGH | Credential, secret, API-key, or payment-card properties in MCP elicitation `requestedSchema` (`AISVS C10.4.18`) |
 | `MCP09-UNPINNED-01` / `MCP-RUGPULL-01` | CRITICAL | Server missing from pinned `mcpSchemaHashes` or canonical SHA-256 `tools/list` digest drift (supports both MCP manifests and Evidence Pack `runtimeAgentConfig.mcpTools`) |
 
 ### Model serialization & header integrity (`--model`)

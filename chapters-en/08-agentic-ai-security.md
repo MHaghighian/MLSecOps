@@ -230,7 +230,7 @@ flowchart LR
 
 ## Intent Gate
 
-`Intent Gate` decides before tool invocation whether the requested action is permitted. This decision must not rely only on user text; it must review user role, tool, operation type, data sensitivity, context, and risk level.
+`Intent Gate` decides before tool invocation whether the requested action is permitted. This decision must not rely only on user text; it must review user role, tool, operation type, data sensitivity, context, and risk level. Evaluation timeouts at the Policy Decision Point (`PDP`) must fail closed (`runtimeAgentConfig.pdpTimeoutFailClosed: true`): if an authorization check times out or errors, the action must be denied rather than allowed by default.
 
 | Question | Example |
 |---|---|
@@ -243,6 +243,7 @@ flowchart LR
 
 **Frameworks and standards**
 - OWASP Agentic: `ASI02`; human oversight themes
+- OWASP AISVS v1.02-dev: `C9.5.8` (fail-closed PDP timeouts)
 - OWASP AI Exchange: [Oversight](https://owaspai.org/go/oversight/)
 - [Least model privilege](https://owaspai.org/go/leastmodelprivilege/)
 
@@ -756,7 +757,13 @@ An intelligent agent must not run with full trust. Every tool, every memory, eve
 
 Agents in Cursor, Claude Code, and similar hosts often invoke tools via **Model Context Protocol (MCP)** servers. MCP-specific threats (tool poisoning, rug pulls, shadow servers, MCP09) require gateway + schema pinning + static scan — not Intent Gate alone.
 
-In the repository's reference artifacts, [`schemas/evidence-pack.schema.json`](../schemas/evidence-pack.schema.md) and [`policies/cp8_cp9_admission.rego`](../policies/cp8_cp9_admission.md) model and enforce `intentGateEnabled` (`ASI02`/`ASI03`), `memoryProvenanceVerified` (`ASI06`), `delegationDepthMax <= 4` (`ASI07`/`ASI08`), capped MCP sampling, and pinned `mcpSchemaHashes` verification (`scripts/ai_security_scan.py`).
+In the repository's reference artifacts, [`schemas/evidence-pack.schema.json`](../schemas/evidence-pack.schema.md) and [`policies/cp8_cp9_admission.rego`](../policies/cp8_cp9_admission.md) model and enforce `intentGateEnabled` (`ASI02`/`ASI03`), `memoryProvenanceVerified` (`ASI06`), `delegationDepthMax <= 4` (`ASI07`/`ASI08`), capped MCP sampling, `pdpTimeoutFailClosed` (`AISVS C9.5.8`), `skillsPinned` (`C9.3.10`–`C9.3.14`), `mcpLaunchConfigBound` (`C10.4.22`), `mcpElicitationNoSecrets` (`C10.4.18`), `senderConstrainedTokensRequired` (`C10.3.5` mTLS/DPoP), and pinned `mcpSchemaHashes` verification (`scripts/ai_security_scan.py`).
+
+Concrete MCP & agentic engineering controls adopted from OWASP AISVS (`v1.01` & `v1.02-dev`):
+- **Skill / instruction pinning (`C9.3.10`–`C9.3.14`):** Version-pin agent skill bundles, review executable scripts and `allowed-tools` scopes, and prevent unsanitized dynamic skill injection (`skillsPinned`).
+- **HTTP transport & token binding (`C10.3.3`, `C10.3.5`):** Validate `Origin`/`Host` headers on Streamable HTTP MCP transports to stop DNS rebinding, and prefer sender-constrained tokens (mTLS or DPoP) across untrusted boundaries.
+- **Schema SSRF, DoS, and elicitation hygiene (`C10.4.13`–`C10.4.15`, `C10.4.18`, `C10.4.22`):** Reject remote `$ref` URIs (`MCP-REF-01`), bound schema nesting/property counts (`MCP-SCHEMADEPTH-01`), forbid credentials or payment fields inside MCP elicitation forms (`MCP-ELICIT-01`), and lock STDIO/URL launch configuration to explicit user consent (`mcpLaunchConfigBound`).
+- **AI coding-agent session logs (`AISVS v1.01 Appendix C: AC.3.7, AC.8`):** Periodically scan IDE/agent conversation transcripts and MCP session logs for leaked API keys, tokens, and PII with automated redaction before retention or indexing.
 
 See [Chapter 7 — MCP security](07-llm-rag-security.md#model-context-protocol-mcp-security) for OWASP MCP Top 10 mapping, gateway patterns, `mcps-audit`, and Snyk Agent Scan (mcp-scan) for installed configs.
 

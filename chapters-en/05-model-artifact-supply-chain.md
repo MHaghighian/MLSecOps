@@ -344,6 +344,7 @@ Before model release, numerical and reviewable criteria must be defined.
 | `Backdoor Activation` | Hidden behavior activation must be zero |
 | `Critical Vulnerability` | No critical vulnerability in `Artifact` is allowed |
 | Model signature | Model and evidence must be signed with a valid key |
+| Post-quantization safety re-check | Quantized artifacts (`AWQ`, `GPTQ`, `GGUF`, `INT4`) must pass CP 7 safety/alignment evaluation on the quantized weights (`modelArtifact.quantizationReEvaluated`) |
 
 If any criterion exceeds the defined threshold, the model must not enter `Production` and hardening or retraining must be performed.
 
@@ -352,6 +353,7 @@ If any criterion exceeds the defined threshold, the model must not enter `Produc
 **Frameworks and standards**
 - NIST AI RMF: Measure / Manage (acceptance thresholds and risk treatment)
 - OWASP ML Top 10 (draft): validation before deployment themes
+- OWASP AISVS v1.01: `C3.2.2` (re-evaluate safety and alignment after quantization)
 
 **Implementation guidance (this guide)**
 - [Release decision model](06-pipeline.md#release-decision-model) (Chapter 6)

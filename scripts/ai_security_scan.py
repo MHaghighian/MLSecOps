@@ -64,6 +64,10 @@ _CLEARTEXT_REMOTE_RE = re.compile(r"(?i)^(?:http|ws)://(?!(?:localhost|127\.0\.0
 _SHELL_META_RE = re.compile(r"(?:&&|\|\||[;`|]|\$\()")
 _UNPINNED_PKG_RE = re.compile(r"^(@[^/]+/)?[A-Za-z0-9._-]+$")
 _URL_EMBEDDED_IPV4_OCTET = re.compile(r"(?:0x[0-9a-f]+|0[0-7]*|[1-9][0-9]*)", re.I)
+_REMOTE_REF_RE = re.compile(r"(?i)^(?:https?|ftp)://")
+_ELICIT_SECRET_PROP_RE = re.compile(
+    r"(?i)(?:^|_)(?:password|passphrase|api_?key|secret|access_?token|refresh_?token|private_?key|cvv|card_?number|pin)(?:_|$)"
+)
 
 _DANGEROUS_MODULES = {
     "posix",
@@ -391,6 +395,8 @@ def scan_mcp_document(doc: dict[str, Any], target: str, pinned_hashes: dict[str,
             Finding("HIGH", "MCP-SAMP-01", target, "MCP sampling enabled without explicit samplingBudgetCapped=true")
         )
 
+    _inspect_mcp_schemas(doc, target, findings)
+
     if pinned_hashes is not None:
         observed = extract_mcp_server_hashes(doc)
         rac = doc.get("runtimeAgentConfig")
@@ -414,6 +420,74 @@ def scan_mcp_document(doc: dict[str, Any], target: str, pinned_hashes: dict[str,
                 )
 
     return findings
+
+
+def _inspect_mcp_schemas(node: Any, target: str, findings: list[Finding]) -> None:
+    """Enforce AISVS C10.4.13-14 & C10.4.18 checks inside MCP tool and elicitation schemas."""
+    schema_roots: list[tuple[str, dict[str, Any]]] = []
+
+    def _collect(cur: Any, path: str) -> None:
+        if isinstance(cur, dict):
+            for k, v in cur.items():
+                if k in {"inputSchema", "outputSchema", "requestedSchema"} and isinstance(v, dict):
+                    schema_roots.append((f"{path}.{k}", v))
+                else:
+                    _collect(v, f"{path}.{k}")
+        elif isinstance(cur, list):
+            for i, item in enumerate(cur):
+                _collect(item, f"{path}[{i}]")
+
+    _collect(node, target)
+    reported_depth: set[str] = set()
+    for root_path, schema_obj in schema_roots:
+        is_elicitation = root_path.endswith(".requestedSchema")
+        stack: list[tuple[Any, str, int]] = [(schema_obj, root_path, 1)]
+        max_depth = 1
+        key_count = 0
+        while stack:
+            cur, cur_path, depth = stack.pop()
+            if depth > max_depth:
+                max_depth = depth
+            if isinstance(cur, dict):
+                key_count += len(cur)
+                ref_val = cur.get("$ref")
+                if isinstance(ref_val, str) and _REMOTE_REF_RE.search(ref_val.strip()):
+                    findings.append(
+                        Finding(
+                            "CRITICAL",
+                            "MCP-REF-01",
+                            cur_path,
+                            f"External JSON Schema $ref URI {ref_val!r} risks SSRF / schema substitution (AISVS C10.4.14)",
+                        )
+                    )
+                if is_elicitation and isinstance(cur.get("properties"), dict):
+                    for prop_name in cur["properties"]:
+                        if _ELICIT_SECRET_PROP_RE.search(str(prop_name)):
+                            findings.append(
+                                Finding(
+                                    "HIGH",
+                                    "MCP-ELICIT-01",
+                                    f"{cur_path}.properties.{prop_name}",
+                                    f"MCP form elicitation requests credential/payment field {prop_name!r} (AISVS C10.4.18)",
+                                )
+                            )
+                for k, v in cur.items():
+                    if isinstance(v, (dict, list)):
+                        stack.append((v, f"{cur_path}.{k}", depth + 1))
+            elif isinstance(cur, list):
+                for idx, item in enumerate(cur):
+                    if isinstance(item, (dict, list)):
+                        stack.append((item, f"{cur_path}[{idx}]", depth + 1))
+        if (max_depth > 16 or key_count > 200) and root_path not in reported_depth:
+            reported_depth.add(root_path)
+            findings.append(
+                Finding(
+                    "HIGH",
+                    "MCP-SCHEMADEPTH-01",
+                    root_path,
+                    f"MCP JSON schema exceeds safe bounds (depth={max_depth}, keys={key_count}; AISVS C10.4.13)",
+                )
+            )
 
 
 def _is_dangerous_global(mod: str, attr: str) -> bool:
