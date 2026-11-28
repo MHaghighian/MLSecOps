@@ -638,7 +638,7 @@ pip install ml-privacy-meter
 ### 参考资料 / 来源映射
 
 **框架与标准**
-- MITRE ATLAS：上表中的技术 — https://atlas.mitre.org/（机器可读数据：https://github.com/mitre-atlas/atlas-data）
+- MITRE ATLAS：上表中的技术 — https://atlas.mitre.org/ （机器可读数据：https://github.com/mitre-atlas/atlas-data ）
 - OWASP LLM Top 10 (2025)：交叉映射见[附录 B](15-conclusion-appendix.md#附录-bmitre-atlas-映射)（第 15 章）
 
 ## 商业工具市场图谱

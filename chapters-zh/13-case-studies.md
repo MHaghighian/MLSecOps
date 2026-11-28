@@ -12,7 +12,7 @@
 
 **框架与标准**
 - MITRE ATLAS 案例研究：https://atlas.mitre.org/
-- AI 事件数据库（AI Incident Database）：https://incidentdatabase.ai/（OWASP AI Exchange：https://owaspai.org/）
+- AI 事件数据库（AI Incident Database）：https://incidentdatabase.ai/ （OWASP AI Exchange：https://owaspai.org/ ）
 
 **实施指南（本指南）**
 - [声明与证据附录（Claims & Evidence）](15-conclusion-appendix.md#附录论断与证据)（第 15 章）

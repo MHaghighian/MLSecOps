@@ -394,8 +394,8 @@
 ### 参考与来源映射
 
 **框架与标准**
-- **ISO/IEC 27090:2026**：条款 5–7 及附录 A–C（https://www.iso.org/standard/27090.html）
-- OWASP AI Exchange：开源贡献者与实施配套指南（https://owaspai.org/）
+- **ISO/IEC 27090:2026**：条款 5–7 及附录 A–C（https://www.iso.org/standard/27090.html ）
+- OWASP AI Exchange：开源贡献者与实施配套指南（https://owaspai.org/ ）
 
 **实施指南（本指南）**
 - [第 1 章 —— 与 ISO/IEC 27090:2026 的关系](01-intro.md#与-isoiec-270902026-的关系) · [第 11 章 —— 治理与 Evidence Pack](11-governance-evidence.md)
@@ -492,11 +492,11 @@
 - `lintML` (NVIDIA)、`NB Defense` (Protect AI) —— 代码规范检查器与 Notebook/ML 代码扫描器
 - `Gitleaks`、`Trivy`、`Syft`、`Grype` —— 密钥扫描 / SCA / SBOM 工具
 - `Checkov`、`tfsec`、`OPA`/`Conftest`、`Kyverno` —— IaC 与策略即代码（Policy-as-Code）
-- `Sigstore / Cosign / Rekor`、`sigstore/model-transparency`（`model-signing`）、`SLSA`、`in-toto Attestation Framework v1` / `DSSE`（https://github.com/in-toto/attestation）、`in-toto/witness`（https://github.com/in-toto/witness）、`in-toto/archivista`（https://github.com/in-toto/archivista） —— 模型签名、DSSE 步骤证明集合以及私有图谱来源存储
-- `CycloneDX 1.7 (ECMA-424)`、`cdxgen`（`aibom`）、`OWASP AIBOM Generator`、`aisbom-cli`（https://github.com/Lab700xOrg/aisbom） —— SBOM 与 ML-BOM/AI-BOM
-- `Docker Model Runner`（https://docs.docker.com/ai/model-runner/） —— 基于 OCI 打包的本地模型运行器（开发/CI）
-- `agentgateway`（https://github.com/agentgateway/agentgateway）、`mcp-firewall`（https://github.com/ressl/mcp-firewall）、`ToTra`（https://github.com/SugaC-275/ToTra）、`ThinkWatch`（https://github.com/ThinkWatchProject/ThinkWatch） —— AI/MCP 网关与代理
-- `B-AVIBench` / `AVIBench`（https://github.com/zhanghao5201/B-AVIBench）、`CircleGuardBench`（https://github.com/whitecircle/circle-guard-bench） —— 多模态与护栏评估基准
+- `Sigstore / Cosign / Rekor`、`sigstore/model-transparency`（`model-signing`）、`SLSA`、`in-toto Attestation Framework v1` / `DSSE`（https://github.com/in-toto/attestation ）、`in-toto/witness`（https://github.com/in-toto/witness ）、`in-toto/archivista`（https://github.com/in-toto/archivista ） —— 模型签名、DSSE 步骤证明集合以及私有图谱来源存储
+- `CycloneDX 1.7 (ECMA-424)`、`cdxgen`（`aibom`）、`OWASP AIBOM Generator`、`aisbom-cli`（https://github.com/Lab700xOrg/aisbom ） —— SBOM 与 ML-BOM/AI-BOM
+- `Docker Model Runner`（https://docs.docker.com/ai/model-runner/ ） —— 基于 OCI 打包的本地模型运行器（开发/CI）
+- `agentgateway`（https://github.com/agentgateway/agentgateway ）、`mcp-firewall`（https://github.com/ressl/mcp-firewall ）、`ToTra`（https://github.com/SugaC-275/ToTra ）、`ThinkWatch`（https://github.com/ThinkWatchProject/ThinkWatch ） —— AI/MCP 网关与代理
+- `B-AVIBench` / `AVIBench`（https://github.com/zhanghao5201/B-AVIBench ）、`CircleGuardBench`（https://github.com/whitecircle/circle-guard-bench ） —— 多模态与护栏评估基准
 - `AI-exploits` (Protect AI)、`AI-Infra-Guard` (Tencent)、`Agentic Security`、`PurpleLlama` (Meta)、`Mindgard CLI` —— MLOps 基础设施与 Agent 测试工具
 - `PrivacyRaven` (Trail of Bits)、`ML Privacy Meter`、`TensorFlow Privacy`、`OpenDP` —— 隐私审计与差分隐私工具
 - `huntr.com` —— 专注于 AI/ML 的漏洞赏金平台
@@ -526,7 +526,7 @@
 - Carlini, N. & Wagner, D. (2017). *Towards Evaluating the Robustness of Neural Networks*.
 - Trail of Bits (2024). *LeftoverLocals (CVE-2023-4969)*. https://blog.trailofbits.com/2024/01/16/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/
 - HiddenLayer. *SILENT SABOTAGE* —— 滥用 Pickle 转 SafeTensors 转换机器人的攻击研究。https://hiddenlayer.com/research/silent-sabotage/
-- HiddenLayer (2024). *NOT SO CLEAR: How MLOps Solutions Can Muddy the Waters of Your Supply Chain* (ClearML). https://www.hiddenlayer.com/innovation-hub（安全公告：https://nvd.nist.gov/vuln/detail/CVE-2024-24590）
+- HiddenLayer (2024). *NOT SO CLEAR: How MLOps Solutions Can Muddy the Waters of Your Supply Chain* (ClearML). https://www.hiddenlayer.com/innovation-hub （安全公告：https://nvd.nist.gov/vuln/detail/CVE-2024-24590 ）
 - Mithril Security (2023). *PoisonGPT*. https://blog.mithrilsecurity.io/ · https://github.com/mithril-security
 - Röttger, P. et al. (2024). *Safety-Tuned LLMs Are Not Safer*（过度拒绝与安全性权衡）。
 - Sigstore Blog (2025). *Practical Model Signing with Sigstore — model-transparency v1.0*.
@@ -561,7 +561,7 @@
 | `Package Hallucination`（软件包幻觉） | Spracklen et al., *We Have a Package for You* (2024) |
 | `Embedding Inversion`（嵌入向量反演） | Morris et al., *Text Embeddings Reveal (Almost) As Much As Text* (2023) |
 | 合成文本泄露（`The Canary's Echo`） | Meeus et al. (ICML 2025); https://arxiv.org/abs/2502.14921 |
-| 跨模型 KV 复用（`VReparo`） | https://arxiv.org/abs/2610.15721（前沿研究） |
+| 跨模型 KV 复用（`VReparo`） | https://arxiv.org/abs/2610.15721 （前沿研究） |
 | `Advanced Backdoors (RLHF/CoT/Edit)`（高级后门） | Rando & Tramèr (2024), Xiang et al. (2024), Li et al. (2024) |
 | `SILENT SABOTAGE / ClearML` | HiddenLayer Research; https://hiddenlayer.com/research/silent-sabotage/ ; https://www.hiddenlayer.com/innovation-hub (CVE-2024-24590) |
 | `PoisonGPT` 供应链演示 | Mithril Security, *PoisonGPT* (2023); https://blog.mithrilsecurity.io/ · https://github.com/mithril-security |

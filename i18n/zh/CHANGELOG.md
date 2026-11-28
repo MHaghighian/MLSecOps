@@ -184,7 +184,7 @@
 
 ### Added
 
-- **GitHub Pages** 文档站点：https://mhaghighian.github.io/MLSecOps/（MkDocs Material、Mermaid）。
+- **GitHub Pages** 文档站点：https://mhaghighian.github.io/MLSecOps/ （MkDocs Material、Mermaid）。
 - 公开测试版 README 重构：快速开始、下载、社区反馈、发布文档。
 - [GETTING-STARTED.md](../../GETTING-STARTED.zh.md)、[RELEASING.md](https://github.com/MHaghighian/MLSecOps/blob/main/RELEASING.md)、[releases/README.md](https://github.com/MHaghighian/MLSecOps/blob/main/releases/README.md)。
 - **第 16 章** Kubernetes 部署参考。
