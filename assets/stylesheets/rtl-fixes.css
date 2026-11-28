@@ -1,0 +1,9 @@
+/* Keep code blocks, terminal commands, paths, and Mermaid diagrams strictly LTR inside RTL (fa) layout. */
+[dir="rtl"] pre,
+[dir="rtl"] code,
+[dir="rtl"] .highlight,
+[dir="rtl"] .mermaid {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}

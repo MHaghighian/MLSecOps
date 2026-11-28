@@ -1,0 +1,121 @@
+site_name: MLSecOps 参考模型与实践指南
+site_url: https://mhaghighian.github.io/MLSecOps/zh/
+site_description: >-
+  开源 MLSecOps 参考模型与实践指南：涵盖 AI 安全、生命周期控制点、Evidence Pack 模式、
+  OPA 策略即代码、LLM/RAG/智能体安全以及安全 MLOps。
+repo_url: https://github.com/MHaghighian/MLSecOps
+repo_name: MHaghighian/MLSecOps
+edit_uri: ""
+docs_dir: docs-zh
+
+copyright: Copyright &copy; 2025–2026 Moslem Haghighian — CC BY-SA 4.0
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 深色模式
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 浅色模式
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+
+extra_javascript:
+  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+  - assets/javascripts/mermaid-init.js
+
+nav:
+  - 首页: index.md
+  - 快速上手: getting-started.md
+  - 更新日志: changelog.md
+  - 参考制品:
+      - Evidence Pack 模式: schemas/README.md
+      - 模式字段定义: schemas/evidence-pack.schema.md
+      - 示例实例: schemas/evidence-pack.example.md
+      - OPA / Conftest 策略: policies/README.md
+      - CP8-CP9 准入策略: policies/cp8_cp9_admission.md
+      - Kubernetes 工作负载策略: policies/k8s/README.md
+      - Witness 与 Archivista 策略: policies/witness/README.md
+      - AARM 对齐映射: references/aarm-alignment.md
+      - 标准对齐与 MLS 合规基线: references/standards-alignment.md
+      - in-toto、Witness 与 Archivista: references/intoto-witness-archivista.md
+      - 受控评测基准: references/evaluation-benchmark.md
+  - 指南正文:
+      - 总目录: chapters-zh/TABLE-OF-CONTENTS.md
+      - "1 引言与摘要": chapters-zh/01-intro.md
+      - "2 范围与威胁模型": chapters-zh/02-scope-risk-threat-model.md
+      - "3 自主 AI 威胁态势": chapters-zh/03-threat-landscape.md
+      - "4 数据安全与隐私": chapters-zh/04-data-security-privacy.md
+      - "5 模型与供应链": chapters-zh/05-model-artifact-supply-chain.md
+      - "6 生命周期控制模型": chapters-zh/06-pipeline.md
+      - "7 LLM 与 RAG 安全": chapters-zh/07-llm-rag-security.md
+      - "8 智能体 AI 安全": chapters-zh/08-agentic-ai-security.md
+      - "9 反模式": chapters-zh/09-anti-patterns.md
+      - "10 监控与 SOC 响应": chapters-zh/10-monitoring-soc-ir.md
+      - "11 治理与 Evidence Pack": chapters-zh/11-governance-evidence.md
+      - "12 威胁-控制-工具映射": chapters-zh/12-threat-control-tools-map.md
+      - "13 案例研究": chapters-zh/13-case-studies.md
+      - "14 成熟度路线图": chapters-zh/14-maturity-roadmap.md
+      - "15 总结与附录": chapters-zh/15-conclusion-appendix.md
+      - "16 Kubernetes 部署参考": chapters-zh/16-kubernetes-deployment-reference.md
+      - "附录 E 实施参考": chapters-zh/17-appendix-e-implementation-reference.md
+  - 项目管理:
+      - 治理规范: governance.md
+      - 安全策略: security.md
+      - 贡献指南: contributing.md
+      - DCO 声明: dco.md
+      - 仓库设计: design.md
+      - 发布说明: release-notes.md
+      - 发布完整性: release-integrity.md
+      - 发布流程: releasing.md
+
+extra:
+  version: 1.5.0
+  alternate:
+    - name: English
+      link: /MLSecOps/
+      lang: en
+    - name: فارسی
+      link: /MLSecOps/fa/
+      lang: fa
+    - name: 中文 (简体)
+      link: /MLSecOps/zh/
+      lang: zh
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/MHaghighian/MLSecOps
+    - icon: fontawesome/solid/globe
+      link: https://mhsec.me

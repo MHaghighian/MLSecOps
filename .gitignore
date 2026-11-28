@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 docs/
+docs-fa/
+docs-zh/
 site/
 dist/
 _docx_assets/

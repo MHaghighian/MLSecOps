@@ -1,0 +1,124 @@
+site_name: مدل مرجع و راهنمای عملی MLSecOps
+site_url: https://mhaghighian.github.io/MLSecOps/fa/
+site_description: >-
+  مدل مرجع متن‌باز MLSecOps و راهنمای عملی برای امنیت هوش مصنوعی، کنترل‌های چرخه عمر،
+  طرح‌واره‌های Evidence Pack، سیاست‌گذاری OPA، امنیت LLM/RAG/ایجنت‌ها و MLOps امن.
+repo_url: https://github.com/MHaghighian/MLSecOps
+repo_name: MHaghighian/MLSecOps
+edit_uri: ""
+docs_dir: docs-fa
+
+copyright: Copyright &copy; 2025–2026 Moslem Haghighian — CC BY-SA 4.0
+
+theme:
+  name: material
+  language: fa
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: حالت تاریک
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: حالت روشن
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+
+extra_css:
+  - assets/stylesheets/rtl-fixes.css
+
+extra_javascript:
+  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+  - assets/javascripts/mermaid-init.js
+
+nav:
+  - خانه: index.md
+  - شروع سریع: getting-started.md
+  - تاریخچه تغییرات: changelog.md
+  - آرتیفکت‌های مرجع:
+      - طرح‌واره Evidence Pack: schemas/README.md
+      - تعریف فیلدهای طرح‌واره: schemas/evidence-pack.schema.md
+      - نمونه‌های تکمیل‌شده: schemas/evidence-pack.example.md
+      - سیاست‌های OPA / Conftest: policies/README.md
+      - سیاست پذیرش CP8-CP9: policies/cp8_cp9_admission.md
+      - سیاست بار کاری کوبرنتیز: policies/k8s/README.md
+      - سیاست Witness و Archivista: policies/witness/README.md
+      - هم‌ترازی AARM: references/aarm-alignment.md
+      - هم‌ترازی استانداردها و پروفایل MLS: references/standards-alignment.md
+      - راهنمای in-toto و Witness و Archivista: references/intoto-witness-archivista.md
+      - بنچمارک کنترل‌شده: references/evaluation-benchmark.md
+  - راهنما:
+      - فهرست مطالب: chapters-fa/TABLE-OF-CONTENTS.md
+      - "۱ مقدمه": chapters-fa/01-intro.md
+      - "۲ دامنه و مدل تهدید": chapters-fa/02-scope-risk-threat-model.md
+      - "۳ تهدیدهای هوش مصنوعی خودمختار": chapters-fa/03-threat-landscape.md
+      - "۴ امنیت داده و حریم خصوصی": chapters-fa/04-data-security-privacy.md
+      - "۵ مدل و زنجیره تامین": chapters-fa/05-model-artifact-supply-chain.md
+      - "۶ مدل کنترل چرخه عمر": chapters-fa/06-pipeline.md
+      - "۷ امنیت LLM و RAG": chapters-fa/07-llm-rag-security.md
+      - "۸ امنیت هوش مصنوعی ایجنتی": chapters-fa/08-agentic-ai-security.md
+      - "۹ الگوهای نادرست": chapters-fa/09-anti-patterns.md
+      - "۱۰ پایش و SOC": chapters-fa/10-monitoring-soc-ir.md
+      - "۱۱ حاکمیت و Evidence Pack": chapters-fa/11-governance-evidence.md
+      - "۱۲ نقشه تهدید-کنترل-ابزار": chapters-fa/12-threat-control-tools-map.md
+      - "۱۳ مطالعات موردی": chapters-fa/13-case-studies.md
+      - "۱۴ نقشه راه بلوغ": chapters-fa/14-maturity-roadmap.md
+      - "۱۵ نتیجه‌گیری و پیوست‌ها": chapters-fa/15-conclusion-appendix.md
+      - "۱۶ مرجع استقرار کوبرنتیز": chapters-fa/16-kubernetes-deployment-reference.md
+      - "پیوست E مرجع پیاده‌سازی": chapters-fa/17-appendix-e-implementation-reference.md
+  - پروژه:
+      - حاکمیت: governance.md
+      - سیاست امنیتی: security.md
+      - مشارکت: contributing.md
+      - تعهدنامه DCO: dco.md
+      - طراحی مخزن: design.md
+      - یادداشت‌های انتشار: release-notes.md
+      - یکپارچگی انتشار: release-integrity.md
+      - فرآیند انتشار: releasing.md
+
+extra:
+  version: 1.5.0
+  alternate:
+    - name: English
+      link: /MLSecOps/
+      lang: en
+    - name: فارسی
+      link: /MLSecOps/fa/
+      lang: fa
+    - name: 中文 (简体)
+      link: /MLSecOps/zh/
+      lang: zh
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/MHaghighian/MLSecOps
+    - icon: fontawesome/solid/globe
+      link: https://mhsec.me

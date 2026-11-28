@@ -1,5 +1,7 @@
 # MLSecOps Reference Model & Practical Guide
 
+> **Languages:** **English (Default)** · [فارسی (Persian)](README.fa.md) · [中文 (简体)](README.zh.md)
+
 > **Open-source MLSecOps reference model and practical guide for AI security, LLM/RAG, agentic AI, and secure MLOps.**
 
 [![Status](https://img.shields.io/badge/status-stable-blue)](CHANGELOG.md)

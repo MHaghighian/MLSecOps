@@ -12,6 +12,7 @@ import sys
 import unittest
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
@@ -41,6 +42,7 @@ def check_workflows_and_encoding() -> None:
 
     no_bom_paths = [
         ROOT / "assets" / "javascripts" / "mermaid-init.js",
+        *(ROOT / "assets" / "stylesheets").glob("*.css"),
         *(ROOT / "policies").rglob("*.rego"),
         *(ROOT / "schemas").rglob("*.json"),
         *(ROOT / "scripts").glob("*.py"),
@@ -51,12 +53,13 @@ def check_workflows_and_encoding() -> None:
             raise AssertionError(f"Unexpected UTF-8 BOM in {p.relative_to(ROOT)}")
 
     citation = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
-    mkdocs_txt = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
-    m_ver_match = re.search(r"(?m)^extra:\s*\n(?:[ \t]+[^\n]*\n)*?[ \t]+version:\s*([^\s#]+)", mkdocs_txt)
     c_ver = str(citation.get("version", "")).strip()
-    m_ver = m_ver_match.group(1).strip("'\"") if m_ver_match else ""
-    if not c_ver or c_ver != m_ver:
-        raise AssertionError(f"Version drift: CITATION.cff={c_ver!r} vs mkdocs.yml={m_ver!r}")
+    for mk_name in ("mkdocs.yml", "mkdocs.fa.yml", "mkdocs.zh.yml"):
+        mk_txt = (ROOT / mk_name).read_text(encoding="utf-8")
+        m_ver_match = re.search(r"(?m)^extra:\s*\n(?:[ \t]+[^\n]*\n)*?[ \t]+version:\s*([^\s#]+)", mk_txt)
+        m_ver = m_ver_match.group(1).strip("'\"") if m_ver_match else ""
+        if not c_ver or c_ver != m_ver:
+            raise AssertionError(f"Version drift: CITATION.cff={c_ver!r} vs {mk_name}={m_ver!r}")
     pages_txt = (ROOT / ".github" / "prepare_pages.py").read_text(encoding="utf-8")
     if f"**v{c_ver}**" not in pages_txt:
         raise AssertionError(f"Version drift: prepare_pages.py banner does not contain **v{c_ver}**")
@@ -188,7 +191,7 @@ def check_evidence_pack_schema() -> None:
 
 
 def check_chapters_code_and_diagrams() -> None:
-    chapters = sorted((ROOT / "chapters-en").glob("*.md"))
+    en_chapters = sorted((ROOT / "chapters-en").glob("*.md"))
     src_dir = ROOT / "assets" / "diagrams" / "source"
     png_dir = ROOT / "assets" / "diagrams"
     fence_re = re.compile(r"```([a-zA-Z0-9_-]*)\s*\n(.*?)```", re.S)
@@ -198,31 +201,37 @@ def check_chapters_code_and_diagrams() -> None:
         for f in sorted(src_dir.glob("*.mmd"))
     }
 
-    for ch in chapters:
-        txt = ch.read_text(encoding="utf-8")
-        prefix = ch.stem + "_"
-        cand_norms = [norm for name, norm in mmd_norms.items() if name.startswith(prefix)]
-        for m in fence_re.finditer(txt):
-            lang = m.group(1).lower()
-            body = m.group(2)
-            if lang in ("yaml", "yml"):
-                list(yaml.safe_load_all(body))
-            elif lang == "json":
-                json.loads(body)
-            elif lang == "mermaid":
-                norm = "\n".join(l.rstrip() for l in body.strip().splitlines())
-                if norm not in cand_norms:
-                    raise AssertionError(f"Inline mermaid in {ch.name} does not match any {ch.stem}_*.mmd")
+    total_checked = 0
+    for lang_dir in ("chapters-en", "chapters-fa", "chapters-zh"):
+        chs = sorted((ROOT / lang_dir).glob("*.md"))
+        if len(chs) != len(en_chapters):
+            raise AssertionError(f"Chapter count mismatch in {lang_dir}: {len(chs)} vs {len(en_chapters)}")
+        for ch in chs:
+            txt = ch.read_text(encoding="utf-8")
+            prefix = ch.stem + "_"
+            cand_norms = [norm for name, norm in mmd_norms.items() if name.startswith(prefix)]
+            for m in fence_re.finditer(txt):
+                lang = m.group(1).lower()
+                body = m.group(2)
+                if lang in ("yaml", "yml"):
+                    list(yaml.safe_load_all(body))
+                elif lang == "json":
+                    json.loads(body)
+                elif lang == "mermaid":
+                    norm = "\n".join(l.rstrip() for l in body.strip().splitlines())
+                    if norm not in cand_norms:
+                        raise AssertionError(f"Inline mermaid in {lang_dir}/{ch.name} does not match any {ch.stem}_*.mmd")
 
-        for ref in re.finditer(r"assets/diagrams/([^)\s]+\.png)", txt):
-            if not (png_dir / ref.group(1)).is_file():
-                raise AssertionError(f"Missing diagram PNG {ref.group(1)} referenced in {ch.name}")
+            for ref in re.finditer(r"assets/diagrams/([^)\s]+\.png)", txt):
+                if not (png_dir / ref.group(1)).is_file():
+                    raise AssertionError(f"Missing diagram PNG {ref.group(1)} referenced in {lang_dir}/{ch.name}")
+            total_checked += 1
 
     for mmd_name in mmd_norms:
         png_name = mmd_name[:-4] + ".png"
         if not (png_dir / png_name).is_file():
             raise AssertionError(f"Missing PNG companion for {mmd_name}")
-    print(f"OK chapters & diagrams: {len(chapters)} files, syntax/parity verified")
+    print(f"OK chapters & diagrams: {total_checked} files (EN/FA/ZH), syntax/parity verified")
 
 
 def check_release_manifest() -> None:
@@ -254,6 +263,19 @@ def check_release_manifest() -> None:
         "references/EVALUATION-BENCHMARK.md",
         "tests/test_ai_security_scan.py",
         "assets/javascripts/mermaid-init.js",
+        "assets/stylesheets/rtl-fixes.css",
+        "README.fa.md",
+        "README.zh.md",
+        "GETTING-STARTED.fa.md",
+        "GETTING-STARTED.zh.md",
+        "mkdocs.fa.yml",
+        "mkdocs.zh.yml",
+        "chapters-fa/01-intro.md",
+        "chapters-zh/01-intro.md",
+        "references/fa/STANDARDS-ALIGNMENT.md",
+        "references/zh/STANDARDS-ALIGNMENT.md",
+        "i18n/fa/CHANGELOG.md",
+        "i18n/zh/CHANGELOG.md",
     ]
     missing = [r for r in required if r not in files]
     if missing:
@@ -345,7 +367,9 @@ def run_conftest(conftest_bin: str | None, require: bool) -> None:
 
 def run_mkdocs_strict() -> None:
     subprocess.run([sys.executable, str(ROOT / ".github" / "prepare_pages.py")], cwd=ROOT, check=True)
-    subprocess.run(["mkdocs", "build", "--strict"], cwd=ROOT, check=True)
+    subprocess.run(["mkdocs", "build", "--strict", "-f", "mkdocs.yml", "-d", "site"], cwd=ROOT, check=True)
+    subprocess.run(["mkdocs", "build", "--strict", "-f", "mkdocs.fa.yml", "-d", "site/fa"], cwd=ROOT, check=True)
+    subprocess.run(["mkdocs", "build", "--strict", "-f", "mkdocs.zh.yml", "-d", "site/zh"], cwd=ROOT, check=True)
     from bs4 import BeautifulSoup
 
     site = ROOT / "site"
@@ -369,6 +393,7 @@ def run_mkdocs_strict() -> None:
 
     for p, href in links_by_page:
         target_str, frag = (href.split("#", 1) + [""])[:2]
+        frag = unquote(frag)
         if not target_str:
             target = p.resolve()
         else:
@@ -387,7 +412,7 @@ def run_mkdocs_strict() -> None:
                 raise AssertionError(f"Broken built link in {p.relative_to(site)}: {href}")
         if frag and frag not in ids_by_page.get(target, set()):
             raise AssertionError(f"Broken built anchor in {p.relative_to(site)}: {href}")
-    print(f"OK mkdocs & HTML audit: {len(html_files)} pages, 0 broken links/anchors")
+    print(f"OK mkdocs & HTML audit: {len(html_files)} pages (EN/FA/ZH), 0 broken links/anchors")
 
 
 def main() -> int:

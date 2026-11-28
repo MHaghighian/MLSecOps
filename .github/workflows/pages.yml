@@ -44,8 +44,11 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
         run: python .github/inject_google_verification.py
 
-      - name: Build site
-        run: mkdocs build --strict
+      - name: Build site (EN default + FA + ZH)
+        run: |
+          mkdocs build --strict -f mkdocs.yml -d site
+          mkdocs build --strict -f mkdocs.fa.yml -d site/fa
+          mkdocs build --strict -f mkdocs.zh.yml -d site/zh
 
       - name: Fix artifact permissions
         run: chmod -R +rX site

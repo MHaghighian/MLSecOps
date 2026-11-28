@@ -1,0 +1,46 @@
+# طرح‌واره JSON بسته شواهد (Evidence Pack)
+
+طرح‌واره JSON ماشین‌خوان ([Draft 2020-12](../evidence-pack.schema.json)) هم‌راستا با تم‌های CycloneDX 1.6/1.7 و نقاط کنترل MLSecOps **4 / 7 / 8 / 9**.
+
+- فایل‌های طرح‌واره: [`evidence-pack.schema.json`](../evidence-pack.schema.json) · [`mlsecops-attestation.v1.schema.json`](../mlsecops-attestation.v1.schema.json) (بیانیه `in-toto` v1) · [`dsse-envelope.v1.schema.json`](../dsse-envelope.v1.schema.json) (پاکت DSSE)
+- نمونه‌های تکمیل‌شده: [راهنمای نمونه‌ها](evidence-pack.example.md) (`Agentic-MCP` + `Managed-API` + `Pretraining-Distributed` + `in-toto` v1 + `DSSE`)
+- راهنماهای انطباق و اصالت: [هم‌ترازی استانداردها و پروفایل `MLS-*`](../../references/fa/STANDARDS-ALIGNMENT.md) · [in-toto، Witness و Archivista](../../references/fa/INTOTO-WITNESS-ARCHIVISTA.md)
+- نمای کلی: [README طرح‌واره‌ها](README.md) · سیاست پذیرش: [`policies/cp8_cp9_admission`](../../policies/fa/cp8_cp9_admission.md)
+
+## ساختار سطح بالا و قرارداد فیلدها
+
+| شیء / فیلد | الزامی | محدودیت‌های کلیدی |
+|---|---|---|
+| `bomFormat` / `specVersion` / `version` | بله | `"CycloneDX"`، `"1.6"` یا `"1.7"`، عدد صحیح `>= 1` |
+| `metadata` | بله | مقدار `timestamp` با قالب سخت‌گیرانه RFC-3339 (`date-time` + `pattern`)، فهرست مقادیر `systemScope` (`Classical-ML`، `LLM-RAG`، `Agentic-MCP`، `Multimodal-Edge`، `Managed-API`، `Pretraining-Distributed`)، `sharedResponsibilityRecord` (`modelOwner`، `platformOwner`، `socOwner`) |
+| `lifecycleControlGates` | بله | `cp4_dataAndRagAclGate.status` (`PASS`/`BLOCK`)، `cp7_adversarialAndRedTeamGate` (`status`، `unreadableArtifactsDetected`، `redTeamPhasesCompleted` `0..8`، `agentMisalignmentScore` `0..1`)، `cp8_releaseDecisionGate` (`decision`: `APPROVED`/`REJECTED`، `approverRole`، `boundToCp9Digest`: `sha256:<64-hex>`) |
+| `cryptographicProvenance` | بله | `cp9_checkpointVerified` (`boolean`)، `signatureMethod` (`minLength: 1`)، `teeAttestationProvider` اختیاری، `mcpSchemaHashes` اختیاری (`serverName -> 64-hex SHA-256`) |
+| `conformanceProfile` | اختیاری | `profileVersion`، `targetLevel` (`1` / `2` / `3`)، آرایه `controlIds[]` منطبق با `^MLS-(?:CP\|SC\|DT\|AG\|RT\|TR)-[0-9]{2}$` |
+| `components` | اختیاری | آرایه BOM (`name`، `type`، `hashes[]`، `properties[]` مانند `aisbom:unreadable`) |
+| `modelArtifact` | شرطی | الزامی مگر آنکه `systemScope == "Managed-API"`؛ `sha256Digest` (`sha256:<64-hex>`) |
+| `managedApiConfig` | شرطی | الزامی هنگام `systemScope == "Managed-API"`؛ `configSnapshotHash` (`sha256:<64-hex>`)، `provider`، `deploymentId`، `region`، `apiVersion` |
+| `dataProvenance` | اختیاری | `datasetVersion`، `lineageUri`، `piiScanResult` (`PASS`/`FAIL`)، `vectorIndexVersionHash`، `backupRevocationVerified` |
+| `localRunnerConfig` | اختیاری | فیلدهای پیوست `E.1.7` (`modelOciDigest`، `modelRegistry`، `engineVersion`، `tcpHostExposed`، `networkIsolated`) |
+| `trainingClusterConfig` | شرطی | الزامی هنگام `systemScope == "Pretraining-Distributed"` (`E.1.8`)؛ `topology` (`DDP`/`FSDP`/`Zero-3`/`RLHF-PPO`/`DPO`/`Hybrid`)، `collectiveNetworkIsolated`، `workerAttestationVerified`، `checkpointSignedAndDigestBound`، `preferenceDataProvenanceVerified`، `gradientClippingActive`، `intermediateStageValidated`، `dpTrainingApplied` |
+| `inferenceConfig` | اختیاری | `crossModelKvCacheReuse`، `kvAlignmentControlActive`، `tenantKvPartitioned` |
+| `runtimeAgentConfig` | شرطی | الزامی هنگام `systemScope == "Agentic-MCP"` (نیازمند `killSwitchEnabled`، `scopedCredentialsRequired`)؛ همچنین شامل نوع‌دهی `intentGateEnabled`، `memoryStoreEnabled`، `memoryProvenanceVerified`، `delegationDepthMax` (`0..10`)، `samplingEnabled`، `samplingBudgetCapped` و `mcpTools[]` (`serverName`، `transport`، `endpoint`، `currentSchemaHash`) |
+| `runtimeTelemetry` | اختیاری | `siemFeedActive`، `rawPromptLoggingDisabled` |
+
+## محدودیت‌های شرطی `allOf` و تضمین‌های QA منفی
+
+1. **دامنه Managed-API:** نیازمند `managedApiConfig.configSnapshotHash` است؛ `modelArtifact` الزامی نیست.
+2. **تمام دامنه‌های غیرمدیریت‌شده (`Classical-ML`، `LLM-RAG`، `Agentic-MCP`، `Multimodal-Edge`، `Pretraining-Distributed`):** نیازمند `modelArtifact.sha256Digest` هستند.
+3. **دامنه Agentic-MCP:** نیازمند `runtimeAgentConfig` به‌همراه `killSwitchEnabled` و `scopedCredentialsRequired` است.
+4. **دامنه Pretraining-Distributed:** نیازمند `trainingClusterConfig` (`topology`، `collectiveNetworkIsolated`، `workerAttestationVerified`، `checkpointSignedAndDigestBound`، `preferenceDataProvenanceVerified`) است.
+5. **پاکت `in-toto` v1 (`mlsecops-attestation.v1.schema.json`):** `_type == "https://in-toto.io/Statement/v1"` و `predicate` را در برابر `evidence-pack.schema.json` از طریق `referencing.Registry` محلی اعتبارسنجی می‌کند.
+6. **اعتبارسنجی سخت‌گیرانه مهر زمانی:** `scripts/verify_repo.py` خطاهای الگوی ساختاری **و** تاریخ‌های تقویمی خارج از بازه (مانند `2026-99-99T00:00:00Z`) را از طریق `@checker.checks("date-time", raises=ValueError)` آزمایش می‌کند.
+
+## اعتبارسنجی
+
+```bash
+pip install check-jsonschema
+check-jsonschema --schemafile schemas/evidence-pack.schema.json path/to/evidence-pack.json
+python scripts/verify_repo.py
+```
+
+ببینید: [فصل ۱۱ — بسته شواهد ماشین‌خوان](../../chapters-fa/11-governance-evidence.md#بسته-شواهد-قابلخواندن-برای-ماشین) و [پیوست E.4](../../chapters-fa/17-appendix-e-implementation-reference.md#e4-الگوی-بسته-شواهد-evidence-pack-template).

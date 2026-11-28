@@ -1,5 +1,7 @@
 ﻿# Getting Started
 
+> **Languages:** **English (Default)** · [فارسی (Persian)](GETTING-STARTED.fa.md) · [中文 (简体)](GETTING-STARTED.zh.md)
+
 Quick entry points for the **MLSecOps Reference Model & Practical Guide**.  
 Full section list: [TABLE-OF-CONTENTS.md](chapters-en/TABLE-OF-CONTENTS.md).
 
