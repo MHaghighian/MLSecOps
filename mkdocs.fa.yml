@@ -13,6 +13,9 @@ copyright: Copyright &copy; 2025–2026 Moslem Haghighian &amp; Arian Gharedaghi
 theme:
   name: material
   language: fa
+  font:
+    text: Vazirmatn
+    code: Roboto Mono
   palette:
     - scheme: default
       primary: indigo
