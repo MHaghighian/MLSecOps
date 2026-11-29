@@ -459,7 +459,7 @@ Each major section may end with:
 - OWASP (2025). *Top 10 for LLM Applications (2025)*. https://owasp.org/www-project-top-10-for-large-language-model-applications/
 - OWASP. *Top 10 for Agentic Applications* / *Agentic Security Initiative*.
 - OWASP. *Machine Learning Security Top 10* (`draft` status).
-- OWASP. *LLM Verification Standard (LLMSVS)* and *AI Security Verification Standard (AISVS)* (`v1.01`, `1.02-dev`, and `Appendix C: AI for Code Generation`). https://github.com/OWASP/AISVS
+- OWASP. *Machine Learning Security Verification Standard (MLSVS)* (Incubator project: https://github.com/OWASP/www-project-mlsecops-verification-standard), *LLM Verification Standard (LLMSVS)* (https://github.com/OWASP/www-project-llm-verification-standard), and *AI Security Verification Standard (AISVS)* (`v1.01`, `1.02-dev`, and `Appendix C: AI for Code Generation`: https://github.com/OWASP/AISVS).
 - OWASP. *Non-Human Identities Top 10 (2025)*. https://owasp.org/projects/non-human-identities-top-10
 - OWASP. *MCP Top 10* (2025). https://owasp.org/www-project-mcp-top-10/
 - OWASP Cheat Sheet Series. *MCP Security*. https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
