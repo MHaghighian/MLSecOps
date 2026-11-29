@@ -22,6 +22,7 @@
 |---|---|
 | **مطالعه آنلاین (توصیه‌شده)** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **مخزن کد منبع** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
+| **نویسندگان** | [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001) |
 | **وب‌سایت نگه‌دارنده** | [mhsec.me](https://mhsec.me) |
 | **آخرین انتشار** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
 | **استناد (DOI)** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
@@ -239,6 +240,8 @@ MLSecOps/
 ## استناد به این اثر
 
 برای فراداده خوانش‌پذیر ماشین به [CITATION.cff](CITATION.cff) مراجعه کنید.
+
+**نویسندگان:** [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001)
 
 ```text
 Haghighian, M., & Gharedaghi, A. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).

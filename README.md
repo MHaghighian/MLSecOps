@@ -22,6 +22,7 @@ It defines an actionable **lifecycle control model (`CP 1–10`)**, machine-read
 |---|---|
 | **Read online (recommended)** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **Source repository** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
+| **Authors** | [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001) |
 | **Maintainer site** | [mhsec.me](https://mhsec.me) |
 | **Latest release** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
 | **Cite (DOI)** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
@@ -239,6 +240,8 @@ If you review the guide and agree to be listed, we can add your name under **Com
 ## Cite this work
 
 See [CITATION.cff](CITATION.cff) for machine-readable metadata.
+
+**Authors:** [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001)
 
 ```text
 Haghighian, M., & Gharedaghi, A. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).

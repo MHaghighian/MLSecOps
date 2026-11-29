@@ -22,6 +22,7 @@
 |---|---|
 | **在线阅读（推荐）** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **源码仓库** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
+| **作者** | [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001) |
 | **维护者网站** | [mhsec.me](https://mhsec.me) |
 | **最新版本** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
 | **引用（DOI）** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
@@ -239,6 +240,8 @@ MLSecOps/
 ## 引用本作品
 
 机器可读元数据请参见 [CITATION.cff](CITATION.cff)。
+
+**作者：** [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001)
 
 ```text
 Haghighian, M., & Gharedaghi, A. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).

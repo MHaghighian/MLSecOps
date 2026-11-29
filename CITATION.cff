@@ -5,6 +5,8 @@ type: book
 authors:
   - family-names: Haghighian
     given-names: Moslem
+    alias: MHaghighian
+    website: "https://github.com/MHaghighian"
   - family-names: Gharedaghi
     given-names: Arian
     alias: ariangh001
@@ -31,6 +33,8 @@ preferred-citation:
   authors:
     - family-names: Haghighian
       given-names: Moslem
+      alias: MHaghighian
+      website: "https://github.com/MHaghighian"
     - family-names: Gharedaghi
       given-names: Arian
       alias: ariangh001
