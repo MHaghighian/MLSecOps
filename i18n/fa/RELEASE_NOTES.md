@@ -4,7 +4,7 @@
 
 ---
 
-## v1.5.0 — 2026-11-27
+## v2.0.0 — 2026-11-29
 
 **خط مبنای اصلی ISO/IEC 27090:2026 + پروفایل انطباق `MLS-*` + `in-toto` / DSSE / Witness / Archivista + پیش‌آموزش (`E.1.8`) + اسکنر ایستا و بنچمارک کنترل‌شده** — استاندارد **ISO/IEC 27090:2026** را به عنوان خط مبنای فنی اصلی امنیت هوش مصنوعی ارتقا می‌دهد، پروفایل انطباق قابل راستی‌آزمایی ماشینی `MLS-*` (`Levels 1–3` شامل `MLS-AG-03`) را با نگاشت‌های متقاطع در سطح بند (`OWASP AISVS v1.01 & 1.02-dev C1–C12 + Appendix C`، `CSA MAESTRO L1–L7`، `ISO/IEC 42001`، `NIST AI RMF`، `MITRE ATLAS`) معرفی می‌کند، کنترل‌های جزئی AISVS را در طرح‌واره/Rego/پویش MCP (`MCP-REF-01`، `MCP-SCHEMADEPTH-01`، `MCP-ELICIT-01`) یکپارچه می‌سازد، بسته‌های شواهد را در قالب `in-toto` Statement v1 + **DSSE (`application/vnd.in-toto+json`)** در کنار گردش‌کارهای منشأ **Witness** و **Archivista** بسته‌بندی می‌کند، پوشش خوشه‌های پیش‌آموزش توزیع‌شده و RLHF/DPO (`Appendix E.1.8`) را اضافه می‌کند، و اسکنر ایستای مقاوم‌شده `scripts/ai_security_scan.py` + بنچمارک قطعی `scripts/eval_benchmark.py` را ارائه می‌دهد.
 
@@ -12,7 +12,7 @@
 
 | فرمت | پیوند |
 |--------|------|
-| کد منبع (ZIP) | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.5.0.zip) |
+| کد منبع (ZIP) | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 | مارک‌داون / اسکیماها / خط‌مشی‌ها / مراجع / اسکریپت‌ها | `chapters-en/`، `schemas/`، `policies/`، `references/`، `scripts/`، `tests/` در این مخزن |
 | سایت | https://mhaghighian.github.io/MLSecOps/ |
 | نگهدارنده | https://mhsec.me |
@@ -25,6 +25,7 @@
 - **`in-toto` v1، DSSE، Witness و Archivista (`schemas/` + `policies/witness/` + `references/INTOTO-WITNESS-ARCHIVISTA.md`):** `mlsecops-attestation.v1.schema.json`، `dsse-envelope.v1.schema.json`، `--emit-intoto` / `--emit-dsse`، کمکی DSSEv1 PAE، قالب خط‌مشی Base64 OPA Rego در Witness (`git`، `material`، `product`، `command-run`) و الگوهای منشأ GraphQL/آپلود در Archivista خصوصی
 - **پیش‌آموزش توزیع‌شده و هم‌راستاسازی (`Appendix E.1.8`):** دامنه `Pretraining-Distributed` و `trainingClusterConfig` که جداسازی فابریک جمعی (`NCCL`/`RoCE`)، گواهی‌دهی کارگران، چک‌پوینت‌های میانی امضاشده، منشأ ترجیحات RLHF/DPO، برش گرادیان (gradient clipping)، راستی‌آزمایی ضد هک مدل پاداش و دروازه‌های اعتبارسنجی SFT-به-DPO را اعمال می‌کند
 - **اسکنر ایستای تعمیق‌یافته، دروازه‌های K8s/Rego و بنچمارک کنترل‌شده (`scripts/eval_benchmark.py`):** پیاده‌سازی ماشین مجازی پشته/حافظه Pickle (`CVE-2025-10157`)، بررسی‌های تفاضلی/CRC فایل ZIP (`CVE-2025-1945`/`CVE-2025-10156`)، SSTI کراندار کلید-مقدار GGUF (`CVE-2024-34359`)، پیمایش varint در ONNX (`CVE-2024-5187`)، بررسی‌های Unicode/NFKC/SSRF/MCP09/`$ref`/عمق/فراخوانی (`MCP-REF-01`، `MCP-SCHEMADEPTH-01`، `MCP-ELICIT-01`)، فایل مقاوم‌شده `policies/k8s/inference_workload.rego` و ارزیابی کنترل‌شده تکرارپذیر (`12/12` بازخوانی، `0/6` مثبت کاذب، `7/7` دقت خط‌مشی)
+- **نسخه‌های چندزبانه (فارسی + چینی ساده‌شده):** راهنماهای کامل بدون افت کیفیت در `chapters-fa/` / `chapters-zh/`، فایل‌های `README.fa.md` / `README.zh.md`، مستندات پروژه در `i18n/` و GitHub Pages چندزبانه MkDocs (پیش‌فرض انگلیسی)
 
 ---
 

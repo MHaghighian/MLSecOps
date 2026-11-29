@@ -4,17 +4,17 @@
 
 فایل‌های ازپیش‌ساخته **DOCX** (و **PDF** در صورت موفقیت تبدیل) به‌علاوه `HANDBOOK-SHA256SUMS.txt` به‌صورت خودکار توسط `.github/workflows/handbook-artifacts.yml` به انتشارهای جدید `v*.*.*` پیوست می‌شوند؛ تگ‌های تاریخی `v1.1.1`–`v1.3.0` بدون فایل‌های باینری پیوست‌شده را می‌توان به‌صورت محلی با `python scripts/build-docx.py --render-mermaid` ساخت (ببینید: [README](../../README.fa.md#ساخت-docx-توسط-خودتان)).
 
-## v1.5.0 (کنونی)
+## v2.0.0 (کنونی)
 
 | مورد | مکان |
 |------|----------|
-| کد منبع (ZIP) | [v1.5.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.5.0.zip) |
+| کد منبع (ZIP) | [v2.0.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 | مارک‌داون / اسکیماها / خط‌مشی‌ها / مراجع / اسکریپت‌ها | `chapters-en/`، `schemas/`، `policies/`، `references/`، `scripts/`، `tests/` در ریشه مخزن |
 | سایت | https://mhaghighian.github.io/MLSecOps/ |
 | نگهدارنده | https://mhsec.me |
 | Zenodo DOI | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (مفهومی؛ DOI نسخه پس از ثبت) |
 
-**انتشار:** https://github.com/MHaghighian/MLSecOps/releases/tag/v1.5.0
+**انتشار:** https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0
 
 ---
 

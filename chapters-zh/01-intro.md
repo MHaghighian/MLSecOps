@@ -1,6 +1,6 @@
 # 第 1 章：摘要与引言
 
-> **参考模型：** *MLSecOps 参考模型与实践指南（MLSecOps Reference Model & Practical Guide）* **v1.5.0** —— 一个独立的开源参考模型、控制架构及**实施参考**（[附录 E](17-appendix-e-implementation-reference.md)），配有机器可读的 [`schemas/`](../schemas/zh/README.md) 和 [`policies/`](../policies/zh/README.md)。本指南并非 OWASP、NIST 或 ISO 官方标准，也不构成法律建议。
+> **参考模型：** *MLSecOps 参考模型与实践指南（MLSecOps Reference Model & Practical Guide）* **v2.0.0** —— 一个独立的开源参考模型、控制架构及**实施参考**（[附录 E](17-appendix-e-implementation-reference.md)），配有机器可读的 [`schemas/`](../schemas/zh/README.md) 和 [`policies/`](../policies/zh/README.md)。本指南并非 OWASP、NIST 或 ISO 官方标准，也不构成法律建议。
 
 ## 摘要
 

@@ -36,7 +36,7 @@
 
 - **اصلی (Major - x.0):** نخستین انتشار پایدار یا بازنگری ساختاری (برای نمونه تثبیت مدل چرخهٔ حیات v1.0.0).  
 - **فرعی (Minor - 0.x):** به‌روزرسانی محتوا، اصلاح نگاشت‌ها، بهبودهای پیوست E.  
-- **انتشار جاری:** v1.5.0 — منبع Markdown، طرحواره‌های ماشین‌خوان و پاکت‌های `in-toto`/DSSE (`schemas/`)، سیاست‌های OPA/Conftest و Witness (`policies/`)، اسکنر ایستای بدون وابستگی برای MCP/مدل، ابزارهای محک کنترل‌شده و تضمین کیفیت (`scripts/` + `tests/`)، جدول‌های انطباق استانداردها (`references/`) و وب‌سایت مستندات؛ خروجی اختیاری DOCX/PDF از طریق CI یا `scripts/build-docx.py`.
+- **انتشار جاری:** v2.0.0 — منبع Markdown، طرحواره‌های ماشین‌خوان و پاکت‌های `in-toto`/DSSE (`schemas/`)، سیاست‌های OPA/Conftest و Witness (`policies/`)، اسکنر ایستای بدون وابستگی برای MCP/مدل، ابزارهای محک کنترل‌شده و تضمین کیفیت (`scripts/` + `tests/`)، جدول‌های انطباق استانداردها (`references/`) و وب‌سایت مستندات؛ خروجی اختیاری DOCX/PDF از طریق CI یا `scripts/build-docx.py`.
 
 نسخه‌ها را در [README.fa.md](../../README.fa.md)، [CHANGELOG.md](CHANGELOG.md) و [RELEASE_NOTES.md](RELEASE_NOTES.md) مستند کنید. فرایند انتشار: [RELEASING.md](RELEASING.md). یکپارچگی انتشار: [RELEASE-INTEGRITY.md](RELEASE-INTEGRITY.md).
 

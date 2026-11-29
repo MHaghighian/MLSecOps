@@ -1,8 +1,8 @@
 # انتشار مدل مرجع و راهنمای عملی MLSecOps
 
-چک‌لیست برای نگهدارندگان جهت انتشار **v1.5.0** و نسخه‌های بعدی.
+چک‌لیست برای نگهدارندگان جهت انتشار **v2.0.0** و نسخه‌های بعدی.
 
-**انتشار کنونی:** v1.5.0 (2026-11-27)
+**انتشار کنونی:** v2.0.0 (2026-11-27)
 
 نسخه‌های ازپیش‌ساخته **DOCX** (و **PDF** در صورت موفقیت تبدیل) به‌صورت خودکار توسط گردش‌کار **Handbook Artifacts** (`.github/workflows/handbook-artifacts.yml`) هنگام پوش شدن یک تگ `v*.*.*`، یا از طریق `workflow_dispatch` همان گردش‌کار پیوست می‌شوند. خوانندگان همچنان در صورت نیاز می‌توانند به‌صورت محلی با `scripts/build-docx.py --render-mermaid` بسازند.
 
@@ -29,25 +29,25 @@ gpg --detach-sign -a SHA256SUMS
 
 ---
 
-## چک‌لیست انتشار v1.5.0
+## چک‌لیست انتشار v2.0.0
 
 ### پیش از انتشار (محتوا و راستی‌آزمایی)
 
 - [x] ارتقای استاندارد `ISO/IEC 27090:2026` به استاندارد اصلی، پروفایل انطباق `MLS-*` (`references/STANDARDS-ALIGNMENT.md`)، `in-toto` v1 / DSSE / Witness / Archivista (`schemas/`، `policies/witness/`، `references/INTOTO-WITNESS-ARCHIVISTA.md`)، `Pretraining-Distributed` (`E.1.8`)، اسکنر مقاوم‌شده `scripts/ai_security_scan.py` و بنچمارک کنترل‌شده (`scripts/eval_benchmark.py` / `references/EVALUATION-BENCHMARK.md`)
-- [x] همگام‌سازی رشته‌های نسخه به `v1.5.0` (`CITATION.cff`، `mkdocs.yml`، `.github/prepare_pages.py`، مستندات، فصل‌ها)
+- [x] همگام‌سازی رشته‌های نسخه به `v2.0.0` (`CITATION.cff`، `mkdocs.yml`، `.github/prepare_pages.py`، مستندات، فصل‌ها)
 - [ ] اجرای `python scripts/verify_repo.py --require-conftest --with-mkdocs` و تأیید صفر یافته از `ai_security_scan.py` پیش از تگ‌گذاری
 
 ### گیت (Git)
 
 - [ ] پوش کردن `main` با کامیت‌های امضاشده با DCO (`git push origin main`)
-- [ ] `git tag -s v1.5.0 -m "MLSecOps Reference Model & Practical Guide v1.5.0"`
-- [ ] `git push origin v1.5.0`
+- [ ] `git tag -s v2.0.0 -m "MLSecOps Reference Model & Practical Guide v2.0.0"`
+- [ ] `git push origin v2.0.0`
 
 ### انتشار گیت‌هاب (GitHub Release)
 
-1. ایجاد انتشار از تگ **v1.5.0** (دارایی‌های یکپارچگی از طریق گردش‌کار Create Release؛ DOCX/PDF کتابچه راهنما از طریق گردش‌کار Handbook Artifacts به پیش‌نویس پیوست می‌شوند)
-2. عنوان: **MLSecOps v1.5.0 — MLSecOps Reference Model & Practical Guide**
-3. متن: [releases/v1.5.0-RELEASE-BODY.md](v1.5.0-RELEASE-BODY.md)
+1. ایجاد انتشار از تگ **v2.0.0** (دارایی‌های یکپارچگی از طریق گردش‌کار Create Release؛ DOCX/PDF کتابچه راهنما از طریق گردش‌کار Handbook Artifacts به پیش‌نویس پیوست می‌شوند)
+2. عنوان: **MLSecOps v2.0.0 — MLSecOps Reference Model & Practical Guide**
+3. متن: [releases/v2.0.0-RELEASE-BODY.md](v2.0.0-RELEASE-BODY.md)
 4. راستی‌آزمایی `SHA256SUMS` + `SHA256SUMS.sigstore.json` و دارایی‌های کتابچه روی پیش‌نویس انتشار، سپس کلیک روی **Publish release**.
 
 ### زنودو (Zenodo)
@@ -186,7 +186,7 @@ kubernetes
 | `v1.2.1` | بازگردانی نمودارهای درون‌خطی Mermaid + رندر Mermaid در MkDocs |
 | `v1.3.0` | نگاشت پروفایل سایبری هوش مصنوعی NIST (IR 8596 iprd)، یکپارچگی دروازه انتشار/حریم خصوصی/ناوبری، OpenSSF baseline-2 |
 | `v1.4.0` | هویت مدل مرجع و راهنمای عملی، اسکیماهای بسته شواهد CycloneDX 1.6/1.7 (`schemas/`)، خط‌مشی‌های OPA/Conftest (`CP4`/`CP7`/`CP8`/`CP9` + `policies/k8s/`)، اسکنر ایستای مدل/MCP بدون وابستگی (`scripts/ai_security_scan.py` + `tests/`)، ابطال DMR/پایگاه داده برداری، گردش‌کارهای مقاوم‌شده CI/QA/انتشار |
-| `v1.5.0` | خط مبنای اصلی ISO/IEC 27090:2026، پروفایل انطباق `MLS-*` + نگاشت‌های متقاطع OWASP AISVS/MAESTRO/ISO 42001/ATLAS، `in-toto` v1 + DSSE + Witness + Archivista، `Pretraining-Distributed` (`E.1.8`)، اسکنر تعمیق‌یافته pickle/GGUF/ZIP/ONNX/MCP09 و بنچمارک کنترل‌شده (`eval_benchmark.py`) |
+| `v2.0.0` | خط مبنای اصلی ISO/IEC 27090:2026، پروفایل انطباق `MLS-*` + نگاشت‌های متقاطع OWASP AISVS/MAESTRO/ISO 42001/ATLAS، `in-toto` v1 + DSSE + Witness + Archivista، `Pretraining-Distributed` (`E.1.8`)، اسکنر تعمیق‌یافته pickle/GGUF/ZIP/ONNX/MCP09 و بنچمارک کنترل‌شده (`eval_benchmark.py`) |
 | `v2.0.0` | تغییر مدل چرخه عمر یا تغییر ساختاری عمده |
 
 هر انتشار را در [CHANGELOG.md](CHANGELOG.md) مستند کنید.
@@ -198,7 +198,7 @@ kubernetes
 ```bash
 # From repository root
 python scripts/build-docx.py --render-mermaid
-# Output: dist/MLSecOps-Reference-Model-v1.5.0.docx
+# Output: dist/MLSecOps-Reference-Model-v2.0.0.docx
 ```
 
 فرآیند ساخت از Pandoc با **قالب مرجع** Word (`scripts/templates/reference.docx`، یا دانلود خودکار از DOCX انتشار v1.0.0) استفاده می‌کند. فایل‌های PNG نمودارها از `assets/diagrams/` برداشته می‌شوند؛ PNGهای جاافتاده را می‌توان از `assets/diagrams/source/*.mmd` با `--render-mermaid` رندر کرد. در صورت نیاز از Word یا Pandoc خروجی PDF بگیرید. فایل‌های باینری بزرگ را در `main` کامیت نکنید.

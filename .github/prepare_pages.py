@@ -31,7 +31,7 @@ NON_DOC_GH_LINKS = {
     ".github/workflows/docs-check.yml": "https://github.com/MHaghighian/MLSecOps/blob/main/.github/workflows/docs-check.yml",
     "releases/v1.3.0-RELEASE-BODY.md": "https://github.com/MHaghighian/MLSecOps/blob/main/releases/v1.3.0-RELEASE-BODY.md",
     "releases/v1.4.0-RELEASE-BODY.md": "https://github.com/MHaghighian/MLSecOps/blob/main/releases/v1.4.0-RELEASE-BODY.md",
-    "releases/v1.5.0-RELEASE-BODY.md": "https://github.com/MHaghighian/MLSecOps/blob/main/releases/v1.5.0-RELEASE-BODY.md",
+    "releases/v2.0.0-RELEASE-BODY.md": "https://github.com/MHaghighian/MLSecOps/blob/main/releases/v2.0.0-RELEASE-BODY.md",
     "scripts/README.md": "https://github.com/MHaghighian/MLSecOps/blob/main/scripts/README.md",
     "scripts/README.fa.md": "https://github.com/MHaghighian/MLSecOps/blob/main/scripts/README.fa.md",
     "scripts/README.zh.md": "https://github.com/MHaghighian/MLSecOps/blob/main/scripts/README.zh.md",
@@ -139,7 +139,7 @@ def _rewrite_for_lang(text: str, *, lang: str, bucket: str, rewrite_readme: bool
             text = text.replace("](releases-README.md)", "](https://github.com/MHaghighian/MLSecOps/blob/main/releases/README.md)")
             text = text.replace("](../../releases/", "](https://github.com/MHaghighian/MLSecOps/blob/main/releases/")
             text = text.replace("](releases/", "](https://github.com/MHaghighian/MLSecOps/blob/main/releases/")
-            text = text.replace("](v1.5.0-RELEASE-BODY.md)", "](https://github.com/MHaghighian/MLSecOps/blob/main/releases/v1.5.0-RELEASE-BODY.md)")
+            text = text.replace("](v2.0.0-RELEASE-BODY.md)", "](https://github.com/MHaghighian/MLSecOps/blob/main/releases/v2.0.0-RELEASE-BODY.md)")
             text = text.replace(f"](../../chapters-{lang}/", f"](chapters-{lang}/")
             text = text.replace(f"](../../references/{lang}/", "](references/")
             text = text.replace(f"](../../schemas/{lang}/", "](schemas/")
@@ -234,7 +234,7 @@ def build_english_docs() -> None:
 
 **Open-source MLSecOps reference model and practical guide for AI security, LLM/RAG, agentic AI, and secure MLOps.**
 
-**v1.5.0** — lifecycle control model (`CP 1–10`), machine-readable Evidence Pack schema + `in-toto` v1 / DSSE envelopes, OPA/Conftest Policy-as-Code + Witness/Archivista suites, zero-dependency static MCP/model scanner (`scripts/ai_security_scan.py`), controlled evaluation benchmark, `MLS-*` conformance profile, ISO/IEC 27090:2026 baseline, and Secure-by-Design blueprints across data, pretraining (`E.1.8`), deployment, runtime, SOC, and governance.
+**v2.0.0** — lifecycle control model (`CP 1–10`), machine-readable Evidence Pack schema + `in-toto` v1 / DSSE envelopes, OPA/Conftest Policy-as-Code + Witness/Archivista suites, zero-dependency static MCP/model scanner (`scripts/ai_security_scan.py`), controlled evaluation benchmark, `MLS-*` conformance profile, ISO/IEC 27090:2026 baseline, and Secure-by-Design blueprints across data, pretraining (`E.1.8`), deployment, runtime, SOC, and governance.
 
 [GitHub repository](https://github.com/MHaghighian/MLSecOps) · [mhsec.me](https://mhsec.me) · [Getting Started](getting-started.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780) · [OpenSSF Best Practices](https://www.bestpractices.dev/projects/15668)
 

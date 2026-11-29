@@ -5,7 +5,7 @@
 > **面向 AI 安全、LLM/RAG、智能体 AI（Agentic AI）与安全 MLOps 的开源 MLSecOps 参考模型与实践指南。**
 
 [![Status](https://img.shields.io/badge/status-stable-blue)](i18n/zh/CHANGELOG.md)
-[![Version](https://img.shields.io/badge/version-v1.5.0-lightgrey)](i18n/zh/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.0.0-lightgrey)](i18n/zh/CHANGELOG.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21206780.svg)](https://doi.org/10.5281/zenodo.21206780)
 [![Documentation](https://img.shields.io/badge/docs-mhaghighian.github.io%2FMLSecOps-blue)](https://mhaghighian.github.io/MLSecOps/)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-green.svg)](LICENSE)
@@ -23,7 +23,7 @@
 | **在线阅读（推荐）** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **源码仓库** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
 | **维护者网站** | [mhsec.me](https://mhsec.me) |
-| **最新版本** | [v1.5.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v1.5.0) |
+| **最新版本** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
 | **引用（DOI）** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
 | **OpenSSF** | [Best Practices Passing](https://www.bestpractices.dev/projects/15668) · [Baseline-2](https://www.bestpractices.dev/projects/15668) |
 
@@ -147,13 +147,13 @@
 
 ## 下载
 
-**最新版本：** **v1.5.0** · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780)
+**最新版本：** **v2.0.0** · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780)
 
 | 格式 | 链接 |
 |--------|------|
 | **文档站点** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **Markdown** | 本仓库中的 `chapters-en/` |
-| **源码包（ZIP）** | [v1.5.0 归档](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.5.0.zip) |
+| **源码包（ZIP）** | [v2.0.0 归档](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 
 全部版本：[GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases)。预构建的 **DOCX**（以及转换成功时的 **PDF**）与 `HANDBOOK-SHA256SUMS.txt` 会在推送新的 `v*.*.*` 发布标签时通过 [`.github/workflows/handbook-artifacts.yml`](.github/workflows/handbook-artifacts.yml) 自动附带；如需历史版本（`v1.1.1`–`v1.3.0`）或自定义构建，可在本地生成 Word 版本（见下文）。
 
@@ -241,7 +241,7 @@ MLSecOps/
 机器可读元数据请参见 [CITATION.cff](CITATION.cff)。
 
 ```text
-Haghighian, M. (2026). MLSecOps Reference Model & Practical Guide (v1.5.0).
+Haghighian, M. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).
 Zenodo. https://doi.org/10.5281/zenodo.21206780
 ```
 

@@ -600,7 +600,7 @@
 
 ## نسخه GitHub
 
-**انتشار فعلی:** v1.5.0 (2026-11-27). [CHANGELOG.md](../i18n/fa/CHANGELOG.md) و [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases/tag/v1.5.0) را ببینید.
+**انتشار فعلی:** v2.0.0 (2026-11-27). [CHANGELOG.md](../i18n/fa/CHANGELOG.md) و [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) را ببینید.
 
 این راهنما به‌صورت Markdown در [مخزن MLSecOps](https://github.com/MHaghighian/MLSecOps) نگهداری می‌شود. اصطلاحات فنی در جاهایی که به خوانایی سریع کمک کند از قالب‌بندی `inline code` استفاده می‌کنند.
 

@@ -8,7 +8,7 @@
 
 | دارایی | هدف |
 |-------|---------|
-| تگ گیت (مانند `v1.5.0`) | اشاره‌گر تغییرناپذیر به کامیت انتشار |
+| تگ گیت (مانند `v2.0.0`) | اشاره‌گر تغییرناپذیر به کامیت انتشار |
 | `SHA256SUMS` | هش‌های رمزنگاری‌شده مسیرهای مرتبط با انتشار (`chapters-en/`، `assets/`، `schemas/`، `policies/`، `references/`، `releases/`، `scripts/`، `tests/`، `.github/`، مستندات ریشه) |
 | `SHA256SUMS.sigstore.json` یا `.asc` | بسته بدون کلید cosign یا امضای جداگانه GPG نگهدارنده روی `SHA256SUMS` |
 
@@ -20,7 +20,7 @@
 
 ```bash
 git fetch --tags
-git checkout v1.5.0
+git checkout v2.0.0
 python scripts/generate_release_manifest.py --verify SHA256SUMS
 ```
 

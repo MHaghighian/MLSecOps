@@ -1,8 +1,8 @@
 # 发布《MLSecOps 参考模型与实践指南》
 
-供维护者发布 **v1.5.0** 及后续版本的检查清单。
+供维护者发布 **v2.0.0** 及后续版本的检查清单。
 
-**当前版本：** v1.5.0 (2026-11-27)
+**当前版本：** v2.0.0 (2026-11-27)
 
 当推送 `v*.*.*` 标签或通过 **Handbook Artifacts** 工作流（`.github/workflows/handbook-artifacts.yml`）的 `workflow_dispatch` 触发时，该工作流会自动附加预构建的 **DOCX**（以及在转换成功时附加 **PDF**）。如有需要，读者仍可使用 `scripts/build-docx.py --render-mermaid` 在本地构建。
 
@@ -29,25 +29,25 @@ gpg --detach-sign -a SHA256SUMS
 
 ---
 
-## v1.5.0 发布检查清单
+## v2.0.0 发布检查清单
 
 ### 发布前（内容与验证）
 
 - [x] `ISO/IEC 27090:2026` 主要标准提升、`MLS-*` 一致性配置文件（`references/STANDARDS-ALIGNMENT.md`）、`in-toto` v1 / DSSE / Witness / Archivista（`schemas/`、`policies/witness/`、`references/INTOTO-WITNESS-ARCHIVISTA.md`）、`Pretraining-Distributed`（`E.1.8`）、加固版 `scripts/ai_security_scan.py` 以及受控基准测试（`scripts/eval_benchmark.py` / `references/EVALUATION-BENCHMARK.md`）
-- [x] 版本字符串已同步至 `v1.5.0`（`CITATION.cff`、`mkdocs.yml`、`.github/prepare_pages.py`、各文档及章节）
+- [x] 版本字符串已同步至 `v2.0.0`（`CITATION.cff`、`mkdocs.yml`、`.github/prepare_pages.py`、各文档及章节）
 - [ ] 在打标签前运行 `python scripts/verify_repo.py --require-conftest --with-mkdocs` 并确认 `ai_security_scan.py` 无任何告警发现
 
 ### Git
 
 - [ ] 推送带有 DCO 签名的 `main` 提交（`git push origin main`）
-- [ ] `git tag -s v1.5.0 -m "MLSecOps Reference Model & Practical Guide v1.5.0"`
-- [ ] `git push origin v1.5.0`
+- [ ] `git tag -s v2.0.0 -m "MLSecOps Reference Model & Practical Guide v2.0.0"`
+- [ ] `git push origin v2.0.0`
 
 ### GitHub Release
 
-1. 基于标签 **v1.5.0** 创建发布（完整性资产通过 Create Release 工作流生成；指南手册 DOCX/PDF 通过 Handbook Artifacts 工作流附加至草稿）
-2. 标题：**MLSecOps v1.5.0 — MLSecOps Reference Model & Practical Guide**
-3. 正文：[releases/v1.5.0-RELEASE-BODY.md](v1.5.0-RELEASE-BODY.md)
+1. 基于标签 **v2.0.0** 创建发布（完整性资产通过 Create Release 工作流生成；指南手册 DOCX/PDF 通过 Handbook Artifacts 工作流附加至草稿）
+2. 标题：**MLSecOps v2.0.0 — MLSecOps Reference Model & Practical Guide**
+3. 正文：[releases/v2.0.0-RELEASE-BODY.md](v2.0.0-RELEASE-BODY.md)
 4. 验证草稿 Release 中的 `SHA256SUMS` + `SHA256SUMS.sigstore.json` 及指南手册资产，然后点击 **Publish release**。
 
 ### Zenodo
@@ -186,7 +186,7 @@ GitHub 排名部分取决于社区互动度。可通过以下渠道推广：
 | `v1.2.1` | 恢复内联 Mermaid 图表 + MkDocs Mermaid 渲染 |
 | `v1.3.0` | NIST Cyber AI Profile (IR 8596 iprd) 映射、发布门禁/隐私/导航完整性、OpenSSF baseline-2 |
 | `v1.4.0` | 参考模型与实践指南定位、CycloneDX 1.6/1.7 Evidence Pack Schema（`schemas/`）、OPA/Conftest 策略（`CP4`/`CP7`/`CP8`/`CP9` + `policies/k8s/`）、零依赖静态 MCP/模型扫描器（`scripts/ai_security_scan.py` + `tests/`）、DMR/向量数据库撤销、加固 CI/QA/发布工作流 |
-| `v1.5.0` | ISO/IEC 27090:2026 主要基线、`MLS-*` 一致性配置文件 + OWASP AISVS/MAESTRO/ISO 42001/ATLAS 交叉映射、`in-toto` v1 + DSSE + Witness + Archivista、`Pretraining-Distributed`（`E.1.8`）、深化的 Pickle/GGUF/ZIP/ONNX/MCP09 扫描器，以及受控基准测试（`eval_benchmark.py`） |
+| `v2.0.0` | ISO/IEC 27090:2026 主要基线、`MLS-*` 一致性配置文件 + OWASP AISVS/MAESTRO/ISO 42001/ATLAS 交叉映射、`in-toto` v1 + DSSE + Witness + Archivista、`Pretraining-Distributed`（`E.1.8`）、深化的 Pickle/GGUF/ZIP/ONNX/MCP09 扫描器，以及受控基准测试（`eval_benchmark.py`） |
 | `v2.0.0` | 生命周期模型或重大结构变更 |
 
 每次发布均须记录在 [CHANGELOG.md](CHANGELOG.md) 中。
@@ -198,7 +198,7 @@ GitHub 排名部分取决于社区互动度。可通过以下渠道推广：
 ```bash
 # From repository root
 python scripts/build-docx.py --render-mermaid
-# Output: dist/MLSecOps-Reference-Model-v1.5.0.docx
+# Output: dist/MLSecOps-Reference-Model-v2.0.0.docx
 ```
 
 构建使用 Pandoc 与 Word **参考模板**（`scripts/templates/reference.docx`，或从 v1.0.0 Release DOCX 自动下载）。图表 PNG 取自 `assets/diagrams/`；缺失的 PNG 可通过 `--render-mermaid` 从 `assets/diagrams/source/*.mmd` 渲染生成。如需 PDF，可从 Word 或 Pandoc 导出。请勿将大型二进制文件提交到 `main`。

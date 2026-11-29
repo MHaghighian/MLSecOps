@@ -36,7 +36,7 @@
 
 - **主版本（x.0）：** 首个稳定版本或结构性重大修订（例如 v1.0.0 生命周期模型定版）。
 - **次版本（0.x）：** 内容更新、映射修正、附录 E 改进。
-- **当前版本：** v1.5.0 —— 包含 Markdown 源文件、机器可读模式与 `in-toto`/DSSE 信封（`schemas/`）、OPA/Conftest 与 Witness 策略（`policies/`）、零依赖静态 MCP/模型扫描器、受控基准测试与 QA 工具（`scripts/` + `tests/`）、标准一致性对照表（`references/`）及文档站点；以及通过 CI 或 `scripts/build-docx.py` 生成的可选 DOCX/PDF。
+- **当前版本：** v2.0.0 —— 包含 Markdown 源文件、机器可读模式与 `in-toto`/DSSE 信封（`schemas/`）、OPA/Conftest 与 Witness 策略（`policies/`）、零依赖静态 MCP/模型扫描器、受控基准测试与 QA 工具（`scripts/` + `tests/`）、标准一致性对照表（`references/`）及文档站点；以及通过 CI 或 `scripts/build-docx.py` 生成的可选 DOCX/PDF。
 
 版本信息记录于 [README.zh.md](../../README.zh.md)、[CHANGELOG.md](CHANGELOG.md) 和 [RELEASE_NOTES.md](RELEASE_NOTES.md)。发布流程见 [RELEASING.md](RELEASING.md)。完整性校验见 [RELEASE-INTEGRITY.md](RELEASE-INTEGRITY.md)。
 

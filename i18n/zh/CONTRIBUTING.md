@@ -5,7 +5,7 @@
 ## 开始之前
 
 - 阅读 [README.zh.md](../../README.zh.md) 和 [GETTING-STARTED.zh.md](../../GETTING-STARTED.zh.md)  
-- 查看 [CHANGELOG.md](CHANGELOG.md) —— 当前发布版本为 **v1.5.0**  
+- 查看 [CHANGELOG.md](CHANGELOG.md) —— 当前发布版本为 **v2.0.0**  
 - 除非已在 Issue 中讨论过，否则优先提交内容修正、映射完善、可追溯性改进、案例研究以及附录 E 增强，而非新增整章内容  
 
 ## 如何贡献

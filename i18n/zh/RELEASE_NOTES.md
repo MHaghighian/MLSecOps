@@ -4,7 +4,7 @@
 
 ---
 
-## v1.5.0 — 2026-11-27
+## v2.0.0 — 2026-11-29
 
 **ISO/IEC 27090:2026 主要基线 + `MLS-*` 一致性配置文件 + `in-toto` / DSSE / Witness / Archivista + 预训练（`E.1.8`）+ 静态扫描器与受控基准测试** — 将 **ISO/IEC 27090:2026** 提升为主要技术 AI 安全基线，引入带有条款级交叉映射（`OWASP AISVS v1.01 & 1.02-dev C1–C12 + Appendix C`、`CSA MAESTRO L1–L7`、`ISO/IEC 42001`、`NIST AI RMF`、`MITRE ATLAS`）的可机读验证 `MLS-*` 一致性配置文件（`Levels 1–3`，含 `MLS-AG-03`），将精细化 AISVS 控制项集成到 Schema/Rego/MCP 扫描中（`MCP-REF-01`、`MCP-SCHEMADEPTH-01`、`MCP-ELICIT-01`），将 Evidence Pack 封装在 `in-toto` Statement v1 + **DSSE（`application/vnd.in-toto+json`）** 中并配套 **Witness** 与 **Archivista** 溯源工作流，新增分布式预训练与 RLHF/DPO 集群覆盖范围（`Appendix E.1.8`），并随附经过加固的 `scripts/ai_security_scan.py` 静态扫描器与确定性 `scripts/eval_benchmark.py` 基准测试。
 
@@ -12,7 +12,7 @@
 
 | 格式 | 链接 |
 |--------|------|
-| 源码（ZIP） | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.5.0.zip) |
+| 源码（ZIP） | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 | Markdown / Schemas / Policies / References / Scripts | 本仓库中的 `chapters-en/`、`schemas/`、`policies/`、`references/`、`scripts/`、`tests/` |
 | 文档站点 | https://mhaghighian.github.io/MLSecOps/ |
 | 维护者 | https://mhsec.me |
@@ -25,6 +25,7 @@
 - **`in-toto` v1、DSSE、Witness 与 Archivista（`schemas/` + `policies/witness/` + `references/INTOTO-WITNESS-ARCHIVISTA.md`）：** `mlsecops-attestation.v1.schema.json`、`dsse-envelope.v1.schema.json`、`--emit-intoto` / `--emit-dsse`、DSSEv1 PAE 辅助函数、Base64 编码的 OPA Rego Witness 策略模板（`git`、`material`、`product`、`command-run`）以及私有 Archivista GraphQL/上传溯源模式
 - **分布式预训练与对齐（`Appendix E.1.8`）：** 新增 `Pretraining-Distributed` 范围与 `trainingClusterConfig`，强制实施集合通信网络隔离（`NCCL`/`RoCE`）、工作节点证明（attestation）、已签名中间检查点、RLHF/DPO 偏好数据溯源、梯度裁剪、奖励模型黑客验证以及 SFT 到 DPO 的验证门禁
 - **深化的静态扫描器、K8s/Rego 门禁与受控基准测试（`scripts/eval_benchmark.py`）：** Pickle VM 栈/备忘录反汇编（`CVE-2025-10157`）、ZIP 差异/CRC 检查（`CVE-2025-1945`/`CVE-2025-10156`）、有界 GGUF KV SSTI（`CVE-2024-34359`）、varint ONNX 路径遍历（`CVE-2024-5187`）、Unicode/NFKC/SSRF/MCP09/`$ref`/深度/Elicitation 检查（`MCP-REF-01`、`MCP-SCHEMADEPTH-01`、`MCP-ELICIT-01`）、加固版 `policies/k8s/inference_workload.rego`，以及可复现的受控评估（`12/12` 召回率、`0/6` 误报率、`7/7` 策略准确率）
+- **多语言版本（波斯语 + 简体中文）：** 完整无损的 `chapters-fa/` / `chapters-zh/` 手册、`README.fa.md` / `README.zh.md`、`i18n/` 项目文档，以及多语言 MkDocs GitHub Pages（默认英文）
 
 ---
 

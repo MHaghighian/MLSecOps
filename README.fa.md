@@ -5,7 +5,7 @@
 > **مدل مرجع و راهنمای عملی متن‌باز MLSecOps برای امنیت هوش مصنوعی، LLM/RAG، هوش مصنوعی عاملی (Agentic AI) و MLOps امن.**
 
 [![Status](https://img.shields.io/badge/status-stable-blue)](i18n/fa/CHANGELOG.md)
-[![Version](https://img.shields.io/badge/version-v1.5.0-lightgrey)](i18n/fa/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.0.0-lightgrey)](i18n/fa/CHANGELOG.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21206780.svg)](https://doi.org/10.5281/zenodo.21206780)
 [![Documentation](https://img.shields.io/badge/docs-mhaghighian.github.io%2FMLSecOps-blue)](https://mhaghighian.github.io/MLSecOps/)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-green.svg)](LICENSE)
@@ -23,7 +23,7 @@
 | **مطالعه آنلاین (توصیه‌شده)** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **مخزن کد منبع** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
 | **وب‌سایت نگه‌دارنده** | [mhsec.me](https://mhsec.me) |
-| **آخرین انتشار** | [v1.5.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v1.5.0) |
+| **آخرین انتشار** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
 | **استناد (DOI)** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
 | **OpenSSF** | [Best Practices Passing](https://www.bestpractices.dev/projects/15668) · [Baseline-2](https://www.bestpractices.dev/projects/15668) |
 
@@ -147,13 +147,13 @@ DevSecOps سنتی به‌طور کامل به آرتیفکت‌های مدل، 
 
 ## دریافت‌ها
 
-**آخرین انتشار:** **v1.5.0** · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780)
+**آخرین انتشار:** **v2.0.0** · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780)
 
 | قالب | پیوند |
 |--------|------|
 | **وب‌سایت مستندات** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **Markdown** | `chapters-en/` در این مخزن |
-| **کد منبع (ZIP)** | [آرشیو v1.5.0](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.5.0.zip) |
+| **کد منبع (ZIP)** | [آرشیو v2.0.0](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 
 تمامی انتشارها: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases). فایل‌های ازپیش‌ساخته‌شده **DOCX** (و **PDF** در صورت موفقیت تبدیل) به‌علاوه `HANDBOOK-SHA256SUMS.txt` به‌صورت خودکار در تگ‌های جدید `v*.*.*` از طریق [`.github/workflows/handbook-artifacts.yml`](.github/workflows/handbook-artifacts.yml) پیوست می‌شوند؛ برای انتشارهای تاریخی (`v1.1.1`–`v1.3.0`) یا ساخت‌های سفارشی، نسخه Word را به‌صورت محلی بسازید (زیر).
 
@@ -241,7 +241,7 @@ MLSecOps/
 برای فراداده خوانش‌پذیر ماشین به [CITATION.cff](CITATION.cff) مراجعه کنید.
 
 ```text
-Haghighian, M. (2026). MLSecOps Reference Model & Practical Guide (v1.5.0).
+Haghighian, M. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).
 Zenodo. https://doi.org/10.5281/zenodo.21206780
 ```
 

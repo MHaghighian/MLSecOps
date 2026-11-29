@@ -4,7 +4,7 @@ Official releases: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/rel
 
 ---
 
-## v1.5.0 — 2026-11-27
+## v2.0.0 — 2026-11-29
 
 **ISO/IEC 27090:2026 Primary Baseline + `MLS-*` Conformance Profile + `in-toto` / DSSE / Witness / Archivista + Pretraining (`E.1.8`) + Static Scanner & Controlled Benchmark** — elevates **ISO/IEC 27090:2026** as the primary technical AI security baseline, introduces the machine-verifiable `MLS-*` Conformance Profile (`Levels 1–3`, including `MLS-AG-03`) with clause-level cross-walks (`OWASP AISVS v1.01 & 1.02-dev C1–C12 + Appendix C`, `CSA MAESTRO L1–L7`, `ISO/IEC 42001`, `NIST AI RMF`, `MITRE ATLAS`), integrates granular AISVS verification controls across schema/Rego/MCP scanning (`MCP-REF-01`, `MCP-SCHEMADEPTH-01`, `MCP-ELICIT-01`), wraps Evidence Packs in `in-toto` Statement v1 + **DSSE (`application/vnd.in-toto+json`)** alongside **Witness** & **Archivista** provenance workflows, adds distributed pretraining & RLHF/DPO cluster coverage (`Appendix E.1.8`), and ships the hardened `scripts/ai_security_scan.py` static scanner + deterministic `scripts/eval_benchmark.py` benchmark.
 
@@ -12,7 +12,7 @@ Official releases: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/rel
 
 | Format | Link |
 |--------|------|
-| Source (ZIP) | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.5.0.zip) |
+| Source (ZIP) | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 | Markdown / Schemas / Policies / References / Scripts | `chapters-en/`, `schemas/`, `policies/`, `references/`, `scripts/`, `tests/` in this repository |
 | Site | https://mhaghighian.github.io/MLSecOps/ |
 | Maintainer | https://mhsec.me |
@@ -25,6 +25,7 @@ Official releases: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/rel
 - **`in-toto` v1, DSSE, Witness & Archivista (`schemas/` + `policies/witness/` + `references/INTOTO-WITNESS-ARCHIVISTA.md`):** `mlsecops-attestation.v1.schema.json`, `dsse-envelope.v1.schema.json`, `--emit-intoto` / `--emit-dsse`, DSSEv1 PAE helper, Base64 OPA Rego Witness policy template (`git`, `material`, `product`, `command-run`), and private Archivista GraphQL/upload provenance patterns
 - **Distributed Pretraining & Alignment (`Appendix E.1.8`):** `Pretraining-Distributed` scope and `trainingClusterConfig` enforcing collective fabric isolation (`NCCL`/`RoCE`), worker attestation, signed intermediate checkpoints, RLHF/DPO preference provenance, gradient clipping, reward-model hacking verification, and SFT-to-DPO validation gates
 - **Deepened static scanner, K8s/Rego gates & controlled benchmark (`scripts/eval_benchmark.py`):** Pickle VM stack/memo disassembly (`CVE-2025-10157`), ZIP differential/CRC checks (`CVE-2025-1945`/`CVE-2025-10156`), bounded GGUF KV SSTI (`CVE-2024-34359`), varint ONNX traversal (`CVE-2024-5187`), Unicode/NFKC/SSRF/MCP09/`$ref`/depth/elicitation checks (`MCP-REF-01`, `MCP-SCHEMADEPTH-01`, `MCP-ELICIT-01`), hardened `policies/k8s/inference_workload.rego`, and reproducible controlled evaluation (`12/12` recall, `0/6` FPR, `7/7` policy accuracy)
+- **Multilingual editions (Persian + Simplified Chinese):** complete lossless `chapters-fa/` / `chapters-zh/` handbooks, `README.fa.md` / `README.zh.md`, `i18n/` project docs, and multi-language MkDocs GitHub Pages (EN default)
 
 ---
 

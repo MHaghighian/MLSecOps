@@ -8,7 +8,7 @@
 
 | 资产 | 用途 |
 |-------|---------|
-| Git 标签（例如 `v1.5.0`） | 指向发布提交的不可变指针 |
+| Git 标签（例如 `v2.0.0`） | 指向发布提交的不可变指针 |
 | `SHA256SUMS` | 与发布相关路径的密码学哈希清单（`chapters-en/`、`assets/`、`schemas/`、`policies/`、`references/`、`releases/`、`scripts/`、`tests/`、`.github/` 及根目录文档） |
 | `SHA256SUMS.sigstore.json` 或 `.asc` | 对 `SHA256SUMS` 进行的 Cosign 无密钥签名捆绑包（bundle）或维护者 GPG 分离签名 |
 
@@ -20,7 +20,7 @@
 
 ```bash
 git fetch --tags
-git checkout v1.5.0
+git checkout v2.0.0
 python scripts/generate_release_manifest.py --verify SHA256SUMS
 ```
 

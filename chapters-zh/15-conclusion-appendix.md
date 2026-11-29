@@ -600,7 +600,7 @@ GitHub 内置的 Mermaid 渲染器在部分复杂的 `flowchart LR` 图表上仍
 
 ## GitHub 版本
 
-**当前版本：** v1.5.0（2026-11-27）。参阅 [CHANGELOG.md](../i18n/zh/CHANGELOG.md) 与 [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases/tag/v1.5.0)。
+**当前版本：** v2.0.0（2026-11-27）。参阅 [CHANGELOG.md](../i18n/zh/CHANGELOG.md) 与 [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0)。
 
 本指南以 Markdown 格式维护于 [MLSecOps 仓库](https://github.com/MHaghighian/MLSecOps)。技术术语在适当之处采用 `inline code`（行内代码）格式，以便快速浏览检索。
 

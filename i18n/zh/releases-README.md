@@ -4,17 +4,17 @@
 
 对于新的 `v*.*.*` 发布版本，`.github/workflows/handbook-artifacts.yml` 会自动附加预构建的 **DOCX**（转换成功时还包括 **PDF**）以及 `HANDBOOK-SHA256SUMS.txt`；未附加二进制文件的历史 `v1.1.1`–`v1.3.0` 标签可使用 `python scripts/build-docx.py --render-mermaid` 在本地构建（参见 [README](../../README.zh.md#本地自行构建-docx)）。
 
-## v1.5.0（当前版本）
+## v2.0.0（当前版本）
 
 | 项目 | 位置 |
 |------|----------|
-| 源码（ZIP） | [v1.5.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.5.0.zip) |
+| 源码（ZIP） | [v2.0.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 | Markdown / Schemas / Policies / References / Scripts | 仓库根目录下的 `chapters-en/`、`schemas/`、`policies/`、`references/`、`scripts/`、`tests/` |
 | 文档站点 | https://mhaghighian.github.io/MLSecOps/ |
 | 维护者 | https://mhsec.me |
 | Zenodo DOI | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780)（概念 DOI；版本 DOI 将在存证后更新） |
 
-**发布页：** https://github.com/MHaghighian/MLSecOps/releases/tag/v1.5.0
+**发布页：** https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0
 
 ---
 
