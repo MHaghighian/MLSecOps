@@ -49,41 +49,39 @@
 
 ---
 
-## MLSecOps v2.0.0 与 ISO/IEC 27090:2026、OWASP（AISVS / MLSVS / LLMSVS）、OpenSSF、CSA、MITRE ATLAS、NIST 及 Google SAIF 的技术对比
+## MLSecOps 参考模型与实践指南 v2.0.0 如何与外部标准形成互补
 
-本仓库**并非**为了取代国际标准或商业安全工具。凡是 AI 网络安全威胁与缓解措施存在交集之处，本指南均优先对齐 **`ISO/IEC 27090:2026`** 并交叉映射社区规范。下表从**纯技术工程能力**维度，直接并列对比了 **MLSecOps v2.0.0** 所实现的技术控制与各外部标准的实际覆盖情况。
+本仓库**立足于**国际标准、社区威胁目录与专用安全工具之上，绝非为了取代它们。凡在威胁与缓解措施上存在交集之处，本指南均优先对齐 **`ISO/IEC 27090:2026`**，并将 `OWASP`、`MITRE ATLAS`、`CSA`、`OpenSSF`、`NIST` 与 `Google SAIF` 作为权威上游基础进行交叉映射。上游标准刻意保持**工具与厂商中立**；下表坦诚呈现双方的共同基础、外部标准的领先深度，以及本项目作为**可执行配套层**所提供的工程落地能力。
 
-### 技术能力矩阵（MLSecOps 参考模型与实践指南 v2.0.0 对比外部框架）
+### 互补性技术全景矩阵（`MLSecOps 参考模型与实践指南 v2.0.0` 并列外部框架）
 
-![MLSecOps 参考模型与实践指南 v2.0.0 — 技术能力对比](assets/diagrams/standards-comparison-zh.png)
+![MLSecOps 参考模型与实践指南 v2.0.0 — 互补性技术全景对比](assets/diagrams/standards-comparison-zh.png)
 
-| 技术能力 | **MLSecOps 参考模型与实践指南 v2.0.0** | `ISO/IEC 27090` | `OWASP AISVS` | `OWASP MLSVS / LLMSVS` | `OWASP Top 10 / AI Exch.` | `OpenSSF MLOps` | `CSA MAESTRO / AARM` | `Google SAIF` | `MITRE ATLAS` | `NIST AI RMF / ISO 42001` |
+| 技术层级 / 能力 | **MLSecOps 参考模型与实践指南 v2.0.0** | `ISO/IEC 27090` | `OWASP AISVS` | `OWASP MLSVS / LLMSVS` | `OWASP Top 10 / AI Exch.` | `OpenSSF MLOps` | `CSA MAESTRO / AARM` | `Google SAIF` | `MITRE ATLAS` | `NIST AI RMF / ISO 42001` |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **核心 ML 威胁分类**（投毒、逃逸、成员推理、反演、提取） | **已覆盖**（`第 3–5、12 章` → `CP 4, 7`） | **规范性条款**（`Cl. 6.2–6.11`、`Cl. 7` 权衡） | 检查清单（`C1, C2, C11`） | `MLSVS`：孵化章程；`LLMSVS`：`V2, V3` | **百科全书** + `LLM01–10` | 9 阶段威胁矩阵 | 第 1–2 层威胁 | 高层支柱 | **权威 TTP 库**（`AML.T*`） | 风险类别 |
-| **可执行的 CI/CD 合规 Schema**（`Evidence Pack` JSON + `CP 8 ↔ CP 9` 摘要绑定） | **可执行**（Draft 2020-12 Schema + Rego） | 纯文本（`无 Schema`） | 仅检查清单 ID（`无 Schema`） | 检查清单 / 章程（`无 Schema`） | 纯文本 | 概念阶段（`无 Schema`） | 抽象 `R1–R9`（`无 JSON/Rego`） | 纯文本 | 无 | 仅条款（`无 CI Schema`） |
-| **供应链溯源**（`in-toto` v1、DSSE、Witness、Archivista、CycloneDX AI-BOM） | **可执行**（Schema + `--emit-*` + Witness Rego） | 文本（`Cl. 6.11.4`、`Annex B`） | 检查清单（`C6`） | `LLMSVS V2, V7`（`MLSVS`：章程） | 概念（`LLM03`） | **`SLSA` / `Sigstore` 工具链生态集成** | L1/L6 文本 | 概念 | 攻击 TTP（`AML.T0010/18`） | 策略条款 |
-| **内置模型二进制与头部静态扫描器**（`Pickle VM`、`ZIP` LFH/CRC、`GGUF` KV、`ONNX`、`ST`、`NumPy object`） | **内置可执行**（`ai_security_scan.py`，中位 `1.44 ms`，零依赖） | 无 | 无 | 无 | 无 | 无 | 无 | 无 | 无 | 无 |
-| **MCP 与代码智能体检查**（`MCP09` 固定、影子 `npx`、Unicode 标签、远程 `$ref`、深度 DoS、Elicitation） | **可执行**（`Rego` + `MCP-*` 扫描器 + `App. C`） | 通用工具注入（`Cl. 6.9–6.10`） | **精细化** `C10` + `App. C`（`检查清单`） | `LLMSVS V6`（`MLSVS`：无） | `MCP01–10` / `ASI` 分类法 | 非 MCP 专用 | L7 威胁 + `AARM` | 仅高层概述 | `AML.T0053`、`T0110` | 非 MCP 专用 |
-| **智能体运行时策略**（`Intent Gate`、PDP 超时 Fail-Closed `C9.5.8`、固定技能、mTLS/DPoP、`<= 4` 跳） | **可执行**（`runtimeAgentConfig` + `Rego`） | 最小权限（`Cl. 6.11.4`） | `C9` / `C10.3.5` 检查清单 | `LLMSVS V6` 检查清单 | `ASI02/03/06–08` 文本 | 非智能体重点 | **专用 `R1–R9` 运行时规范** | 仅高层概述 | 智能体攻击路径 | 监督治理主题 |
-| **RAG 备份吊销、不可变 ACL 与多租户 `KV Cache` 隔离** | **可执行**（`backupRevocationVerified`、`metadataTagsImmutable`、`tenantKvPartitioned` Rego） | 数据/RAG 文本（`Cl. 6.2–6.6`） | `C7`、`C8` 检查清单 | `LLMSVS V4, V5` 检查清单 | `LLM08` 文本 | 向量存储说明 | L2 数据文本 | 高层数据支柱 | `AML.T0070` | `Annex B.7` 数据管理 |
-| **分布式预训练（`E.1.8` `DDP/FSDP/RLHF/DPO`、`NCCL` 隔离、奖励黑客）与联邦学习** | **可执行**（`trainingClusterConfig` + `Rego` + `第 5 章` 联邦 ML） | **联邦学习文本**（`Annex C`） | `C3.5.2`、`C11` 检查清单 | `MLSVS` 章程（`LLMSVS`：无） | 极少 | 训练威胁（`无 DDP Rego`） | L4 基础设施文本 | 基础设施支柱 | 投毒 TTP | 生命周期治理 |
-| **Kubernetes 推理（`vLLM`）与本地运行器（`E.1.7`）准入加固** | **可执行**（`policies/k8s/` Rego + `localRunnerConfig`） | 基础设施文本（`Annex A`） | `C4` 检查清单 | `LLMSVS V1` 检查清单 | 概念（`LLM04/10`） | 部署文本（`无 K8s Rego`） | L4 基础设施文本 | 云端模式 | `AML.T0040` | 运营治理 |
-| **隐私安全型 SOC 遥测（`rawPromptLoggingDisabled`）与确定性基准测试** | **可执行**（`Rego` + `第 10 章/E.5` + `18` 用例套件） | 运行时文本（`Annex A`） | `C12` 检查清单 | `LLMSVS V3, V8` 检查清单 | 监控指导 | 监控阶段 | L5 + `R9` 遥测 | 监控支柱 | 检测 TTP | `IR 8596` 检测/响应 |
+| **规范性 AI 受损与权衡定义**（`poisoning`、`evasion`、`MIA`、`inversion`、`Cl. 7`） | **对齐 + 门禁**（`Cl. 5–7 & Anx A–C` → `CP 4/7`） | **权威规范**（`Cl. 6–7`、`Annex C`） | 对齐（`C1, C2, C11`） | 部分（`MLSVS` 章程；`LLMSVS V2`） | **联合贡献**（`AI Exch.` 贡献至 `27090`） | 对齐（9 阶段生命周期） | 对齐（`L1–L2` 层） | 对齐（平台支柱） | 共同对抗基线 | 共同风险上下文 |
+| **精细化 L1–L3 验证清单广度**（逐条可测试要求） | Schema 与 Rego 中的核心子集 | 高层控制原则 | **领先 (280+)**（`C1–C12` + `App. C`） | `LLMSVS V1–8`（`MLSVS`：`2023` 章程） | 检查清单（`LLM/MCP Top 10`） | 阶段控制映射 | 威胁网格（`L1–L7`/`R1–R9`） | 6 大原则 | 战术缓解措施 | **治理管理**（`42001` 附录） |
+| **对抗者 TTP 与事件情报**（`AML.T*` 与实证案例） | 已映射（`第 3、10、13 章` & `E.5`） | 受损事件类型 | 威胁关联 | 聚焦 LLM | **权威清单**（`LLM/ASI/MCP Top 10`） | 流水线威胁 | **智能体 `L1–L7`** 多层模型 | 云端威胁模型 | **领先 (CTI)**（`AML.T*` + 案例） | `Map` 风险范围 |
+| **供应链工具链与签名底座**（`SLSA`、`Sigstore`、`in-toto` v1、`DSSE`） | **Schema + Rego**（`in-toto` v1 / DSSE / Witness / AI-BOM） | 原则（`Cl. 6.11.4`、`Anx B`） | `C6` 检查清单 | `LLMSVS V2, V7` | `LLM03` 风险项 | **领先 (工具链)**（`SLSA` / `Sigstore` / `Rekor`） | `L1 / L6` 概念 | 企业控制 | `AML.T0010/18` TTP | `GV-SC` / `Cl. 8.4` |
+| **智能体威胁建模与运行时授权**（`Intent Gate`、PDP、`AARM`） | **Rego + 桥接**（`pdpTimeoutFailClosed`、`AARM` 映射） | 最小权限（`Cl. 6.11.4`） | **领先 (`C9`)** 精细条目 | `LLMSVS V6` 清单 | `ASI` / `MCP` 专项 | 偏传统 MLOps | **领先 (规范)**（`MAESTRO` + `AARM R1–R9`） | HITL 云端模式 | `AML.T0053`、`T0110` | 监督治理 |
+| **RAG、`KV Cache` 隔离与预训练 / 联邦学习**（`E.1.8`、`Annex C`） | **Schema + Rego**（`E.1.8`、`KV` 复用、备份吊销、第 5 章） | **领先 (联邦)**（`Annex C`） | `C3.5.2`、`C7–C8` 条目 | `LLMSVS V3–V5`（含 `V3` 在线学习） | `LLM08` RAG 与嵌入 | 通用训练阶段 | `L2 / L4` 数据与算力 | 训练底座 | `AML.T0070` 投毒 | `Annex B.7` 血缘 |
+| **可执行 CI/CD 契约**（`Draft 2020-12` Schema + `Rego` + K8s `vLLM`） | **可执行配套层**（JSON Schema + Rego + K8s `vLLM`） | 工具中立标准 | 工具中立规范 | 清单 / 章程 | 百科与排名 | 白皮书 / 概念 | 架构 / 规范 | 高管 / 云端框架 | 对抗矩阵库 | 管理体系 / `CSF` |
+| **内置模型二进制与 MCP 静态扫描**（`Pickle`、`GGUF`、`ONNX`、`MCP09`、18 用例） | **内置示例**（`ai_security_scan.py`：`12/12`、`0/6` FPR） | 交由外部工具 | 交由外部工具 | 列举社区工具 | 列举社区工具 | 指向 `Sigstore` | 仅规范（无扫描器） | 建议配合扫描器 | 检测指导 | `IR 8596` `CSF` |
 
-### 逐框架技术差异详情（仅对比工程技术能力）
+### 共同技术基础与各框架专长分工
 
-| 框架 / 标准 | **MLSecOps v2.0.0** 新增的工程技术能力（外部标准所缺失） | 外部框架在技术深度上与 **MLSecOps v2.0.0** 形成互补之处 |
-|---|---|---|
-| **MLSecOps 参考模型与实践指南 v2.0.0** *（本项目）* | 将 `CP 1–10` 生命周期门禁、Draft 2020-12 JSON Schema（`Evidence Pack`、`MLS-*` L1–L3）、`OPA/Conftest` Rego 准入策略（`CP 4/7/8 ↔ CP 9` + K8s `vLLM`）、`in-toto` v1 / `DSSE` / `Witness` / 私有 `Archivista` 溯源、`E.1.8` 分布式预训练（`DDP`/`FSDP`/`RLHF`/`DPO`）、`KV Cache` 隔离、向量库备份吊销、`E.1.7` 本地运行器隔离与 `scripts/ai_security_scan.py`（`18` 用例：`12/12` 召回、`0/6` 误报、中位 `1.438 ms`、`7/7` 策略准确率）集成一体 | 作为可执行集成基线层，与上游规范性 ISO/IEC 条款、详尽的人工核查清单（`OWASP AISVS`）、攻击者 TTP 数据库（`MITRE ATLAS`）及实况透明日志签名工具链（`OpenSSF Sigstore/SLSA`）形成互补 |
-| **ISO/IEC 27090:2026** *（首要基线）* | 提供机器可验证的 JSON Schema（`Evidence Pack`、`MLS-*`）、Fail-Closed `OPA/Conftest` 准入策略门禁（`CP 4/7/8 ↔ CP 9`）、`Managed-API` 配置快照哈希、`Pretraining-Distributed`（`E.1.8`）`NCCL`/DPO 规则、`KV Cache` 隔离规则，以及 `ai_security_scan.py` 二进制/MCP 检查（`ISO/IEC 27090` 仅为文字指导标准） | 对对抗性安全受损事件的规范化分类（`Clause 6.2–6.11`）、缓解措施权衡分析（`Clause 7`：鲁棒性 vs 准确率 vs 隐私），以及联邦学习威胁分析（`Annex C`） |
-| **OWASP AISVS（`v1.01` 与 `1.02-dev`）** | 将验证要求落地为可执行的 JSON Schema 字段（`C3.2.2`、`C3.5.2`、`C8.1.2`、`C8.2.2`、`C9.3.10–14`、`C9.5.8`、`C10.4.13–22`）、Fail-Closed Rego 准入校验及自动化 MCP Schema AST 扫描器（`MCP-REF-01`、`MCP-SCHEMADEPTH-01`、`MCP-ELICIT-01`），并配套确定性基准测试（[标准对齐](references/zh/STANDARDS-ALIGNMENT.md)） | 覆盖 `C1–C12` + `Appendix C` 的 280 余项 L1–L3 精细化人工测试验证清单条目 |
-| **OWASP MLSVS 与 LLMSVS** *（孵化验证项目）* | 在传统 ML、LLM、智能体、MCP 与预训练全流程中交付持续维护且可执行的控制项（`MLS-*` Schema、`OPA/Conftest` 策略、`in-toto` v1 / DSSE 与 `ai_security_scan.py`）；**`MLSVS`（`2023`）目前仅发布了项目章程，尚未发布控制目录、Schema 或策略代码** | `LLMSVS`（`V1–V8`）提供了专门的 ASVS 风格 LLM 检查条目，涵盖从实时交互中进行持续/在线权重学习的 drift 考量（`V3`） |
-| **OWASP AI Exchange 与 LLM / Agentic / MCP Top 10** | 将开放威胁清单转化为硬性 CI/CD 发布门禁（`CP 4/7/8 ↔ CP 9`）、`Evidence Pack` JSON 契约、K8s `vLLM` Rego 规则以及 `MCP09`/二进制序列化静态检查 | 广泛深入的开放社区百科全书（`OWASP AI Exchange`）与领域威胁风险清单（`LLM01–10`、`MCP01–10`、`ASI`） |
-| **OpenSSF *Visualizing Secure MLOps* (2025)** | 将阻断式发布决策（`CP 4/7/8`）与绑定摘要的 `CP 9` 准入严格分离；新增 Draft 2020-12 `Evidence Pack` Schema、`in-toto` v1 / DSSE 封装、`Witness` Rego 策略与私有 `Archivista` 模式、`Managed-API`、`KV Cache`、`MCP09`、`E.1.8` 训练集群策略及模型二进制扫描器 | 围绕 `SLSA`、`Sigstore`/`Cosign`/`Rekor` 透明度日志工具链以及多阶段开源构建签名流水线的深度工程架构 |
-| **CSA MAESTRO 与 AARM** | 将 `MAESTRO L1–L7` 与 `AARM R1–R9`（[AARM](references/zh/AARM-ALIGNMENT.md)）嵌入端到端数据至 SOC 的可执行生命周期（`CP 1–10`），并配套 JSON Schema、Rego 门禁、K8s 推理规则及 MCP 静态扫描 | 精细的 7 层多智能体威胁建模方法论（`MAESTRO`）与具备形式化运行时凭据语义的动作授权架构规范（`AARM R1–R9`） |
-| **Google SAIF** | 提供具体的流水线控制点（`CP 1–10`）、`policies/k8s/` 推理工作负载 Rego 规则、`E.5` SOC 剧本、二进制/MCP 扫描与 `Evidence Pack` Schema，而非仅停留在高层原则 | 面向企业 ML 平台运营团队的超大规模云平台威胁防御架构模式 |
-| **MITRE ATLAS** | 将 TTP 直接映射至可强制执行的 CI 准入阈值（`agentMisalignmentScore`、`redTeamPhasesCompleted`）、静态扫描检测项（`MODEL-*`、`MCP-*`）及隐私安全 SIEM 检测 | 权威的攻击者技术/子技术矩阵（`AML.T*`）、杀伤链战术及真实 AI 安全事件案例库 |
-| **NIST AI RMF / IR 8596 与 ISO/IEC 42001 / 23894** | 将抽象风险管理功能（`Govern`/`Map`/`Measure`/`Manage`）工程化为可执行 `CP 1–10` 门禁、K8s 策略、`Evidence Pack` 密码学凭据（`in-toto` v1 / DSSE）及 `E.5` SOC 应急响应剧本 | 结构化风险评估方法论、`NIST IR 8596` CSF 2.0 检测/响应/恢复配置文件以及非安全类 AI 维度（公平性、可解释性与社会风险） |
+| 框架 / 标准 | 共同技术基础 | 外部框架在技术深度上保持领先的领域 | **MLSecOps v2.0.0** 作为可执行配套层的补充价值 |
+|---|---|---|---|
+| **MLSecOps 参考模型与实践指南 v2.0.0** *（本项目）* | 共享覆盖数据、训练、供应链、RAG/LLM、智能体/MCP、K8s 推理服务与 SOC 的全生命周期 AI 安全控制 | 依托上游规范性标准（`ISO/IEC 27090`）、详尽人工测试清单（`OWASP AISVS`）、威胁情报库（`MITRE ATLAS`）及专用生产工具（`ModelScan`、`Garak`、`Kyverno`、`Sigstore`） | 通过可运行的 Draft 2020-12 JSON Schema（`Evidence Pack`、`MLS-*` L1–L3）、Fail-Closed `OPA/Conftest` 准入策略（`CP 4/7/8 ↔ CP 9` + K8s `vLLM`）、`in-toto` v1 / `DSSE` / `Witness` / 私有 `Archivista` 模式、`E.1.8` 分布式预训练与确定性 18 用例扫描器将其串联落地 |
+| **ISO/IEC 27090:2026** *（首要基线）* | 共同聚焦投毒、逃逸、MIA、反演、数据窃取、注入、供应链溯源与联邦学习（`Cl. 5–7`、`Anx A–C`） | 规范化的安全受损事件定义（`Cl. 6`）、鲁棒性–准确率–隐私缓解权衡分析（`Cl. 7`）及联邦学习威胁分类（`Annex C`） | 将文字要求转化为可运行的 `Evidence Pack` Schema、`CP 8 ↔ CP 9` 摘要绑定、`Managed-API` 哈希、`KV Cache` 与 `E.1.8` Rego 门禁及静态扫描检查 |
+| **OWASP AISVS（`v1.01` 与 `1.02-dev`）** | 在训练数据完整性、RAG ACL、智能体沙箱、MCP 传输/Schema 安全与量化复测方面共享验证目标 | 覆盖 `C1–C12` + `Appendix C`（代码生成 AI）的 **280 余项 L1–L3 精细化人工审计条目** | 将核心要求（`C3.2.2`、`C3.5.2`、`C8.1.2`、`C8.2.2`、`C9.3.10–14`、`C9.5.8`、`C10.4.13–22`）落地至 Schema + Rego 门禁与静态检查（`MCP-REF-01`、`MCP-SCHEMADEPTH-01`、`MCP-ELICIT-01`）（[标准对齐](references/zh/STANDARDS-ALIGNMENT.md)） |
+| **OWASP MLSVS 与 LLMSVS** *（孵化验证项目）* | 在经典 ML 流水线（`MLSVS`）与 LLM 配置/记忆/智能体（`LLMSVS V1–V8`）领域共享验证愿景 | `LLMSVS` 提供包含在线持续权重学习漂移考量（`V3`）在内的 ASVS 风格 LLM 清单；`MLSVS`（`2023`）确立了 OWASP 面向 ML 信任与采购的项目主题 | 在经典 ML、LLM 与预训练全流程中交付持续维护、可机读验证的 Schema、Rego 准入策略与静态模型/MCP 扫描（目前 `MLSVS` 仅发布了项目章程） |
+| **OWASP AI Exchange 与 LLM / Agentic / MCP Top 10** | 共享 `LLM01–10`、`MCP01–10` 与 `ASI*` 失效模式及运行时缓解措施社区分类体系 | 详尽的开放社区百科全书（`AI Exchange`）、快速的社区迭代更新及按风险排序的 Top 10 清单 | 将这些风险主题转化为阻断式 CI 门禁（`CP 4/7/8 ↔ CP 9`）、Kubernetes `vLLM` Rego 策略及规范化的 `MCP09` 哈希固定检查 |
+| **OpenSSF *Visualizing Secure MLOps* (2025)** | 共享生命周期阶段划分（`CP 1–10` 对应 9 个 MLOps 阶段）与密码学供应链完整性目标 | 围绕 **`SLSA`**、**`Sigstore`/`Cosign`/`Rekor`** 与 OpenSSF 供应链工具构建的深度实况签名与溯源生态 | 补充 Draft 2020-12 `Evidence Pack` Schema、`in-toto` v1 / `DSSE` 封装、`Witness` Rego + 私有 `Archivista` 模式、`CP 8 ↔ CP 9` 摘要强制绑定、`Managed-API`、`KV Cache`、`E.1.8` 及模型二进制头部扫描器 |
+| **CSA MAESTRO 与 AARM** | 共享多智能体威胁建模与工具执行前的运行时动作授权控制 | 深入的 **7 层智能体威胁建模**（`MAESTRO L1–L7`）与形式化**运行时动作授权规范**（`AARM R1–R9`） | 将 `L1–L7` 与 `R1–R9`（[AARM](references/zh/AARM-ALIGNMENT.md)）直接桥接至 `Evidence Pack` / Rego 发布门禁、MCP 扫描与全生命周期 SOC 剧本（`E.5`） |
+| **Google SAIF** | 共享覆盖数据保护、流水线控制、供应链与运行时防御的 6 支柱原则 | 源于超大规模 ML 运营实践的企业级云平台架构防御模式 | 将原则转化为具体的 `CP 1–10` CI 门禁、`policies/k8s/` `vLLM` Rego 规则、`E.5` SOC 剧本与 `Evidence Pack` 契约 |
+| **MITRE ATLAS** | 共享直接映射至流水线验证与 SOC 告警的对抗威胁词汇表 | 权威的攻击者技术/子技术矩阵（`AML.T*`）、杀伤链结构及真实世界 AI 安全事件案例库 | 将 `ATLAS` TTP 落地为可强制执行的发布阈值（`agentMisalignmentScore`、`redTeamPhasesCompleted`）、静态检测项（`MODEL-*`、`MCP-*`）及 SIEM 规则 |
+| **NIST AI RMF / IR 8596 与 ISO/IEC 42001 / 23894** | 共享全生命周期风险管理（`Govern`/`Map`/`Measure`/`Manage`）与可审计的问责机制 | 全面的组织治理标准（`ISO 42001 Cl. 4–10`）、`IR 8596` `CSF 2.0` 检测/响应/恢复配置文件，以及公平性/社会风险等非安全维度 | 将管理体系条款连接至具体 CI/CD 准入门禁、Kubernetes 策略、已签名 `Evidence Pack`（`in-toto`/`DSSE`）凭据及 `E.5` 应急响应剧本 |
 
 ### 坦诚的优势与当前局限
 
