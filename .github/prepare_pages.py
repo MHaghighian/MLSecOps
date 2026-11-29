@@ -236,6 +236,8 @@ def build_english_docs() -> None:
 
 **v2.0.0** — lifecycle control model (`CP 1–10`), machine-readable Evidence Pack schema + `in-toto` v1 / DSSE envelopes, OPA/Conftest Policy-as-Code + Witness/Archivista suites, zero-dependency static MCP/model scanner (`scripts/ai_security_scan.py`), controlled evaluation benchmark, `MLS-*` conformance profile, ISO/IEC 27090:2026 baseline, and Secure-by-Design blueprints across data, pretraining (`E.1.8`), deployment, runtime, SOC, and governance.
 
+**Authors:** [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001)
+
 [GitHub repository](https://github.com/MHaghighian/MLSecOps) · [mhsec.me](https://mhsec.me) · [Getting Started](getting-started.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780) · [OpenSSF Best Practices](https://www.bestpractices.dev/projects/15668)
 
 ## Topics

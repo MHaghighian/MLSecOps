@@ -8,7 +8,7 @@ repo_name: MHaghighian/MLSecOps
 edit_uri: ""
 docs_dir: docs-fa
 
-copyright: Copyright &copy; 2025–2026 Moslem Haghighian — CC BY-SA 4.0
+copyright: Copyright &copy; 2025–2026 Moslem Haghighian &amp; Arian Gharedaghi — CC BY-SA 4.0
 
 theme:
   name: material
@@ -120,5 +120,11 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/MHaghighian/MLSecOps
+    - icon: fontawesome/brands/github
+      link: https://github.com/MHaghighian
+      name: Moslem Haghighian
+    - icon: fontawesome/brands/github
+      link: https://github.com/ariangh001
+      name: Arian Gharedaghi
     - icon: fontawesome/solid/globe
       link: https://mhsec.me
