@@ -27,6 +27,7 @@
 | 角色 | 人员 | 职责 |
 |------|-----|----------------|
 | 仓库所有者 / 维护者 | Moslem Haghighian | 合并策略、发布打标、SECURITY 联系人、Actions secrets、分支/规则设置 |
+| 共同作者 | [Arian Gharedaghi](https://github.com/ariangh001) | 参考模型与实践指南共同作者（见 [CITATION.cff](../../CITATION.cff)） |
 | 贡献者 | 社区（通过 PR） | 按照 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [DCO.md](DCO.md) 提交内容修正与改进 |
 | 读者 | 公众 | 阅读与使用文档；无写入权限 |
 

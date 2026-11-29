@@ -241,7 +241,7 @@ If you review the guide and agree to be listed, we can add your name under **Com
 See [CITATION.cff](CITATION.cff) for machine-readable metadata.
 
 ```text
-Haghighian, M. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).
+Haghighian, M., & Gharedaghi, A. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).
 Zenodo. https://doi.org/10.5281/zenodo.21206780
 ```
 

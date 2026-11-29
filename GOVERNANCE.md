@@ -27,6 +27,7 @@ No other accounts hold admin or secrets access unless listed here after review. 
 | Role | Who | Responsibility |
 |------|-----|----------------|
 | Repository owner / maintainer | Moslem Haghighian | Merge policy, release tagging, SECURITY contact, Actions secrets, branch/rules settings |
+| Co-author | [Arian Gharedaghi](https://github.com/ariangh001) | Co-author of the reference model & practical guide (see [CITATION.cff](CITATION.cff)) |
 | Contributors | Community (via PR) | Content fixes and improvements per [CONTRIBUTING.md](CONTRIBUTING.md) and [DCO.md](DCO.md) |
 | Readers | Public | Consume documentation; no write access |
 

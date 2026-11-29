@@ -241,7 +241,7 @@ MLSecOps/
 机器可读元数据请参见 [CITATION.cff](CITATION.cff)。
 
 ```text
-Haghighian, M. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).
+Haghighian, M., & Gharedaghi, A. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).
 Zenodo. https://doi.org/10.5281/zenodo.21206780
 ```
 

@@ -5,6 +5,10 @@ type: book
 authors:
   - family-names: Haghighian
     given-names: Moslem
+  - family-names: Gharedaghi
+    given-names: Arian
+    alias: ariangh001
+    website: "https://github.com/ariangh001"
 doi: 10.5281/zenodo.21206780
 repository-code: "https://github.com/MHaghighian/MLSecOps"
 url: "https://doi.org/10.5281/zenodo.21206780"
@@ -27,6 +31,10 @@ preferred-citation:
   authors:
     - family-names: Haghighian
       given-names: Moslem
+    - family-names: Gharedaghi
+      given-names: Arian
+      alias: ariangh001
+      website: "https://github.com/ariangh001"
   title: "MLSecOps Reference Model & Practical Guide"
   version: 2.0.0
   year: 2026
