@@ -268,6 +268,8 @@ This reference model defines an independent operational control architecture cro
 3. Machine-readable **`Evidence Pack`** ([`schemas/`](schemas/README.md)), **`in-toto` v1 / DSSE**, and OPA/Conftest/Witness samples ([`policies/`](policies/README.md))
 4. **Secure-by-Design** blueprints ([Appendix E.7](chapters-en/17-appendix-e-implementation-reference.md#e7-secure-by-design-worked-examples)) & distributed pretraining (`E.1.8`)
 
+![MLSecOps Reference Model & Practical Guide v2.0.0 — Technical Comparison](assets/diagrams/standards-comparison-en.png)
+
 Details in [Chapter 1](chapters-en/01-intro.md#what-this-guide-adds-beyond-isoiec-27090-owasp-openssf-and-nist).
 """,
         encoding="utf-8",

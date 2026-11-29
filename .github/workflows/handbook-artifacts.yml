@@ -40,22 +40,19 @@ jobs:
           pip install -r scripts/requirements-docx.txt
           playwright install --with-deps chromium
 
-      - name: Compile handbook DOCX
-        run: python scripts/build-docx.py --render-mermaid
+      - name: Compile handbook DOCX & PDF (EN, FA, ZH)
+        run: python scripts/build-docx.py --render-mermaid --lang all --pdf
 
-      - name: Convert DOCX to PDF (best effort)
+      - name: Generate handbook SHA-256 checksums
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(dist/*.docx)
+          files=(dist/*.docx dist/*.pdf)
           if [ ${#files[@]} -eq 0 ]; then
-            echo "No DOCX produced under dist/" >&2
+            echo "No DOCX/PDF produced under dist/" >&2
             exit 1
           fi
-          libreoffice --headless --convert-to pdf --outdir dist/ "${files[@]}" || {
-            echo "::warning::PDF conversion failed; DOCX will still be attached"
-          }
-          sha256sum dist/* > dist/HANDBOOK-SHA256SUMS.txt
+          sha256sum "${files[@]}" > dist/HANDBOOK-SHA256SUMS.txt
 
       - name: Upload artifacts to workflow
         uses: actions/upload-artifact@v4

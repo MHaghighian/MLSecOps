@@ -8,7 +8,7 @@
 | [`eval_benchmark.py`](eval_benchmark.py) | 可复现的受控基准测试，跨确定性对抗 CVE 级夹具及良性/多语言夹具测量扫描器的召回率/真正率（Recall/TPR）、误报率（FPR）、延迟（`ms`）以及 Conftest 策略准确率 | `--conftest-bin PATH`、`--json`（另见 [`references/EVALUATION-BENCHMARK.md`](../references/zh/EVALUATION-BENCHMARK.md)） |
 | [`verify_repo.py`](verify_repo.py) | 端到端 QA 套件（工作流 YAML、BOM/版本同步、严格的 Draft 2020-12 证据包与 `in-toto` v1 JSON Schema 验证、章节 YAML/JSON/Mermaid 一致性、发布清单覆盖率、Python `unittest` + 受控基准门禁、扫描器冒烟检查、Conftest 验证/夹具、单遍 `site/` HTML 审计） | `--require-conftest`、`--conftest-bin PATH`、`--with-mkdocs` |
 | [`generate_release_manifest.py`](generate_release_manifest.py) | 针对仓库内容、Schema、策略、脚本、测试、工作流与 `.github/seo/` 生成并验证发布文件 `SHA256SUMS` | `-o SHA256SUMS`、`--verify SHA256SUMS` |
-| [`build-docx.py`](build-docx.py) | 通过 Pandoc 将指南编译为 `dist/MLSecOps-Reference-Model-v{version}.docx` | `--render-mermaid`、`--reference`、`--output`、`--skip-validate` |
+| [`build-docx.py`](build-docx.py) | 通过 Pandoc 与 Playwright 将多语言手册（`EN`、`FA` RTL、`ZH`）编译为 `dist/MLSecOps-Reference-Model-v{version}{,-fa,-zh}.{docx,pdf}` | `--lang {en,fa,zh,all}`、`--pdf`、`--render-mermaid`、`--reference`、`--output`、`--skip-validate` |
 | [`mermaid_to_png.py`](mermaid_to_png.py) | 将 `assets/diagrams/source/*.mmd` 渲染为 PNG 回退图像 | `--force`、`--quiet`、`--keep-temp` |
 | [`restore_mermaid_fences.py`](restore_mermaid_fences.py) | 从 `.mmd` 源文件恢复章节中的内联 Mermaid 代码块 | 参见脚本头部注释 |
 | `gen_example_{a..d}*.py` | 重新生成手工绘制的附录 E.7 SVG 架构/流程图 | `python scripts/gen_example_c_svgs.py --png` |
