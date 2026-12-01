@@ -18,6 +18,6 @@ Or append manually:
 Signed-off-by: Your Name <you@example.com>
 ```
 
-Pull requests without DCO sign-off on all commits will fail the `dco` check.
+Third-party contributor pull requests without DCO sign-off on all commits will fail the `dco` check (repository maintainers editing directly or via the GitHub Web UI and automated dependency bots are exempt).
 
 See also [CONTRIBUTING.md](CONTRIBUTING.md).

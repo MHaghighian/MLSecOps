@@ -1,5 +1,5 @@
-# Require Developer Certificate of Origin (Signed-off-by) on every PR commit.
-# Dependabot / GitHub Actions bot commits are exempt (automated dependency bumps).
+# Require Developer Certificate of Origin (Signed-off-by) on third-party PR commits.
+# Repository maintainers/owners (including GitHub Web UI edits) and automated bots are exempt.
 name: DCO
 
 on:
@@ -19,16 +19,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check DCO sign-off on all PR commits
+      - name: Check DCO sign-off on third-party PR commits
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
           ACTOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
           case "$ACTOR" in
-            dependabot[bot]|dependabot-preview[bot]|github-actions[bot])
-              echo "Skipping DCO for bot PR author: $ACTOR"
+            "$OWNER"|MHaghighian|ariangh001|dependabot[bot]|dependabot-preview[bot]|github-actions[bot])
+              echo "Skipping DCO for repository maintainer/bot PR author: $ACTOR"
               exit 0
               ;;
           esac
