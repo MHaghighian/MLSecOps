@@ -58,7 +58,7 @@ python -m unittest discover -s tests
 python scripts/ai_security_scan.py --mcp schemas/examples/evidence-pack.example.json --pins schemas/examples/evidence-pack.example.json --fail-on HIGH
 ```
 
-`scripts/verify_repo.py` validates workflow YAMLs, UTF-8 encoding (no BOM on `.py`/`.rego`/`.json`/`.js`), `CITATION.cff` ↔ `mkdocs.yml` ↔ `prepare_pages.py` version sync, strict Draft 2020-12 JSON Schema & negative cases (including calendar RFC-3339 date checks), YAML/JSON/Mermaid parity across all chapters, release manifest file coverage, Python unit tests, scanner smoke checks, Conftest pass/fail fixtures, and a single-pass `site/` HTML broken-link/anchor audit. See `.github/workflows/docs-check.yml` for the exact CI job definitions and [scripts README](scripts/README.md) for CLI details.
+`scripts/verify_repo.py` validates workflow YAMLs, UTF-8 encoding (no BOM on `.py`/`.rego`/`.json`/`.js`), `CITATION.cff` ↔ `mkdocs.yml` ↔ `prepare_pages.py` version sync, strict Draft 2020-12 JSON Schema & negative cases (including calendar RFC-3339 date checks), YAML/JSON/Mermaid parity across all chapters, release manifest file coverage, Python unit tests, scanner smoke checks, Conftest pass/fail fixtures, and a single-pass `site/` HTML broken-link/anchor audit. See [scripts README](scripts/README.md) for CLI details.
 
 Optional (Word export) — also needs [Pandoc](https://pandoc.org/) for `scripts/build-docx.py`:
 
@@ -92,10 +92,9 @@ python scripts/build-docx.py
 
 ## Review process
 
-1. Maintainer review for accuracy and consistency  
-2. Link check for internal references  
-3. CI docs build must pass  
-4. Merge when aligned with the current release scope  
+1. Maintainer review for accuracy and consistency
+2. Link and local verification checks pass (`python scripts/verify_repo.py --with-mkdocs`)
+3. Merge when aligned with the current release scope  
 
 ## Security issues in this repo
 
