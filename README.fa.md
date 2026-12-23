@@ -2,7 +2,7 @@
 
 > **زبان‌ها / Languages:** [English (Default)](README.md) · **فارسی (Persian)** · [中文 (简体)](README.zh.md)
 
-> **مدل مرجع و راهنمای عملی متن‌باز MLSecOps برای امنیت هوش مصنوعی، LLM/RAG، هوش مصنوعی عاملی (Agentic AI) و MLOps امن.**
+> **مدل مرجع و راهنمای مهندسی متن‌باز برای امنیت هوش مصنوعی، `LLM`، `RAG`، عامل‌های هوشمند (`Agentic AI`) و `MLOps` امن.**
 
 [![Status](https://img.shields.io/badge/status-stable-blue)](i18n/fa/CHANGELOG.md)
 [![Version](https://img.shields.io/badge/version-v2.0.0-lightgrey)](i18n/fa/CHANGELOG.md)
@@ -12,101 +12,101 @@
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15668/badge)](https://www.bestpractices.dev/projects/15668)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/15668/baseline)](https://www.bestpractices.dev/projects/15668)
 
-**مدل مرجع و راهنمای عملی MLSecOps** یک مدل مرجع و کتابچه راهنمای مهندسی متن‌باز برای **امنیت هوش مصنوعی**، **امنیت یادگیری ماشین** و **MLOps امن** در سراسر چرخه عمر کامل یادگیری ماشین — از داده و آموزش تا استقرار، پایش زمان اجرا، SOC و حاکمیت — است.
+**مدل مرجع و راهنمای عملی MLSecOps** یک کتابچهٔ مهندسی متن‌باز است که نشان می‌دهد چگونه سیستم‌های هوش مصنوعی و یادگیری ماشین را از لحظهٔ گردآوری داده و آموزش مدل تا استقرار، پایش در محیط عملیاتی (`Production`)، پاسخ به رخداد (`SOC`) و حاکمیت سازمانی امن کنیم.
 
-این پروژه یک **مدل کنترل چرخه عمر عملیاتی (`CP 1–10`)**، **طرح‌واره JSON خوانش‌پذیر ماشین برای `Evidence Pack`**، نمونه‌های **Policy-as-Code مبتنی بر OPA/Conftest** برای پذیرش (Admission)، و طرح‌های معماری **Secure-by-Design** را تعریف می‌کند که **امنیت LLM**، **امنیت RAG**، **هوش مصنوعی عاملی**، **MCP**، **امنیت زنجیره تأمین هوش مصنوعی** و الگوهای **DevSecOps** برای سامانه‌های هوش مصنوعی عملیاتی را پوشش می‌دهند. این یک مدل مرجع و راهنمای متن‌باز مستقل است — نه دفترچه راهنمای یک محصول و نه یک استاندارد رسمی OWASP، NIST یا ISO.
+این پروژه یک **مدل کنترل ۱۰ مرحله‌ای (`CP 1–10`)**، **اسکیمای `JSON` برای `Evidence Pack`**، سیاست‌های آمادهٔ **`OPA/Conftest` (`Policy-as-Code`)** برای کنترل پذیرش (`Admission`) و الگوهای معماری **امن در طراحی (`Secure-by-Design`)** ارائه می‌دهد؛ همگی برای سیستم‌های واقعی `LLM`، `RAG`، عامل‌های هوشمند (`Agent`)، پروتکل `MCP`، زنجیرهٔ تأمین مدل و زیرساخت‌های `DevSecOps` متصل به هوش مصنوعی. توجه داشته باشید که این یک پروژهٔ متن‌باز مستقل است — نه مستندات یک محصول تجاری و نه استاندارد رسمی `OWASP`، `NIST` یا `ISO`.
 
-**تازه‌وارد هستید؟** با [راهنمای شروع سریع](GETTING-STARTED.fa.md) (اصطلاحات + مسیرهای نقش‌محور) آغاز کنید. مستقیماً به میانه فصل‌های ۷ یا ۱۲ نپرید.
+**تازه با این مخزن آشنا شده‌اید؟** از [راهنمای شروع سریع](GETTING-STARTED.fa.md) (مرور اصطلاحات اصلی و مسیر مطالعه بر اساس نقش) شروع کنید و مستقیم سراغ میانهٔ فصل‌های ۷ یا ۱۲ نروید.
 
 | | |
 |---|---|
-| **مطالعه آنلاین (توصیه‌شده)** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
-| **مخزن کد منبع** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
+| **نسخهٔ آنلاین (پیشنهادی)** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
+| **مخزن گیت‌هاب** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
 | **نویسندگان** | [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001) |
 | **وب‌سایت نگه‌دارنده** | [mhsec.me](https://mhsec.me) |
-| **آخرین انتشار** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
-| **استناد (DOI)** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
+| **آخرین نسخه** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
+| **استناد (`DOI`)** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
 | **OpenSSF** | [Best Practices Passing](https://www.bestpractices.dev/projects/15668) · [Baseline-2](https://www.bestpractices.dev/projects/15668) |
 
 ---
 
 ## این راهنما برای چه کسانی است؟
 
-مهندسان امنیت، تیم‌های ML/MLOps، معماران و مالکان ریسک که به یک مرجع **عملی MLSecOps** نیاز دارند که در درجه اول با **ISO/IEC 27090:2026** هم‌تراز باشد و در کنار آن MITRE ATLAS، NIST AI RMF / IR 8596، ISO/IEC 42001، OpenSSF Secure MLOps، CSA MAESTRO و OWASP را با کنترل‌های عملیاتی، شواهد و راهنمای استقرار تدریجی در بر بگیرد.
+برای مهندسان امنیت، تیم‌های `ML` و `MLOps`، معماران سیستم و مدیران ریسک که به یک مرجع **عملی و قابل اجرا** برای امنیت هوش مصنوعی نیاز دارند. این راهنما بر پایهٔ استاندارد **`ISO/IEC 27090:2026`** تنظیم شده و با چارچوب‌های `MITRE ATLAS`، `NIST AI RMF / IR 8596`، `ISO/IEC 42001`، `OpenSSF Secure MLOps`، `CSA MAESTRO` و `OWASP` هم‌راستا شده است تا مستقیماً به کنترل‌های واقعی، شواهد ممیزی و برنامهٔ استقرار مرحله‌ای تبدیل شود.
 
 ---
 
 ## این راهنما چه چیزی اضافه می‌کند
 
-این پروژه یک **معماری مرجع و مدل کنترل MLSecOps** مستقل را تعریف می‌کند که با **ISO/IEC 27090:2026**، ISO/IEC 42001، MITRE ATLAS، NIST AI RMF / IR 8596، OpenSSF Secure MLOps، CSA MAESTRO و OWASP نگاشت متقابل شده است. دستاوردهای عملیاتی اصلی آن عبارت‌اند از:
+این پروژه یک **معماری مرجع و مدل کنترل مستقل** ارائه می‌دهد که با استانداردهای **`ISO/IEC 27090:2026`**، `ISO/IEC 42001`، `MITRE ATLAS`، `NIST AI RMF / IR 8596`، `OpenSSF Secure MLOps`، `CSA MAESTRO` و `OWASP` تطبیق داده شده است. چهار دستاورد اصلی آن:
 
-1. **ده نقطه کنترل چرخه عمر (`CP 1–10`)** — یک رشته کنترل پیوسته از آغاز تغییر تا زمان اجرا و SOC  
-2. **تصمیم‌های مسدودکننده انتشار** در نقاط کنترل **۴، ۷ و ۸** (مسدودسازی در `CP 7` در سطح ۲ به بالا) — و به‌صورت جداگانه، یک **نقطه بازرسی یکپارچگی/اصالت اجباری در `CP 9`** که هنگام پذیرش (Admission) به دایجستِ تاییدشده در `CP 8` مقید می‌شود تا شکاف TOCTOU را ببندد  
-3. **`Evidence Pack` قابل ممیزی** به ازای هر انتشار — همراه با طرح‌واره JSON خوانش‌پذیر ماشین ([`schemas/`](schemas/fa/README.md))، نمونه‌های سیاست پذیرش OPA/Conftest و بارهای کاری Kubernetes ([`policies/`](policies/fa/README.md)) و ابزارهای همراه اسکنر ایستا/تضمین کیفیت ([`scripts/`](scripts/README.md) · `tests/`)  
-4. **[مرجع پیاده‌سازی](chapters-fa/17-appendix-e-implementation-reference.md)** — کارت‌های معماری، ماتریس تصمیم، الگوها، کتابچه‌های عملیات (Playbook) و طرح‌های جامع سرتاسری **Secure-by-Design** (`E.7`)
+1. **ده نقطهٔ کنترل چرخهٔ عمر (`CP 1–10`):** زنجیرهٔ پیوسته‌ای از لحظهٔ ثبت تغییر تا استقرار، پایش زمان اجرا و `SOC`.
+2. **تصمیم‌های مسدودکنندهٔ انتشار** در نقاط کنترل **۴، ۷ و ۸** (در سطح بلوغ ۲ به بالا، شکست `CP 7` جلوی انتشار را می‌گیرد) — و جدا از آن، **کنترل اجباری یکپارچگی و اصالت در `CP 9`** که هنگام استقرار، فایل مدل را دقیقاً با هش تاییدشده در `CP 8` مطابقت می‌دهد تا بین لحظهٔ تایید و لحظهٔ اجرا چیزی دست‌کاری یا جابه‌جا نشود (`TOCTOU`).
+3. **`Evidence Pack` قابل ممیزی** برای هر نسخه — همراه با اسکیمای `JSON` ماشین‌خوان ([`schemas/`](schemas/fa/README.md))، سیاست‌های آمادهٔ `OPA/Conftest` برای پذیرش مدل و سرویس‌های `Kubernetes` ([`policies/`](policies/fa/README.md)) و ابزارهای سبک اسکن ایستا و بررسی کیفیت مخزن ([`scripts/`](scripts/README.md) · `tests/`).
+4. **[مرجع پیاده‌سازی](chapters-fa/17-appendix-e-implementation-reference.md):** کارت‌های معماری، ماتریس تصمیم، الگوهای آماده، راهنماهای عملیات (`Playbook`) و چند معماری کامل و پیاده‌سازی‌شده به سبک **امن در طراحی (`Secure-by-Design`)** (`E.7`).
 
-بیشتر بدانید: [فصل ۱ — آنچه این راهنما فراتر از ISO/IEC 27090، OWASP، OpenSSF و NIST اضافه می‌کند](chapters-fa/01-intro.md#این-راهنما-چه-چیزی-فراتر-از-isoiec-27090-owasp-openssf-و-nist-اضافه-میکند). همچنین [راهنمای شروع سریع](GETTING-STARTED.fa.md) را ببینید.
+برای جزئیات بیشتر به [فصل ۱ — آنچه این راهنما فراتر از ISO/IEC 27090، OWASP، OpenSSF و NIST اضافه می‌کند](chapters-fa/01-intro.md#این-راهنما-چه-چیزی-فراتر-از-isoiec-27090-owasp-openssf-و-nist-اضافه-میکند) و [راهنمای شروع سریع](GETTING-STARTED.fa.md) سر بزنید.
 
 ---
 
 ## هم‌افزایی و مقایسه فنی مدل مرجع و راهنمای عملی MLSecOps v2.0.0 با استانداردهای بیرونی
 
-این مخزن **بر پایه** استانداردهای بین‌المللی، کاتالوگ‌های جامعه و ابزارهای امنیتی ساخته شده و هرگز جایگزین آن‌ها نیست. در نقاط هم‌پوشانی، این راهنما **`ISO/IEC 27090:2026`** را به‌عنوان مبنای اصلی قرار می‌دهد و `OWASP`، `MITRE ATLAS`، `CSA`، `OpenSSF`، `NIST` و `Google SAIF` را به‌عنوان مرجع‌های معتبر هم‌تراز می‌کند. استانداردهای بالادستی به‌طور عمدی **مستقل از ابزار و فروشنده** باقی می‌مانند؛ در ادامه اشتراکات، نقاط قوت هر استاندارد و لایه اجرایی اضافه‌شده توسط MLSecOps آمده است.
+این پروژه **روی شانهٔ** استانداردهای بین‌المللی، مرجع‌های جامعه‌محور و ابزارهای تخصصی امنیت ساخته شده و قصد جایگزینی آن‌ها را ندارد. در بخش‌های مشترک، مبنای اصلی **`ISO/IEC 27090:2026`** است و `OWASP`، `MITRE ATLAS`، `CSA`، `OpenSSF`، `NIST` و `Google SAIF` به‌عنوان مراجع مکمل نگاشت شده‌اند. از آنجا که استانداردهای بالادستی به‌طور آگاهانه **مستقل از ابزار و محصول** نوشته می‌شوند، این راهنما لایهٔ عملی و اجراییِ روی آن‌ها را فراهم می‌کند.
 
 ### نقشه فنی مکمل و هم‌افزا (`مدل مرجع و راهنمای عملی MLSecOps v2.0.0` در کنار چارچوب‌های بیرونی)
 
 ![مدل مرجع و راهنمای عملی MLSecOps v2.0.0 — نقشه هم‌افزایی و مقایسه فنی](assets/diagrams/standards-comparison-fa.png)
 
-> نگاشت‌های بندبه‌بند و جدول‌های هم‌ترازی تفصیلی با استانداردها در [`references/fa/STANDARDS-ALIGNMENT.md`](references/fa/STANDARDS-ALIGNMENT.md) و [`references/fa/AARM-ALIGNMENT.md`](references/fa/AARM-ALIGNMENT.md) نگهداری می‌شوند.
+> نگاشت‌های بندبه‌بند و جدول‌های تطبیق دقیق با استانداردها در [`references/fa/STANDARDS-ALIGNMENT.md`](references/fa/STANDARDS-ALIGNMENT.md) و [`references/fa/AARM-ALIGNMENT.md`](references/fa/AARM-ALIGNMENT.md) نگهداری می‌شوند.
 
 ### نقاط قوت صادقانه و محدودیت‌های فعلی
 
-**این مدل مرجع در کجا بیشترین قدرت را دارد:**
-- **مکانیک گیت عملیاتی (`CP 4 / 7 / 8 ↔ CP 9`):** راستی‌آزمایی امنیتی و پذیرش استقرار مقید به دایجست را به‌عنوان قراردادهای قابل اعمال CI/CD در نظر می‌گیرد، نه چک‌لیست‌های متنی.
-- **آرتیفکت‌های همراه اجرایی و انطباق:** طرح‌واره‌های کارآمد Draft 2020-12 در [`schemas/`](schemas/fa/README.md) را با `https://in-toto.io/Statement/v1` متعارف + پوشش **DSSE** (`--emit-intoto` / `--emit-dsse`)، الگوهای گراف اصالت **Witness** (`in-toto/witness`) و **Archivista** ([راهنمای in-toto / Witness / Archivista](references/fa/INTOTO-WITNESS-ARCHIVISTA.md) · [`policies/witness/`](policies/fa/witness-README.md))، پروفایل انطباق رسمی `MLS-*` (`Levels 1–3`)، سیاست‌های آزمایش‌شده OPA/Conftest در [`policies/`](policies/fa/README.md) (بسته شواهد + بارهای کاری استنتاج Kubernetes) و یک اسکنر نمونه هدر/MCP بدون وابستگی ([`scripts/ai_security_scan.py`](scripts/README.md)) که با یک بنچمارک کنترل‌شده ([`references/EVALUATION-BENCHMARK.md`](references/fa/EVALUATION-BENCHMARK.md)) راستی‌آزمایی شده است، ارائه می‌دهد.
-- **گستردگی مدرن در تمام چرخه عمر:** علاوه بر یادگیری ماشین کلاسیک، `Managed-API`، `Pretraining-Distributed` (کلاسترهای `DDP`/`FSDP`/`RLHF`/`DPO` در `E.1.8`)، مدل‌های خودمیزبان، ایزوله‌سازی `KV Cache` (`PromptPeek`/`KV-Cloak`/`VReparo`)، ابطال پشتیبان‌های پایگاه داده برداری (Vector DB)، Docker Model Runner (`E.1.7`) و سنجاق‌کردن ضد Rug-pull برای `MCP09` را پوشش می‌دهد.
+**این مدل مرجع کجا بیشترین کاربرد و قوت را دارد؟**
+- **دروازه‌های اجرایی واقعی (`CP 4 / 7 / 8 ↔ CP 9`):** به‌جای چک‌لیست‌های متنی و دستی، تست امنیتی و تطابق هش هنگام استقرار را به قراردادهای قابل اجرا در `CI/CD` تبدیل می‌کند.
+- **فایل‌ها و الگوهای آمادهٔ اجرا:** اسکیمای استاندارد `Draft 2020-12` در [`schemas/`](schemas/fa/README.md) همراه با قالب `https://in-toto.io/Statement/v1` و پوشش امضای **`DSSE`** (`--emit-intoto` / `--emit-dsse`)، الگوهای ثبت اصالت **`Witness`** (`in-toto/witness`) و **`Archivista`** خصوصی ([راهنمای in-toto / Witness / Archivista](references/fa/INTOTO-WITNESS-ARCHIVISTA.md) · [`policies/witness/`](policies/fa/witness-README.md))، پروفایل انطباق `MLS-*` (سطوح `1` تا `3`)، سیاست‌های تست‌شدهٔ `OPA/Conftest` در [`policies/`](policies/fa/README.md) (هم برای `Evidence Pack` و هم برای سرویس‌های استنتاج `Kubernetes`) و یک اسکنر نمونهٔ بدون وابستگی برای هدر مدل‌ها و `MCP` ([`scripts/ai_security_scan.py`](scripts/README.md)) که روی یک مجموعه آزمون کنترل‌شده ([`references/EVALUATION-BENCHMARK.md`](references/fa/EVALUATION-BENCHMARK.md)) بررسی شده است.
+- **پوشش کامل چرخهٔ عمر مدرن:** علاوه بر یادگیری ماشین کلاسیک، سناریوهای `Managed-API`، پیش‌آموزش و آموزش توزیع‌شده (`Pretraining-Distributed` برای کلاسترهای `DDP`/`FSDP`/`RLHF`/`DPO` در بخش `E.1.8`)، مدل‌های خودمیزبان، ایزوله‌سازی `KV Cache` (`PromptPeek`/`KV-Cloak`/`VReparo`)، پاک‌سازی بک‌آپ‌های دیتابیس برداری (`Vector DB`)، استنتاج محلی با `Docker Model Runner` (`E.1.7`) و پین کردن هش `MCP09` برای جلوگیری از تغییر مخفیانهٔ ابزارها (`Rug Pull`) را هم پوشش می‌دهد.
 
-**محدودیت‌ها و شکاف‌های شناخته‌شده (به‌صورت شفاف و طراحی‌شده):**
-1. **پروژه متن‌باز تک‌نگه‌دارنده:** یک کار مستقل جامعه‌محور است، نه متکی بر اجماع نهادهای استانداردگذار و نه قابل استفاده به‌عنوان ادعای گواهی‌نامه رسمی ISO/OWASP.
-2. **بنچمارک کنترل‌شده در برابر تله‌متری میدانی طولی:** [`scripts/eval_benchmark.py`](scripts/eval_benchmark.py) و بررسی‌های واحد/منفی (`scripts/verify_repo.py`) نرخ یادآوری اسکنر، نبود مثبت کاذب در موارد مرزی گنجانده‌شده و دقت سیاست‌ها را به‌صورت قطعی روی فیکسچرهای ساخته‌شده در کلاس CVE راستی‌آزمایی می‌کنند (`12/12` recall، `0/6` FPR، `7/7` policy fixtures) — و **نه** تله‌متری چندسازمانی و طولی کاهش رخداد در محیط تولید. بررسی‌های نمونه توکار مکمل ابزارهای اختصاصی محیط تولید (`ModelScan`، `Garak`، `Promptfoo`، `Kyverno`، `Gitleaks`) هستند و هرگز جایگزین آن‌ها نمی‌شوند.
-3. **متن دارای حق نشر استانداردها و نگاشت‌های مرزی صرفاً مفهومی:** [هم‌ترازی با استانداردها](references/fa/STANDARDS-ALIGNMENT.md) و [فصل ۱۵](chapters-fa/15-conclusion-appendix.md#پیوست-ارجاع-متقابل-بندهای-isoiec-270902026) استانداردهای **ISO/IEC 27090:2026**، **ISO/IEC 42001**، **OWASP AISVS (`C1–C12`)**، **CSA MAESTRO (`L1–L7`)**، **NIST IR 8596** و **MITRE ATLAS** را بر اساس موضوع بند و نیازمندی نگاشت متقابل می‌کنند؛ متن عینی بندهای ISO/IEC به دلیل حق نشر هرگز بازتولید نمی‌شود و Google SAIF / NIST AI 600-1 در حد پل‌های موضوعی سطح بالا باقی می‌مانند.
-4. **ساخت تراشه سخت‌افزاری ابرمقیاس خارج از دامنه:** در حالی که `E.1.8` امنیت کلاستر GPU چندگرهی خودمدیریت‌شده (ایزوله‌سازی `NCCL`/RoCE، گواهی‌دهی کارگرها، امضای چک‌پوینت و گیت‌های اعتبارسنجی SFT-to-DPO) را پوشش می‌دهد، ساخت سخت‌افزار سیلیکون سفارشی زیربنایی در مرز مسئولیت مشترک ارائه‌دهنده ابر باقی می‌ماند.
+**محدودیت‌ها و کاستی‌های شناخته‌شده (صادقانه و شفاف):**
+1. **پروژهٔ متن‌باز مستقل:** این راهنما حاصل کار یک پروژهٔ جامعه‌محور مستقل است؛ پشتوانهٔ اجماع رسمی نهادهای استانداردگذاری را ندارد و نمی‌توان از آن به‌عنوان مدرک یا گواهی رسمی `ISO`/`OWASP` استفاده کرد.
+2. **آزمون کنترل‌شده در برابر دادهٔ واقعیِ طولانی‌مدت:** اسکریپت [`scripts/eval_benchmark.py`](scripts/eval_benchmark.py) و تست‌های واحد/منفی (`scripts/verify_repo.py`) عملکرد اسکنر، نبود خطای مثبت کاذب روی موارد مرزی انتخاب‌شده و دقت سیاست‌ها را روی سناریوهای آزمایشیِ شبیه‌سازی‌شده (مشابه `CVE`های واقعی) می‌سنجند (`12/12` نرخ شناسایی، `0/6` مثبت کاذب و `7/7` تست سیاست). این اعداد **تله‌متری میدانی چندسازمانی در محیط واقعی نیستند** و اسکنر نمونهٔ داخلی مکمل ابزارهای حرفه‌ای محیط تولید (`ModelScan`، `Garak`، `Promptfoo`، `Kyverno`، `Gitleaks`) است، نه جایگزین آن‌ها.
+3. **محدودیت کپی‌رایت استانداردها و نگاشت‌های مفهومی:** [هم‌ترازی با استانداردها](references/fa/STANDARDS-ALIGNMENT.md) و [فصل ۱۵](chapters-fa/15-conclusion-appendix.md#پیوست-ارجاع-متقابل-بندهای-isoiec-270902026) موضوع بندها و نیازمندی‌های **`ISO/IEC 27090:2026`**، **`ISO/IEC 42001`**، **`OWASP AISVS` (`C1–C12`)**، **`CSA MAESTRO` (`L1–L7`)**، **`NIST IR 8596`** و **`MITRE ATLAS`** را تطبیق می‌دهند. متن اصلی بندهای `ISO/IEC` به دلیل کپی‌رایت در اینجا نقل نمی‌شود و نگاشت `Google SAIF` / `NIST AI 600-1` در سطح مفهومی باقی می‌ماند.
+4. **امنیت سخت‌افزار و تراشه خارج از دامنه است:** بخش `E.1.8` امنیت کلاسترهای `GPU` چندگرهیِ تحت مدیریت خود سازمان (ایزوله‌سازی `NCCL`/`RoCE`، تایید اصالت گره‌ها، امضای چک‌پوینت و گیت‌های اعتبارسنجی `SFT` تا `DPO`) را پوشش می‌دهد؛ اما طراحی و ساخت سخت‌افزار/تراشه در لایهٔ زیرین، همچنان در محدودهٔ مسئولیت ارائه‌دهندهٔ ابر قرار می‌گیرد.
 
 ---
 
 ## موضوعات پوشش‌داده‌شده
 
-| حوزه | فصل‌ها / تمرکز |
+| حوزه | محورها و فصل‌ها |
 |------|------------------|
-| **MLSecOps و مدل‌سازی تهدید** | دامنه، ریسک، تهدیدهای هوش مصنوعی خودگردان |
-| **امنیت داده و حریم خصوصی** | داده‌های آموزش، PII، محرمانگی افزونه‌سازی |
-| **زنجیره تأمین AI / ML** | آرتیفکت‌های مدل، اصالت (Provenance)، امضا |
-| **چرخه عمر امن ML** | ده نقطه کنترل، تصمیم‌های انتشاری که می‌توانید در CI/CD پیاده‌سازی کنید، `Evidence Pack` |
-| **امنیت LLM و RAG** | دروازه (Gateway)، گاردریل‌ها، تزریق پرامپت، ACL بازیابی |
-| **هوش مصنوعی عاملی و MCP** | سیاست ابزار، گیت نیت (Intent Gate)، اجرای محدودشده |
-| **زمان اجرا و SOC** | پایش، کشف، پاسخ به رخداد |
-| **حاکمیت و انطباق** | شواهد، نقشه راه بلوغ، الگوهای Kubernetes |
+| **MLSecOps و مدل‌سازی تهدید** | تعریف دامنه، تحلیل ریسک، تهدیدهای هوش مصنوعی خودمختار |
+| **امنیت داده و حریم خصوصی** | دادهٔ آموزش، `PII`، محرمانگی داده‌های بازیابی‌شده و افزونه‌شده در `RAG` |
+| **زنجیرهٔ تأمین `AI / ML`** | فایل‌های مدل، اصالت و منشأ (`Provenance`)، امضای دیجیتال |
+| **چرخهٔ عمر امن `ML`** | ده نقطهٔ کنترل، تصمیم‌های انتشاری قابل پیاده‌سازی در `CI/CD`، `Evidence Pack` |
+| **امنیت `LLM` و `RAG`** | دروازه (`Gateway`)، گاردریل‌ها، تزریق پرامپت، کنترل دسترسی (`ACL`) در بازیابی |
+| **هوش مصنوعی عاملی و `MCP`** | سیاست دسترسی ابزارها، دروازهٔ نیت (`Intent Gate`)، اجرای محدود و سندباکس‌شده |
+| **زمان اجرا و `SOC`** | پایش مستمر، کشف تهدید، پاسخ به رخداد |
+| **حاکمیت و انطباق** | شواهد ممیزی، نقشهٔ راه بلوغ، الگوهای استقرار در `Kubernetes` |
 
 ---
 
 ## چرا MLSecOps؟
 
-DevSecOps سنتی به‌طور کامل به آرتیفکت‌های مدل، داده‌های آموزش، LLMها، RAG، عامل‌ها یا ریسک‌های زمان اجرای هوش مصنوعی نمی‌پردازد.
+`DevSecOps` سنتی ابزارها و قواعد لازم برای ایمن‌سازی فایل‌های مدل، دادهٔ آموزش، `LLM`ها، سیستم‌های `RAG`، عامل‌های هوشمند و رفتار غیرقطعی زمان اجرا را ندارد.
 
-**MLSecOps** رویه‌های امنیتی موجود را با کنترل‌های ویژه چرخه عمر، تولید شواهد و حاکمیت متمرکز بر هوش مصنوعی گسترش می‌دهد — بدون آنکه جایگزین پلتفرم CI/CD یا MLOps شما شود.
+**`MLSecOps`** همین اصول خوب قبلی را با کنترل‌های ویژهٔ هوش مصنوعی، شواهد ممیزی و حاکمیت چرخهٔ عمر تکمیل می‌کند — بدون آنکه نیاز باشد پلتفرم `CI/CD` یا `MLOps` فعلی خود را عوض کنید.
 
 ---
 
 ## ویژگی‌های کلیدی
 
-- **مدل کنترل چرخه عمر** ده-نقطه‌ای و نقاط تصمیم انتشار (`CP 8` مقید به `CP 9` در زمان پذیرش)  
-- روش‌شناسی **`Evidence Pack`** به ازای هر انتشار — همراه با [`schemas/`](schemas/) خوانش‌پذیر ماشین و نمونه‌های OPA در [`policies/`](policies/)  
-- **[مرجع پیاده‌سازی](chapters-fa/17-appendix-e-implementation-reference.md)** — کارت‌های معماری، الگوها، کتابچه‌های عملیات  
-- **نگاشت تهدید / کنترل / ابزار** ([فصل ۱۲](chapters-fa/12-threat-control-tools-map.md))  
-- امنیت **LLM، RAG، عامل (Agent) و MCP** ([فصل ۷](chapters-fa/07-llm-rag-security.md) · [فصل ۸](chapters-fa/08-agentic-ai-security.md))  
-- **زنجیره تأمین هوش مصنوعی** و امنیت آرتیفکت مدل ([فصل ۵](chapters-fa/05-model-artifact-supply-chain.md))  
-- الگوهای مرجع **Kubernetes** ([فصل ۱۶](chapters-fa/16-kubernetes-deployment-reference.md))  
-- یکپارچگی با SOC، حاکمیت، مطالعات موردی و نقشه راه بلوغ  
+- **مدل کنترل ۱۰ مرحله‌ای** همراه با تصمیم‌های مسدودکنندهٔ انتشار (هش تاییدشده در `CP 8` که هنگام پذیرش در `CP 9` بررسی می‌شود)
+- روش‌شناسی **`Evidence Pack`** برای هر نسخه — همراه با اسکیمای `JSON` در [`schemas/`](schemas/fa/README.md) و سیاست‌های `OPA` در [`policies/`](policies/fa/README.md)
+- **[مرجع پیاده‌سازی](chapters-fa/17-appendix-e-implementation-reference.md)** شامل کارت‌های معماری، الگوهای آماده و راهنماهای عملیات
+- **نگاشت تهدید، کنترل و ابزار** ([فصل ۱۲](chapters-fa/12-threat-control-tools-map.md))
+- امنیت **`LLM`، `RAG`، عامل (`Agent`) و `MCP`** ([فصل ۷](chapters-fa/07-llm-rag-security.md) · [فصل ۸](chapters-fa/08-agentic-ai-security.md))
+- **زنجیرهٔ تأمین هوش مصنوعی** و امنیت فایل‌های مدل ([فصل ۵](chapters-fa/05-model-artifact-supply-chain.md))
+- الگوهای مرجع **`Kubernetes`** ([فصل ۱۶](chapters-fa/16-kubernetes-deployment-reference.md))
+- یکپارچه‌سازی با `SOC`، حاکمیت، مطالعات موردی واقعی و نقشهٔ راه بلوغ
 
 ---
 
@@ -114,30 +114,30 @@ DevSecOps سنتی به‌طور کامل به آرتیفکت‌های مدل، 
 
 | | |
 |---|---|
-| **مطالعه آنلاین** | [وب‌سایت مستندات](https://mhaghighian.github.io/MLSecOps/) — راهنمای کامل، جستجو، فهرست مطالب |
+| **مطالعه آنلاین** | [وب‌سایت مستندات](https://mhaghighian.github.io/MLSecOps/) — راهنمای کامل با جستجو و فهرست |
 | **Markdown** | [فهرست مطالب](chapters-fa/TABLE-OF-CONTENTS.md) · [فصل ۱](chapters-fa/01-intro.md) |
 | **مسیرهای نقش‌محور** | [GETTING-STARTED.fa.md](GETTING-STARTED.fa.md) |
 | **مشارکت** | [CONTRIBUTING.md](CONTRIBUTING.md) · [Issues](https://github.com/MHaghighian/MLSecOps/issues) · [Discussions](https://github.com/MHaghighian/MLSecOps/discussions) |
 
-| نقش | از اینجا شروع کنید |
+| نقش | مسیر پیشنهادی |
 |------|------------|
-| مدیر اجرایی / ریسک | [فصل ۱](chapters-fa/01-intro.md) ← [فصل ۲](chapters-fa/02-scope-risk-threat-model.md) ← [فصل ۱۴](chapters-fa/14-maturity-roadmap.md) |
+| مدیر فنی / مدیر ریسک | [فصل ۱](chapters-fa/01-intro.md) ← [فصل ۲](chapters-fa/02-scope-risk-threat-model.md) ← [فصل ۱۴](chapters-fa/14-maturity-roadmap.md) |
 | مهندس امنیت | [فصل ۲](chapters-fa/02-scope-risk-threat-model.md) ← [فصل ۶](chapters-fa/06-pipeline.md) ← [فصل ۱۲](chapters-fa/12-threat-control-tools-map.md) |
-| ML / MLOps | [فصل ۶](chapters-fa/06-pipeline.md) ← [فصل ۵](chapters-fa/05-model-artifact-supply-chain.md) |
-| LLM / RAG / Agent | [فصل ۷](chapters-fa/07-llm-rag-security.md) ← [فصل ۸](chapters-fa/08-agentic-ai-security.md) |
-| استقرار عملیاتی | [پیوست E](chapters-fa/17-appendix-e-implementation-reference.md) ← [فصل ۶](chapters-fa/06-pipeline.md) |
+| تیم `ML / MLOps` | [فصل ۶](chapters-fa/06-pipeline.md) ← [فصل ۵](chapters-fa/05-model-artifact-supply-chain.md) |
+| تیم `LLM / RAG / Agent` | [فصل ۷](chapters-fa/07-llm-rag-security.md) ← [فصل ۸](chapters-fa/08-agentic-ai-security.md) |
+| استقرار در محیط عملیاتی | [پیوست E](chapters-fa/17-appendix-e-implementation-reference.md) ← [فصل ۶](chapters-fa/06-pipeline.md) |
 
-وضعیت پروژه، نقشه راه و حاکمیت: [GOVERNANCE.md](GOVERNANCE.md) · [DESIGN.md](DESIGN.md) · [CHANGELOG.md](CHANGELOG.md) · [DCO.md](DCO.md).
+وضعیت پروژه، نقشهٔ راه و حاکمیت: [GOVERNANCE.md](GOVERNANCE.md) · [DESIGN.md](DESIGN.md) · [CHANGELOG.md](CHANGELOG.md) · [DCO.md](DCO.md).
 
 ---
 
 ## معماری
 
-چرخه عمر مدیریتی (جزئیات در [فصل ۶](chapters-fa/06-pipeline.md)):
+نمای کلی چرخهٔ عمر کنترلی (جزئیات در [فصل ۶](chapters-fa/06-pipeline.md)):
 
 ![مدل کنترل چرخه عمر MLSecOps — ده نقطه کنترل از آغاز تغییر تا پایش و تصمیم‌های انتشار](assets/diagrams/01-intro_02.png)
 
-**پوشش:** ML کلاسیک · LLM · RAG · APIهای هوش مصنوعی مدیریت‌شده · عامل‌ها · MCP · Shadow AI · زنجیره تأمین · زمان اجرا · SOC · حاکمیت · الگوهای Kubernetes.
+**دامنهٔ پوشش:** `ML` کلاسیک · `LLM` · `RAG` · سرویس‌های `API` مدیریت‌شده · عامل‌ها (`Agents`) · `MCP` · `Shadow AI` · زنجیرهٔ تأمین · زمان اجرا · `SOC` · حاکمیت · الگوهای `Kubernetes`.
 
 ---
 
@@ -148,30 +148,30 @@ DevSecOps سنتی به‌طور کامل به آرتیفکت‌های مدل، 
 | قالب | پیوند |
 |--------|------|
 | **وب‌سایت مستندات** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
-| **Markdown** | `chapters-en/` در این مخزن |
-| **کد منبع (ZIP)** | [آرشیو v2.0.0](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
+| **Markdown** | پوشهٔ `chapters-fa/` (فارسی) و `chapters-en/` (انگلیسی) در همین مخزن |
+| **کد منبع (`ZIP`)** | [آرشیو v2.0.0](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 
-تمامی انتشارها: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases). فایل‌های ازپیش‌ساخته‌شده **DOCX** (و **PDF** در صورت موفقیت تبدیل) به‌علاوه `HANDBOOK-SHA256SUMS.txt` به‌صورت خودکار در تگ‌های جدید `v*.*.*` از طریق [`.github/workflows/handbook-artifacts.yml`](.github/workflows/handbook-artifacts.yml) پیوست می‌شوند؛ برای انتشارهای تاریخی (`v1.1.1`–`v1.3.0`) یا ساخت‌های سفارشی، نسخه Word را به‌صورت محلی بسازید (زیر).
+تمام نسخه‌ها: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases). فایل‌های آمادهٔ **`DOCX`** (و **`PDF`** در صورت موفقیت تبدیل) به‌همراه `HANDBOOK-SHA256SUMS.txt` روی تگ‌های جدید `v*.*.*` از طریق [`.github/workflows/handbook-artifacts.yml`](.github/workflows/handbook-artifacts.yml) منتشر می‌شوند. برای نسخه‌های قدیمی‌تر (`v1.1.1` تا `v1.3.0`) یا خروجی سفارشی می‌توانید نسخهٔ Word را خودتان روی سیستم بسازید.
 
 ### ساخت DOCX توسط خودتان
 
-نسخه چاپی Word را از منابع Markdown تولید کنید:
+تولید نسخهٔ چاپی Word از فایل‌های Markdown:
 
 ```bash
 pip install -r scripts/requirements-docx.txt
 python scripts/build-docx.py --render-mermaid
 ```
 
-**خروجی:** `dist/MLSecOps-Reference-Model-v{version}.docx` (نسخه از [CITATION.cff](CITATION.cff) خوانده می‌شود). در صورت نیاز از Word (یا Pandoc) خروجی PDF بگیرید.
+**خروجی:** `dist/MLSecOps-Reference-Model-v{version}.docx` (نسخه از [CITATION.cff](CITATION.cff) خوانده می‌شود). سپس در صورت نیاز می‌توانید از Word یا `Pandoc` خروجی `PDF` بگیرید.
 
 | گزینه | کاربرد |
 |--------|---------|
-| `--render-mermaid` | رندر کردن PNGهای جاافتاده نمودار از `assets/diagrams/source/*.mmd` (با استفاده از Chrome یا Edge سیستم) |
-| `--reference path/to/file.docx` | جایگزینی الگوی سبک Word |
-| `--output path/to/file.docx` | مسیر خروجی سفارشی |
-| `--skip-validate` | رد کردن بررسی‌های محتوای پس از ساخت |
+| `--render-mermaid` | تبدیل فایل‌های `assets/diagrams/source/*.mmd` به تصاویر `PNG` جاافتاده (با استفاده از Chrome یا Edge سیستم) |
+| `--reference path/to/file.docx` | استفاده از قالب سبک Word دلخواه |
+| `--output path/to/file.docx` | تعیین مسیر خروجی سفارشی |
+| `--skip-validate` | رد کردن بررسی‌های صحت محتوا پس از ساخت |
 
-ساخت از **Pandoc** با الگوی Word پروژه (`scripts/templates/reference.docx` یا دانلود خودکار از [DOCX انتشار v1.0.0](https://github.com/MHaghighian/MLSecOps/releases/download/v1.0.0/MLSecOps-Practical-Reference-Guide-v1.0.0.docx) در اولین اجرا) استفاده می‌کند. جزئیات الگو: [scripts/templates/README.md](scripts/templates/README.md). چک‌لیست نگه‌دارنده: [RELEASING.md](RELEASING.md).
+ساخت فایل توسط **`Pandoc`** با الگوی Word پروژه (`scripts/templates/reference.docx` یا دریافت خودکار از [DOCX نسخهٔ v1.0.0](https://github.com/MHaghighian/MLSecOps/releases/download/v1.0.0/MLSecOps-Practical-Reference-Guide-v1.0.0.docx) در نخستین اجرا) انجام می‌شود. جزئیات: [scripts/templates/README.md](scripts/templates/README.md) و چک‌لیست انتشار: [RELEASING.md](RELEASING.md).
 
 ### بررسی محلی طرح‌واره‌ها، سیاست‌ها و کنترل‌های ایستا
 
@@ -182,7 +182,7 @@ python scripts/verify_repo.py --require-conftest --with-mkdocs
 python scripts/ai_security_scan.py --mcp path/to/mcp.json --pins schemas/examples/evidence-pack.example.json --model path/to/models/
 ```
 
-برای شناسه‌های قاعده (`MCP-*` / `MODEL-*`) به [scripts/README.md](scripts/README.md) و برای نحوه استفاده از سیاست پذیرش به [policies/README.md](policies/fa/README.md) مراجعه کنید.
+برای مشاهدهٔ فهرست قواعد اسکنر (`MCP-*` / `MODEL-*`) به [scripts/README.md](scripts/README.md) و برای راهنمای استفاده از سیاست‌های پذیرش به [policies/README.md](policies/fa/README.md) مراجعه کنید.
 
 ---
 
@@ -190,10 +190,10 @@ python scripts/ai_security_scan.py --mcp path/to/mcp.json --pins schemas/example
 
 | پرسش | پاسخ |
 |----------|--------|
-| **MLSecOps چیست؟** | رویه‌های امنیتی برای چرخه عمر ML/AI — گسترش DevSecOps با کنترل‌های مدل، داده، LLM، RAG، عامل و زمان اجرا. |
-| **آیا این یک سند رسمی OWASP یا NIST است؟** | خیر. به آن چارچوب‌ها ارجاع می‌دهد اما یک راهنمای متن‌باز مستقل است (CC BY-SA 4.0). |
-| **مطالعه را از کجا شروع کنم؟** | [وب‌سایت مستندات](https://mhaghighian.github.io/MLSecOps/) یا [فصل ۱](chapters-fa/01-intro.md). |
-| **چگونه به این اثر استناد کنم؟** | از [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780) یا [CITATION.cff](CITATION.cff) استفاده کنید. |
+| **MLSecOps چیست؟** | مجموعه‌ای از اصول و کنترل‌های امنیتی برای تمام چرخهٔ عمر `ML/AI` — یعنی گسترش `DevSecOps` به داده، مدل، `LLM`، `RAG`، عامل‌ها و زمان اجرا. |
+| **آیا این سند رسمی `OWASP` یا `NIST` است؟** | خیر. با آن‌ها هم‌راستا و نگاشت شده است، اما یک راهنمای متن‌باز مستقل تحت مجوز `CC BY-SA 4.0` است. |
+| **مطالعه را از کجا شروع کنم؟** | [وب‌سایت مستندات](https://mhaghighian.github.io/MLSecOps/)، [راهنمای شروع سریع](GETTING-STARTED.fa.md) یا [فصل ۱](chapters-fa/01-intro.md). |
+| **چگونه به این اثر استناد کنم؟** | از [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780) یا فایل [CITATION.cff](CITATION.cff) استفاده کنید. |
 
 ---
 
@@ -220,21 +220,21 @@ MLSecOps/
 
 ## بازخورد جامعه
 
-از بررسی متخصصان و فعالان این حوزه استقبال می‌کنیم.
+از نقد، بررسی فنی و پیشنهادهای متخصصان این حوزه همیشه استقبال می‌کنیم.
 
-- **اشکال یا خطای تایپی:** [ثبت یک Issue](https://github.com/MHaghighian/MLSecOps/issues)  
-- **پیشنهاد / گفتگو:** [GitHub Discussions](https://github.com/MHaghighian/MLSecOps/discussions)  
-- **Pull request:** [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید  
+- **گزارش خطا یا اشکال:** [ثبت یک Issue](https://github.com/MHaghighian/MLSecOps/issues)
+- **پیشنهاد یا بحث فنی:** [GitHub Discussions](https://github.com/MHaghighian/MLSecOps/discussions)
+- **ارسال Pull Request:** راهنمای [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید
 
-اگر راهنما را بررسی کنید و مایل به درج نامتان باشید، می‌توانیم نام شما را در بخش **بازبین‌های جامعه (Community reviewers)** اضافه کنیم (صرفاً با اجازه شما).
+اگر راهنما را مرور کردید و مایل بودید، می‌توانیم نامتان را (فقط با اجازهٔ خودتان) در فهرست **بازبین‌های جامعه (`Community reviewers`)** ثبت کنیم.
 
-**این پروژه را به اشتراک بگذارید:** پیوند دادن از لینکدین، پست‌های وبلاگ، رشته‌های گفتگوی جامعه OWASP، Dev.to یا ویکی‌های امنیتی داخلی به دیگران کمک می‌کند پروژه را پیدا کنند و دیده شدن جستجو برای `MLSecOps`، `MLSecOps Reference Model` و `MLSecOps Practical Reference Guide` را بهبود می‌بخشد.
+**معرفی پروژه به دیگران:** اگر این منبع برایتان مفید بود، لینک دادن به آن در لینکدین، وبلاگ‌ها یا گروه‌های تخصصی کمک می‌کند مهندسان بیشتری آن را پیدا کنند.
 
 ---
 
 ## استناد به این اثر
 
-برای فراداده خوانش‌پذیر ماشین به [CITATION.cff](CITATION.cff) مراجعه کنید.
+برای فرادادهٔ ساختاریافته به [CITATION.cff](CITATION.cff) مراجعه کنید.
 
 **نویسندگان:** [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001)
 
@@ -247,14 +247,14 @@ Zenodo. https://doi.org/10.5281/zenodo.21206780
 
 ## چارچوب‌های ارجاع‌شده
 
-- **ISO/IEC 27090:2026** (*Cybersecurity — Artificial intelligence (AI) — Addressing security threats and compromises to AI systems*، استاندارد اصلی امنیت هوش مصنوعی)  
-- ISO/IEC 42001 · ISO/IEC 23894 · ISO/IEC 27001 / 27002  
-- MITRE ATLAS  
-- NIST AI RMF · NIST Cyber AI Profile (IR 8596 iprd)  
-- OpenSSF MLSecOps Whitepaper (2025)  
-- CSA MAESTRO & CSA AARM — [هم‌ترازی AARM](references/fa/AARM-ALIGNMENT.md) (زمان اجرای عاملی؛ نگاشت تکمیلی)  
-- OWASP AI Exchange (https://owaspai.org/ — همراه باز جامعه و مشارکت‌کننده در ISO/IEC 27090) · OWASP LLM Top 10 (2025) · OWASP Agentic / MCP · OWASP ML Top 10 (پیش‌نویس)  
-- EU AI Act
+- **ISO/IEC 27090:2026** (*Cybersecurity — Artificial intelligence (AI) — Addressing security threats and compromises to AI systems* — مبنای اصلی امنیت هوش مصنوعی)
+- `ISO/IEC 42001` · `ISO/IEC 23894` · `ISO/IEC 27001 / 27002`
+- `MITRE ATLAS`
+- `NIST AI RMF` · `NIST Cyber AI Profile` (`IR 8596 iprd`)
+- `OpenSSF MLSecOps Whitepaper (2025)`
+- `CSA MAESTRO` & `CSA AARM` — [هم‌ترازی AARM](references/fa/AARM-ALIGNMENT.md) (امنیت زمان اجرای عامل‌ها؛ نگاشت مکمل)
+- `OWASP AI Exchange` (https://owaspai.org/ — همراه باز جامعه و مشارکت‌کننده در `ISO/IEC 27090`) · `OWASP LLM Top 10 (2025)` · `OWASP Agentic / MCP` · `OWASP ML Top 10` (پیش‌نویس)
+- `EU AI Act`
 
 ---
 
@@ -262,9 +262,9 @@ Zenodo. https://doi.org/10.5281/zenodo.21206780
 
 | | |
 |---|---|
-| [CONTRIBUTING.md](CONTRIBUTING.md) | نحوه مشارکت |
-| [LICENSE](LICENSE) | CC BY-SA 4.0 |
-| [SECURITY.md](SECURITY.md) | گزارش مسائل امنیتی در این مخزن |
-| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | استانداردهای جامعه |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | راهنمای مشارکت |
+| [LICENSE](LICENSE) | `CC BY-SA 4.0` |
+| [SECURITY.md](SECURITY.md) | گزارش مشکلات امنیتی مخزن |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | مرامنامهٔ رفتار جامعه |
 
 پرسش‌ها: [Issues](https://github.com/MHaghighian/MLSecOps/issues) · [Discussions](https://github.com/MHaghighian/MLSecOps/discussions).

@@ -2,11 +2,11 @@
 
 این پروژه برای هر کامیت نیازمند [گواهی مبدأ توسعه‌دهنده (Developer Certificate of Origin)](https://developercertificate.org/) است.
 
-با امضا کردن کامیت، تأیید می‌کنید که حق ارائهٔ این مشارکت را تحت مجوز پروژه ([CC BY-SA 4.0](../../LICENSE)) دارید.
+با امضای کامیت، تأیید می‌کنید که حق ارائه این مشارکت را تحت مجوز پروژه ([CC BY-SA 4.0](../../LICENSE)) دارید.
 
 ## نحوهٔ امضای کامیت
 
-یک خط `Signed-off-by` به هر کامیت اضافه کنید (از همان نام و ایمیل هویت Git خود استفاده کنید):
+یک خط `Signed-off-by` به هر کامیت اضافه کنید (با همان نام و ایمیلی که در تنظیمات Git شما ثبت شده است):
 
 ```bash
 git commit -s -m "docs: fix typo in chapter 6"
@@ -18,6 +18,6 @@ git commit -s -m "docs: fix typo in chapter 6"
 Signed-off-by: Your Name <you@example.com>
 ```
 
-Pull Requestهایی که در همهٔ کامیت‌هایشان امضای DCO نداشته باشند، در بررسی `dco` رد خواهند شد.
+Pull Requestهایی که همه کامیت‌هایشان امضای DCO نداشته باشند، در بررسی `dco` رد می‌شوند.
 
 همچنین [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید.

@@ -35,7 +35,7 @@
 - [فهرست سیستم‌های هوش مصنوعی](02-scope-risk-threat-model.md#فهرست-دارایی-سامانههای-هوش-مصنوعی)
 - [انتخاب کنترل‌ها بر اساس مدل تهدید](02-scope-risk-threat-model.md#انتخاب-کنترلها-بر-اساس-مدل-تهدید)
 - [مدیریت ریسک](02-scope-risk-threat-model.md#مدیریت-ریسک)
-  - [جریان کاری تحلیل ریسک MLSecOps](02-scope-risk-threat-model.md#گردشکار-تحلیل-ریسک-mlsecops)
+  - [گردش‌کار تحلیل ریسک MLSecOps](02-scope-risk-threat-model.md#گردشکار-تحلیل-ریسک-mlsecops)
 - [ماتریس سطح حمله](02-scope-risk-threat-model.md#ماتریس-سطح-حمله)
 - [خروجی مورد انتظار از مدل‌سازی تهدید](02-scope-risk-threat-model.md#خروجی-مورد-انتظار-از-مدلسازی-تهدید)
 
@@ -48,7 +48,7 @@
 - [شناسایی مبتنی بر هوش مصنوعی (AI-driven Reconnaissance)](03-threat-landscape.md#شناسایی-مبتنی-بر-هوش-مصنوعی-اثباتشده-الگوهای-فعال)
 - [حرکت جانبی مبتنی بر هوش مصنوعی (AI-driven Lateral Movement)](03-threat-landscape.md#حرکت-جانبی-مبتنی-بر-هوش-مصنوعی-اثباتشده-الگوهای-فعال)
 - [ربایش توان پردازشی هوش مصنوعی (AI Compute Hijacking)](03-threat-landscape.md#ربایش-توان-محاسباتی-هوش-مصنوعی-اثباتشده-الگوهای-فعال)
-- [استخراج خودکار داده (Autonomous Data Exfiltration)](03-threat-landscape.md#استخراج-غیرمجاز-خودمختار-داده-اثباتشده-الگوهای-فعال)
+- [نشت و خروج خودکار داده (Autonomous Data Exfiltration)](03-threat-landscape.md#استخراج-غیرمجاز-خودمختار-داده-اثباتشده-الگوهای-فعال)
 - [تهدیدهای رفتاری زمان اجرا (Runtime Behavioral Threats)](03-threat-landscape.md#تهدیدات-رفتاری-زمان-اجرا-اثباتشده-الگوهای-فعال)
 - [تهدیدهای نوظهور و در مرحله پژوهش (خلاصه)](03-threat-landscape.md#تهدیدات-نوپدید-و-در-مرحله-پژوهش-خلاصه)
 - [ملاحظات مدل‌سازی تهدید MLSecOps](03-threat-landscape.md#ملاحظات-مدلسازی-تهدید-mlsecops)
@@ -60,7 +60,7 @@
 - [اهمیت امنیت داده](04-data-security-privacy.md#اهمیت-امنیت-داده)
 - [کنترل‌های پایه داده](04-data-security-privacy.md#کنترلهای-پایه-داده)
 - [حریم خصوصی](04-data-security-privacy.md#حریم-خصوصی)
-- [طبقه‌بندی داده‌های حساس برای پویش](04-data-security-privacy.md#طبقهبندی-دادههای-حساس-برای-اسکن)
+- [طبقه‌بندی داده‌های حساس برای اسکن](04-data-security-privacy.md#طبقهبندی-دادههای-حساس-برای-اسکن)
 - [حریم خصوصی تفاضلی (Differential Privacy)](04-data-security-privacy.md#حریم-خصوصی-تفاضلی-differential-privacy)
 - [نشت اطلاعات از Embedding](04-data-security-privacy.md#نشت-اطلاعات-از-embedding)
 - [ابزارهای ممیزی حریم خصوصی](04-data-security-privacy.md#ابزارهای-ممیزی-حریم-خصوصی)
@@ -75,7 +75,7 @@
 
 ## فصل ۵: [امنیت مدل، آرتیفکت و زنجیره تأمین](05-model-artifact-supply-chain.md)
 
-- [مدل به عنوان یک دارایی امنیتی](05-model-artifact-supply-chain.md#مدل-به-عنوان-یک-دارایی-امنیتی)
+- [مدل به‌عنوان یک دارایی امنیتی](05-model-artifact-supply-chain.md#مدل-به-عنوان-یک-دارایی-امنیتی)
 - [کنترل‌های امنیت مدل](05-model-artifact-supply-chain.md#کنترلهای-امنیتی-مدل)
 - [حداقل الزامات تاب‌آوری خصمانه (Adversarial Robustness)](05-model-artifact-supply-chain.md#حداقل-الزامات-تابآوری-خصمانه)
 - [تعریف مدل تهدید پیش از آزمون](05-model-artifact-supply-chain.md#تعریف-مدل-تهدید-پیش-از-آزمون)
@@ -85,7 +85,7 @@
 - [رده‌بندی مسموم‌سازی در سراسر چرخه عمر](05-model-artifact-supply-chain.md#ردهبندی-مسمومسازی-در-طول-چرخه-حیات)
 - [مسیرهای سرقت و استخراج مدل](05-model-artifact-supply-chain.md#مسیرهای-سرقت-و-استخراج-مدل)
 - [آسیب‌پذیری‌های زیرساخت MLOps](05-model-artifact-supply-chain.md#آسیبپذیریهای-زیرساخت-mlops)
-- [امنیت زیرساخت به عنوان کد (IaC) برای یادگیری ماشین](05-model-artifact-supply-chain.md#امنیت-زیرساخت-به-عنوان-کد-برای-یادگیری-ماشین)
+- [امنیت زیرساخت به‌عنوان کد (IaC) برای یادگیری ماشین](05-model-artifact-supply-chain.md#امنیت-زیرساخت-به-عنوان-کد-برای-یادگیری-ماشین)
 - [SBOM و AI-BOM](05-model-artifact-supply-chain.md#sbom-و-ai-bom)
 - [معیارهای پذیرش امنیتی](05-model-artifact-supply-chain.md#معیارهای-پذیرش-امنیتی)
 - [اصالت‌سنجی منشأ (Provenance) و امضای دیجیتال](05-model-artifact-supply-chain.md#منشأ-و-امضا)
@@ -116,7 +116,7 @@
 - [برنامه تیم قرمز (Red Team) و توالی آزمون‌های امنیتی](06-pipeline.md#برنامه-تیم-قرمز-و-آهنگ-آزمون-امنیتی)
 - [نکته پیاده‌سازی](06-pipeline.md#یادداشت-پیادهسازی)
 - [قانون طلایی](06-pipeline.md#قاعده-طلایی)
-- [مثال عملی: یک انتشار از میان ده نقطه کنترلی](06-pipeline.md#مثال-عملی-یک-انتشار-در-گذر-از-ده-نقطه-کنترلی)
+- [مثال عملی: عبور یک انتشار از ده نقطه کنترلی](06-pipeline.md#مثال-عملی-یک-انتشار-در-گذر-از-ده-نقطه-کنترلی)
 - [خلاصه عملیاتی](06-pipeline.md#خلاصه-عملیاتی)
 
 ## فصل ۷: [امنیت LLM و RAG](07-llm-rag-security.md)
@@ -133,7 +133,7 @@
 - [دستورالعمل بازنمایه‌سازی (Reindex Playbook)](07-llm-rag-security.md#کتابچه-راهنمای-بازنمایه-سازی)
 - [استقرار بومی ابری (Cloud Native) و چندمستاجری (Multi-Tenant)](07-llm-rag-security.md#استقرار-بومی-ابر-و-چندمستاجری)
 - [امنیت پروتکل زمینه مدل (MCP)](07-llm-rag-security.md#امنیت-پروتکل-زمینه-مدل-mcp)
-- [اگر تنها سه کنترل LLM/RAG قابل پیاده‌سازی باشد](07-llm-rag-security.md#اگر-تنها-سه-کنترل-llmrag-قابل-پیادهسازی-باشد)
+- [اگر تنها امکان پیاده‌سازی سه کنترل LLM/RAG وجود داشته باشد](07-llm-rag-security.md#اگر-تنها-سه-کنترل-llmrag-قابل-پیادهسازی-باشد)
 - [اولویت‌بندی کنترل‌های LLM و RAG](07-llm-rag-security.md#اولویتبندی-کنترلهای-llm-و-rag)
 - [مقاوم‌سازی پیشرفته چندمستاجری](07-llm-rag-security.md#سختسازی-پیشرفته-چندمستاجری)
 - [امنیت `KV Cache`](07-llm-rag-security.md#امنیت-kv-cache)
@@ -142,8 +142,8 @@
 - [تکنیک‌های پیشرفته تزریق پرامپت (Prompt Injection)](07-llm-rag-security.md#تکنیکهای-پیشرفته-تزریق-پرامپت)
 - [تزریق پرامپت مستقیم و غیرمستقیم](07-llm-rag-security.md#تزریق-پرامپت-مستقیم-و-غیرمستقیم)
 - [دفاع در برابر تزریق پرامپت: از فیلترها تا معماری](07-llm-rag-security.md#دفاعهای-تزریق-پرامپت-از-فیلترها-تا-معماری)
-- [حفاظ‌ها (Guardrails)](07-llm-rag-security.md#نگهبانها-guardrails)
-- [محدودیت‌های حفاظ‌ها](07-llm-rag-security.md#محدودیتهای-نگهبانها)
+- [گاردریل‌ها (Guardrails)](07-llm-rag-security.md#نگهبانها-guardrails)
+- [محدودیت‌های گاردریل‌ها](07-llm-rag-security.md#محدودیتهای-نگهبانها)
 - [تزریق مرسوم در سامانه‌های پایین‌دست](07-llm-rag-security.md#تزریق-کلاسیک-در-سامانههای-پاییندستی)
 - [زنجیره تأمین LoRA، PEFT و آداپتورها](07-llm-rag-security.md#lora-peft-و-زنجیره-تامین-آداپتور)
 - [رویکرد راستی‌آزمایی LLM](07-llm-rag-security.md#رویکرد-راستیآزمایی-llm)
@@ -170,7 +170,7 @@
   - [نمونه واقعی مسموم‌سازی زمینه](08-agentic-ai-security.md#نمونه-واقعی-مسمومسازی-بافت)
   - [نمونه مسموم‌سازی تأیید تأمین‌کننده و پرداخت](08-agentic-ai-security.md#نمونه-مسمومسازی-تأیید-پرداخت-و-تأمینکننده)
   - [دستکاری مکالمه](08-agentic-ai-security.md#دستکاری-مکالمه-conversation-manipulation)
-- [مدل استخراج داده](08-agentic-ai-security.md#مدل-نشت-داده-data-exfiltration-model)
+- [مدل نشت و خروج غیرمجاز داده](08-agentic-ai-security.md#مدل-نشت-داده-data-exfiltration-model)
 - [چندعاملی (Multi-Agent)](08-agentic-ai-security.md#چندعاملی-multi-agent)
 - [اصول چندعاملی](08-agentic-ai-security.md#اصول-چندعاملی-multi-agent-principles)
 - [لایه‌های دفاعی عامل](08-agentic-ai-security.md#لایههای-دفاعی-عامل-agent-defense-layers)
@@ -189,7 +189,7 @@
 
 - [چرا ضدالگوها اهمیت دارند](09-anti-patterns.md#چرا-ضدالگوها-اهمیت-دارند)
 - [ضدالگوهای رایج](09-anti-patterns.md#ضدالگوهای-رایج)
-- [مدل بدون اصالت منشأ (Provenance)](09-anti-patterns.md#مدل-بدون-تبار-provenance)
+- [مدل بدون منشأ معتبر (Provenance)](09-anti-patterns.md#مدل-بدون-تبار-provenance)
 - [RAG بدون مرز امنیتی](09-anti-patterns.md#سامانه-rag-بدون-مرز-امنیتی)
 - [عامل بدون کنترل ابزار](09-anti-patterns.md#عامل-agent-بدون-کنترل-ابزار)
 - [آزمون امنیتی یک‌باره](09-anti-patterns.md#آزمون-امنیتی-یکباره)
@@ -213,7 +213,7 @@
 - [عملیات روز دوم (Day-2 Operations)](10-monitoring-soc-ir.md#عملیات-روز-دوم-day-2-operations)
 - [سنجه‌های امنیتی](10-monitoring-soc-ir.md#معیارهای-امنیتی)
 - [اولویت‌بندی کنترل‌های SOC](10-monitoring-soc-ir.md#اولویتبندی-کنترلهای-soc)
-- [اگر تنها سه کنترل SOC/زمان اجرا قابل پیاده‌سازی باشد](10-monitoring-soc-ir.md#اگر-فقط-سه-کنترل-socزمان-اجرا-قابل-پیادهسازی-باشد)
+- [اگر تنها امکان پیاده‌سازی سه کنترل SOC/زمان اجرا وجود داشته باشد](10-monitoring-soc-ir.md#اگر-فقط-سه-کنترل-socزمان-اجرا-قابل-پیادهسازی-باشد)
 - [اصل عملی (SOC/IR)](10-monitoring-soc-ir.md#اصل-عملی)
 - [خلاصه عملی](10-monitoring-soc-ir.md#جمعبندی-عملی)
 
@@ -233,16 +233,16 @@
 - [رابطه با انطباق](11-governance-evidence.md#رابطه-با-انطباق-compliance)
   - [نگاشت عملی الزامات قانون هوش مصنوعی اتحادیه اروپا (سیستم‌های پرریسک) به کنترل‌ها](11-governance-evidence.md#نگاشت-عملی-الزامات-eu-ai-act-سامانههای-پرریسک-به-کنترلها)
   - [نگاشت الزامات قانون هوش مصنوعی اتحادیه اروپا به اجزای بسته شواهد (`Evidence Pack`)](11-governance-evidence.md#نگاشت-الزامات-eu-ai-act-به-اجزای-بسته-شواهد)
-- [سیاست به عنوان کد (Policy-as-Code)](11-governance-evidence.md#سیاست-بهصورت-کد-policy-as-code)
+- [سیاست به‌عنوان کد (Policy-as-Code)](11-governance-evidence.md#سیاست-بهصورت-کد-policy-as-code)
 - [مسئولیت‌ها](11-governance-evidence.md#مسئولیتها)
 - [نقش‌ها و مسئولیت مشترک](11-governance-evidence.md#پرسوناها-و-مسئولیت-مشترک)
 - [ذخیره‌سازی با قابلیت تشخیص دستکاری (Tamper-evident)](11-governance-evidence.md#ذخیرهسازی-آشکارساز-دستکاری-tamper-evident-storage)
 - [اعتبارسنجی امنیتی و تضمین](11-governance-evidence.md#اعتبارسنجی-امنیتی-و-تضمین-assurance)
 - [سنجه‌های تضمین](11-governance-evidence.md#سنجههای-تضمین-assurance-metrics)
 - [الگوی اختیاری امتیازدهی رگرسیون (صرفاً جهت نمایش)](11-governance-evidence.md#الگوی-اختیاری-امتیازدهی-رگرسیون-صرفا-تشریحی)
-- [مجموعه محک حاکمیت (Governance Benchmark Suite)](11-governance-evidence.md#مجموعه-معیار-حاکمیت-governance-benchmark-suite)
+- [مجموعه بنچمارک حاکمیت (Governance Benchmark Suite)](11-governance-evidence.md#مجموعه-معیار-حاکمیت-governance-benchmark-suite)
 - [راستی‌آزمایی (Verification) در برابر اعتبارسنجی (Validation)](11-governance-evidence.md#راستیآزمایی-verification-در-برابر-اعتبارسنجی-validation)
-- [افشای آسیب‌پذیری و منابع هوش تهدید بیرونی](11-governance-evidence.md#افشای-آسیبپذیری-و-منابع-اطلاعات-تهدید-بیرونی)
+- [افشای آسیب‌پذیری و منابع اطلاعات تهدید بیرونی](11-governance-evidence.md#افشای-آسیبپذیری-و-منابع-اطلاعات-تهدید-بیرونی)
 - [اصل عملی (حاکمیت)](11-governance-evidence.md#اصل-عملی)
 
 ## فصل ۱۲: [نگاشت تهدید، کنترل و ابزار](12-threat-control-tools-map.md)
@@ -252,7 +252,7 @@
 - [لایه‌های ابزار](12-threat-control-tools-map.md#لایههای-ابزار)
 - [قابلیت‌ها بر اساس حوزه چرخه عمر](12-threat-control-tools-map.md#قابلیتها-بر-اساس-حوزه-چرخه-عمر)
 - [معماری لایه‌بندی‌شده ابزارها](12-threat-control-tools-map.md#معماری-لایهای-ابزارها)
-- [پیوست: مرجع دستورات ابزارها (اطلاعاتی)](12-threat-control-tools-map.md#پیوست-مرجع-اطلاعرسان-دستورات-ابزارها)
+- [پیوست: مرجع دستورات ابزارها (اطلاع‌رسان)](12-threat-control-tools-map.md#پیوست-مرجع-اطلاعرسان-دستورات-ابزارها)
 - [نگاشت OWASP ML Top 10 به مراحل MLOps](12-threat-control-tools-map.md#نگاشت-owasp-ml-top-10-به-مراحل-mlops)
 - [کارت مرجع تهدید، کنترل و ابزار](12-threat-control-tools-map.md#کارت-مرجع-تهدید-کنترل-و-ابزار)
 - [نگاشت MITRE ATLAS](12-threat-control-tools-map.md#نگاشت-mitre-atlas)
@@ -268,9 +268,9 @@
 - [آسیب‌پذیری‌های MLflow و پلتفرم‌های MLOps](13-case-studies.md#آسیبپذیریهای-mlflow-و-پلتفرم-mlops-رخداد-مستندشده)
 - [ClearML و Confused Learning](13-case-studies.md#پلتفرم-clearml-و-یادگیری-سردرگم-confused-learning-رخداد-مستندشده)
 - [SILENT SABOTAGE (ربات تبدیل HuggingFace)](13-case-studies.md#رخداد-silent-sabotage-ربات-تبدیل-huggingface-رخداد-مستندشده)
-- [اجرای کد از راه دور (RCE) ناشی از دی‌سریال‌سازی در BentoML و LangChain](13-case-studies.md#اجرای-کد-از-راه-دور-rce-ناشی-از-دیسریالسازی-در-bentoml-و-langchain-رخداد-مستندشده)
+- [اجرای کد از راه دور (RCE) ناشی از سریال‌زدایی ناامن در BentoML و LangChain](13-case-studies.md#اجرای-کد-از-راه-دور-rce-ناشی-از-دیسریالسازی-در-bentoml-و-langchain-رخداد-مستندشده)
 - [HuggingFace: مدل‌های ناامن در مقیاس گسترده](13-case-studies.md#پلتفرم-huggingface-مدلهای-ناامن-در-مقیاس-گسترده-رخداد-مستندشده)
-- [الگوی افشای کلید API عامل (نمونه تصویری)](13-case-studies.md#الگوی-افشای-کلید-api-عامل-agent-الگوی-توصیفی)
+- [الگوی افشای کلید API عامل (الگوی توصیفی)](13-case-studies.md#الگوی-افشای-کلید-api-عامل-agent-الگوی-توصیفی)
 - [اجرای کد از راه دور (RCE) مبتنی بر Pickle در مخازن مدل](13-case-studies.md#اجرای-کد-از-راه-دور-مبتنی-بر-pickle-در-مخازن-مدل-رخداد-مستندشده-رده-الگو)
 - [PoisonGPT و زنجیره تأمین هوش مصنوعی](13-case-studies.md#حمله-poisongpt-و-زنجیره-تأمین-هوش-مصنوعی-رخداد-مستندشده-نمایش-پژوهشی)
 - [تزریق پرامپت در سیستم‌های عمومی](13-case-studies.md#تزریق-پرامپت-prompt-injection-در-سامانههای-عمومی-رخداد-مستندشده-رده)
@@ -278,7 +278,7 @@
 - [تزریق پرامپت غیرمستقیم در Copilot و RAG](13-case-studies.md#تزریق-پرامپت-غیرمستقیم-در-copilot-و-rag-رخداد-مستندشده-پژوهش)
 - [ابزارهای هوش مصنوعی درون DevOps](13-case-studies.md#ابزارهای-هوش-مصنوعی-در-devops-الگوی-توصیفی)
 - [RAG در پایگاه دانش سازمانی](13-case-studies.md#سیستم-rag-در-پایگاه-دانش-سازمانی-الگوی-توصیفی)
-- [آزمایشگاه تیم قرمز MCP — الگوی تصویری](13-case-studies.md#آزمایشگاه-تیم-قرمز-mcp-الگوی-توصیفی)
+- [آزمایشگاه تیم قرمز MCP (الگوی توصیفی)](13-case-studies.md#آزمایشگاه-تیم-قرمز-mcp-الگوی-توصیفی)
 - [خلاصه درس‌آموخته‌ها](13-case-studies.md#خلاصه-درسآموختهها)
 - [اصل عملی (مطالعات موردی)](13-case-studies.md#اصل-عملی)
 
@@ -300,7 +300,7 @@
 - [نتیجه‌گیری](15-conclusion-appendix.md#جمعبندی)
 - [اصول کلیدی](15-conclusion-appendix.md#اصول-کلیدی)
 - [چک‌لیست فشرده](15-conclusion-appendix.md#چکلیست-فشرده)
-- [چک‌لیست عملیاتی تولید](15-conclusion-appendix.md#چکلیست-عملیاتی-محیط-تولید)
+- [چک‌لیست عملیاتی محیط تولید](15-conclusion-appendix.md#چکلیست-عملیاتی-محیط-تولید)
   - [حداقل RACI](15-conclusion-appendix.md#ماتریس-raci-حداقلی)
   - [داده و حریم خصوصی](15-conclusion-appendix.md#داده-و-حریم-خصوصی)
   - [مدل و زنجیره تأمین](15-conclusion-appendix.md#مدل-و-زنجیره-تأمین)
@@ -337,11 +337,11 @@
 - [KServe و سروینگ عمومی مدل](16-kubernetes-deployment-reference.md#kserve-و-سرویسدهی-عمومی-مدل)
 - [ایزوله‌سازی GPU و استنتاج اشتراکی](16-kubernetes-deployment-reference.md#جداسازی-gpu-و-استنتاج-اشتراکی)
 - [امنیت زمان اجرا روی کلاستر](16-kubernetes-deployment-reference.md#امنیت-زمان-اجرا-در-خوشه)
-- [کنترل ترافیک خروجی (Egress) برای بارهای کاری عامل‌محور](16-kubernetes-deployment-reference.md#کنترل-ترافیک-خروجی-egress-برای-بارهای-کاری-عاملی)
+- [کنترل ترافیک خروجی (Egress) برای سرویس‌های عامل‌محور](16-kubernetes-deployment-reference.md#کنترل-ترافیک-خروجی-egress-برای-بارهای-کاری-عاملی)
 - [سرورهای MCP روی کوبرنتیز](16-kubernetes-deployment-reference.md#سرورهای-mcp-روی-kubernetes)
 - [نگاشت به نقاط کنترلی چرخه عمر](16-kubernetes-deployment-reference.md#نگاشت-به-نقاط-کنترل-چرخه-عمر)
 - [نمایه ابزارها و مراجع](16-kubernetes-deployment-reference.md#نمایه-ابزارها-و-مراجع)
-- [چک‌لیست حداقل خط مبنا (تولید سطح ۲)](16-kubernetes-deployment-reference.md#چکلیست-حداقل-خط-مبنا-محیط-عملیاتی-سطح-۲)
+- [چک‌لیست حداقل خط مبنا (سطح ۲ عملیاتی)](16-kubernetes-deployment-reference.md#چکلیست-حداقل-خط-مبنا-محیط-عملیاتی-سطح-۲)
 - [خلاصه عملی](16-kubernetes-deployment-reference.md#خلاصه-عملی)
 
 ## پیوست E: [مرجع پیاده‌سازی](17-appendix-e-implementation-reference.md)
@@ -364,7 +364,7 @@
   - [نمونه A: دستیار کدنویسی هوش مصنوعی (عامل، MCP، میزبان IDE)](17-appendix-e-implementation-reference.md#e71-مثال-a-دستیار-کدنویسی-هوش-مصنوعی-عامل-mcp-میزبان-ide)
   - [نمونه B: سرویس ابری RAG چندمستاجری (آپلود و چت‌بات به ازای هر کاربر)](17-appendix-e-implementation-reference.md#e72-مثال-b-rag-چندمستأجره-saas-بارگذاری-و-بات-گفتگوی-بهازای-هر-کاربر)
   - [نمونه C: پلتفرم مدل خودمیزبان (vLLM/KServe روی کوبرنتیز)](17-appendix-e-implementation-reference.md#e73-مثال-c-پلتفرم-مدل-خودمیزبان-vllmkserve-روی-kubernetes)
-  - [نمونه D: وب‌سایت رو به مشتری (چت‌بات RAG و عامل‌های پس‌زمینه)](17-appendix-e-implementation-reference.md#e74-مثال-d-وبسایت-مشتریمحور-بات-گفتگوی-rag-و-عاملهای-پسزمینه)
+  - [نمونه D: وب‌سایت مشتری‌محور (چت‌بات RAG و عامل‌های پس‌زمینه)](17-appendix-e-implementation-reference.md#e74-مثال-d-وبسایت-مشتریمحور-بات-گفتگوی-rag-و-عاملهای-پسزمینه)
 - [خلاصه عملی](17-appendix-e-implementation-reference.md#خلاصه-عملی-practical-summary)
 
 ---
@@ -379,7 +379,7 @@
 | LLM / RAG / عامل | فصل ۷ → فصل ۸ → فصل ۹ |
 | صرفاً API هوش مصنوعی مدیریت‌شده | فصل ۲ (هوش مصنوعی مدیریت‌شده) → فصل ۷ → پیوست D |
 | هوش مصنوعی سایه (Shadow AI) / حاکمیت | فصل ۲ → فصل ۱۱ → فصل ۱۳ (Samsung) → فصل ۹ (ضدالگوها) |
-| امنیت MCP | فصل ۷ → فصل ۸ (ابزارهای MCP) → فصل ۱۲ (ابزارهای پویش) → فصل ۱۳ (آزمایشگاه) |
+| امنیت MCP | فصل ۷ → فصل ۸ (ابزارهای MCP) → فصل ۱۲ (ابزارهای اسکن) → فصل ۱۳ (آزمایشگاه) |
 | عملیات و SOC | فصل ۱۰ → فصل ۱۱ |
 | پیاده‌سازی در محیط تولید | [پیوست E](17-appendix-e-implementation-reference.md) → فصل ۶ → فصل ۱۲ |
-| استقرار کوبرنتیز | فصل ۱۶ (الگوهای معماری؛ زیرساخت به عنوان کد را در کلاستر خود آزمایش کنید) |
+| استقرار کوبرنتیز | فصل ۱۶ (الگوهای معماری؛ زیرساخت به‌عنوان کد را در کلاستر خود آزمایش کنید) |

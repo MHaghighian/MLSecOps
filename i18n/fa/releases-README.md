@@ -2,7 +2,7 @@
 
 آرشیوهای کد منبع، آرتیفکت‌های کامپایل‌شده و مستندات برای **مدل مرجع و راهنمای عملی MLSecOps**.
 
-فایل‌های ازپیش‌ساخته **DOCX** (و **PDF** در صورت موفقیت تبدیل) به‌علاوه `HANDBOOK-SHA256SUMS.txt` به‌صورت خودکار توسط `.github/workflows/handbook-artifacts.yml` به انتشارهای جدید `v*.*.*` پیوست می‌شوند؛ تگ‌های تاریخی `v1.1.1`–`v1.3.0` بدون فایل‌های باینری پیوست‌شده را می‌توان به‌صورت محلی با `python scripts/build-docx.py --render-mermaid` ساخت (ببینید: [README](../../README.fa.md#ساخت-docx-توسط-خودتان)).
+فایل‌های ازپیش‌ساخته **DOCX** (و **PDF** در صورت موفقیت تبدیل) به‌همراه `HANDBOOK-SHA256SUMS.txt` به‌صورت خودکار توسط `.github/workflows/handbook-artifacts.yml` به انتشارهای جدید `v*.*.*` پیوست می‌شوند؛ تگ‌های قدیمی `v1.1.1` تا `v1.3.0` را که فایل باینری پیوست ندارند می‌توان به‌صورت محلی با `python scripts/build-docx.py --render-mermaid` ساخت (مراجعه کنید به: [README](../../README.fa.md#ساخت-docx-توسط-خودتان)).
 
 ## v2.0.0 (کنونی)
 
@@ -11,8 +11,8 @@
 | کد منبع (ZIP) | [v2.0.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 | مارک‌داون / اسکیماها / خط‌مشی‌ها / مراجع / اسکریپت‌ها | `chapters-en/`، `schemas/`، `policies/`، `references/`، `scripts/`، `tests/` در ریشه مخزن |
 | سایت | https://mhaghighian.github.io/MLSecOps/ |
-| نگهدارنده | https://mhsec.me |
-| Zenodo DOI | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (مفهومی؛ DOI نسخه پس از ثبت) |
+| نگه‌دارنده | https://mhsec.me |
+| Zenodo DOI | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (مفهومی؛ DOI نسخه پس از ثبت در Zenodo) |
 
 **انتشار:** https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0
 
@@ -25,8 +25,8 @@
 | کد منبع (ZIP) | [v1.4.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.4.0.zip) |
 | مارک‌داون / اسکیماها / خط‌مشی‌ها / اسکریپت‌ها | `chapters-en/`، `schemas/`، `policies/`، `scripts/`، `tests/` در ریشه مخزن |
 | سایت | https://mhaghighian.github.io/MLSecOps/ |
-| نگهدارنده | https://mhsec.me |
-| Zenodo DOI | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (مفهومی؛ DOI نسخه پس از ثبت) |
+| نگه‌دارنده | https://mhsec.me |
+| Zenodo DOI | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (مفهومی؛ DOI نسخه پس از ثبت در Zenodo) |
 
 **انتشار:** https://github.com/MHaghighian/MLSecOps/releases/tag/v1.4.0
 
@@ -39,8 +39,8 @@
 | کد منبع (ZIP) | [v1.3.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.3.0.zip) |
 | مارک‌داون | `chapters-en/` در ریشه مخزن |
 | سایت | https://mhaghighian.github.io/MLSecOps/ |
-| نگهدارنده | https://mhsec.me |
-| Zenodo DOI | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (مفهومی؛ DOI نسخه پس از ثبت) |
+| نگه‌دارنده | https://mhsec.me |
+| Zenodo DOI | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (مفهومی؛ DOI نسخه پس از ثبت در Zenodo) |
 
 **انتشار:** https://github.com/MHaghighian/MLSecOps/releases/tag/v1.3.0
 
@@ -86,7 +86,7 @@
 
 ## v1.1.2
 
-امن-به‌صورت-ذاتی + معماری تزریق پرامپت (2026-07-25).
+امنیت در طراحی (Secure by Design) + معماری تزریق پرامپت (2026-07-25).
 
 **انتشار:** https://github.com/MHaghighian/MLSecOps/releases/tag/v1.1.2
 
@@ -115,6 +115,6 @@
 
 ## v1.0.0
 
-نخستین انتشار پایدار (2026-07-05). دارایی‌های اختیاری DOCX/PDF برای دانلودهای تاریخی همراه این تگ منتشر شدند.
+نخستین انتشار پایدار (2026-07-05). فایل‌های اختیاری DOCX/PDF برای آرشیو همراه این تگ منتشر شدند.
 
-ببینید: [RELEASE_NOTES.md](RELEASE_NOTES.md) و [CHANGELOG.md](CHANGELOG.md).
+مشاهده کنید: [RELEASE_NOTES.md](RELEASE_NOTES.md) و [CHANGELOG.md](CHANGELOG.md).
