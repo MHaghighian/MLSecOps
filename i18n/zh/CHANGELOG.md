@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-23
+
+### Changed
+
+- **波斯语（`fa`）文档全文润色重写** — 将全部 46 个波斯语文档文件（`README.fa.md`、`GETTING-STARTED.fa.md`、`chapters-fa/01–17`、`TABLE-OF-CONTENTS.md`、`references/fa/`、`policies/fa/`、`schemas/fa/`、`scripts/` 与 `i18n/fa/`）重写为自然流畅的波斯语技术文档，同时完整保留所有标题、锚点、Mermaid/代码块、链接、控制项 ID 与指标。
+- **README 与 CI 工作流精简** — 从 `README.md`、`README.fa.md` 与 `README.zh.md` 移除重复的 Markdown 对比表格（保留本地化对比图与参考文档链接），移除冗余的 `dco.yml` 与 `docs-check.yml` PR 门禁工作流，并同步更新 `CONTRIBUTING.md` 与 `DCO.md`。
+
 ## [2.0.0] — 2026-11-29
 
 ### Added

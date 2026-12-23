@@ -4,6 +4,27 @@ Official releases: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/rel
 
 ---
 
+## v2.0.1 — 2026-12-23
+
+**Persian Documentation Rewrite + README & CI Streamlining** — patch release polishing prose across all 46 Persian (`fa`) documentation files into fluent, idiomatic technical Persian, removing duplicate Markdown comparison tables from EN/FA/ZH READMEs (keeping the localized comparison diagrams), and streamlining repository CI workflows.
+
+**DOI:** concept [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (version DOI updates after Zenodo deposit)
+
+| Format | Link |
+|--------|------|
+| Source (ZIP) | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.1.zip) |
+| Documentation Site (EN / FA / ZH) | https://mhaghighian.github.io/MLSecOps/ |
+| Maintainer | https://mhsec.me |
+| Word / PDF | Attached via Handbook Artifacts workflow on release tags (or `python scripts/build-docx.py --render-mermaid --lang all --pdf`) |
+
+### Highlights
+
+- **Fluent Persian (`fa`) rewrite across 46 files:** completely reworked literal translations into natural Persian engineering prose across `README.fa.md`, `GETTING-STARTED.fa.md`, `chapters-fa/01–17`, `TABLE-OF-CONTENTS.md`, `references/fa/`, `policies/fa/`, `schemas/fa/`, `scripts/`, and `i18n/fa/` with zero broken links/anchors and intact Mermaid/code parity.
+- **Cleaner READMEs (EN / FA / ZH):** removed the two redundant Markdown comparison tables in favor of the localized comparison PNG diagrams and direct references to `STANDARDS-ALIGNMENT.md` and `AARM-ALIGNMENT.md`.
+- **Streamlined CI:** removed `dco.yml` and `docs-check.yml` PR gate workflows and updated `CONTRIBUTING.md` / `DCO.md` (keeping `pages.yml`, `handbook-artifacts.yml`, `release.yml`, and `dependency-audit.yml`).
+
+---
+
 ## v2.0.0 — 2026-11-29
 
 **ISO/IEC 27090:2026 Primary Baseline + `MLS-*` Conformance Profile + `in-toto` / DSSE / Witness / Archivista + Pretraining (`E.1.8`) + Static Scanner & Controlled Benchmark** — elevates **ISO/IEC 27090:2026** as the primary technical AI security baseline, introduces the machine-verifiable `MLS-*` Conformance Profile (`Levels 1–3`, including `MLS-AG-03`) with clause-level cross-walks (`OWASP AISVS v1.01 & 1.02-dev C1–C12 + Appendix C`, `CSA MAESTRO L1–L7`, `ISO/IEC 42001`, `NIST AI RMF`, `MITRE ATLAS`), integrates granular AISVS verification controls across schema/Rego/MCP scanning (`MCP-REF-01`, `MCP-SCHEMADEPTH-01`, `MCP-ELICIT-01`), wraps Evidence Packs in `in-toto` Statement v1 + **DSSE (`application/vnd.in-toto+json`)** alongside **Witness** & **Archivista** provenance workflows, adds distributed pretraining & RLHF/DPO cluster coverage (`Appendix E.1.8`), and ships the hardened `scripts/ai_security_scan.py` static scanner + deterministic `scripts/eval_benchmark.py` benchmark.

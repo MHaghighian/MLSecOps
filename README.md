@@ -5,7 +5,7 @@
 > **Open-source MLSecOps reference model and practical guide for AI security, LLM/RAG, agentic AI, and secure MLOps.**
 
 [![Status](https://img.shields.io/badge/status-stable-blue)](CHANGELOG.md)
-[![Version](https://img.shields.io/badge/version-v2.0.0-lightgrey)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.0.1-lightgrey)](CHANGELOG.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21206780.svg)](https://doi.org/10.5281/zenodo.21206780)
 [![Documentation](https://img.shields.io/badge/docs-mhaghighian.github.io%2FMLSecOps-blue)](https://mhaghighian.github.io/MLSecOps/)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-green.svg)](LICENSE)
@@ -24,7 +24,7 @@ It defines an actionable **lifecycle control model (`CP 1–10`)**, machine-read
 | **Source repository** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
 | **Authors** | [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001) |
 | **Maintainer site** | [mhsec.me](https://mhsec.me) |
-| **Latest release** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
+| **Latest release** | [v2.0.1](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.1) |
 | **Cite (DOI)** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
 | **OpenSSF** | [Best Practices Passing](https://www.bestpractices.dev/projects/15668) · [Baseline-2](https://www.bestpractices.dev/projects/15668) |
 
@@ -143,13 +143,13 @@ Executive lifecycle (detail in [Chapter 6](chapters-en/06-pipeline.md)):
 
 ## Downloads
 
-**Latest release:** **v2.0.0** · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780)
+**Latest release:** **v2.0.1** · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780)
 
 | Format | Link |
 |--------|------|
 | **Documentation site** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **Markdown** | `chapters-en/` in this repository |
-| **Source (ZIP)** | [v2.0.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
+| **Source (ZIP)** | [v2.0.1 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.1.zip) |
 
 All releases: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases). Pre-built **DOCX** (and **PDF** when conversion succeeds) plus `HANDBOOK-SHA256SUMS.txt` are attached automatically on new `v*.*.*` release tags via [`.github/workflows/handbook-artifacts.yml`](.github/workflows/handbook-artifacts.yml); for historical releases (`v1.1.1`–`v1.3.0`) or custom builds, generate Word locally (below).
 
@@ -239,7 +239,7 @@ See [CITATION.cff](CITATION.cff) for machine-readable metadata.
 **Authors:** [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001)
 
 ```text
-Haghighian, M., & Gharedaghi, A. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).
+Haghighian, M., & Gharedaghi, A. (2026). MLSecOps Reference Model & Practical Guide (v2.0.1).
 Zenodo. https://doi.org/10.5281/zenodo.21206780
 ```
 

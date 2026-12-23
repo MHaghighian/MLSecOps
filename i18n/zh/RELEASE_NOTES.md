@@ -4,6 +4,27 @@
 
 ---
 
+## v2.0.1 — 2026-12-23
+
+**波斯语文档全文润色重写 + README 与 CI 工作流精简** — 补丁版本，将全部 46 个波斯语（`fa`）文档文件重写为自然流畅的技术波斯语，从 EN/FA/ZH README 中移除重复的 Markdown 对比表（保留本地化对比图），并精简仓库 CI 工作流。
+
+**DOI：** 概念 DOI [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780)（版本 DOI 将在 Zenodo 存证后更新）
+
+| 格式 | 链接 |
+|--------|------|
+| 源码（ZIP） | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.1.zip) |
+| 文档站点（EN / FA / ZH） | https://mhaghighian.github.io/MLSecOps/ |
+| 维护者 | https://mhsec.me |
+| Word / PDF | 在发布标签上通过 Handbook Artifacts 工作流自动附加（或运行 `python scripts/build-docx.py --render-mermaid --lang all --pdf`） |
+
+### 核心亮点
+
+- **46 个波斯语文件全文润色重写：** 全面优化 `README.fa.md`、`GETTING-STARTED.fa.md`、`chapters-fa/01–17`、`TABLE-OF-CONTENTS.md`、`references/fa/`、`policies/fa/`、`schemas/fa/`、`scripts/` 与 `i18n/fa/` 的行文流畅度，完整保留所有链接、锚点与 Mermaid/代码块。
+- **精简三语 README：** 移除两个重复的 Markdown 对比表格，保留本地化对比图并直接链接至 `STANDARDS-ALIGNMENT.md` 与 `AARM-ALIGNMENT.md`。
+- **精简 CI 工作流：** 移除 `dco.yml` 与 `docs-check.yml` PR 门禁工作流并同步更新 `CONTRIBUTING.md` / `DCO.md`（保留 `pages.yml`、`handbook-artifacts.yml`、`release.yml` 与 `dependency-audit.yml`）。
+
+---
+
 ## v2.0.0 — 2026-11-29
 
 **ISO/IEC 27090:2026 主要基线 + `MLS-*` 一致性配置文件 + `in-toto` / DSSE / Witness / Archivista + 预训练（`E.1.8`）+ 静态扫描器与受控基准测试** — 将 **ISO/IEC 27090:2026** 提升为主要技术 AI 安全基线，引入带有条款级交叉映射（`OWASP AISVS v1.01 & 1.02-dev C1–C12 + Appendix C`、`CSA MAESTRO L1–L7`、`ISO/IEC 42001`、`NIST AI RMF`、`MITRE ATLAS`）的可机读验证 `MLS-*` 一致性配置文件（`Levels 1–3`，含 `MLS-AG-03`），将精细化 AISVS 控制项集成到 Schema/Rego/MCP 扫描中（`MCP-REF-01`、`MCP-SCHEMADEPTH-01`、`MCP-ELICIT-01`），将 Evidence Pack 封装在 `in-toto` Statement v1 + **DSSE（`application/vnd.in-toto+json`）** 中并配套 **Witness** 与 **Archivista** 溯源工作流，新增分布式预训练与 RLHF/DPO 集群覆盖范围（`Appendix E.1.8`），并随附经过加固的 `scripts/ai_security_scan.py` 静态扫描器与确定性 `scripts/eval_benchmark.py` 基准测试。

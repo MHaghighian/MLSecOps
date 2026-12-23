@@ -32,6 +32,7 @@ NON_DOC_GH_LINKS = {
     "releases/v1.3.0-RELEASE-BODY.md": "https://github.com/MHaghighian/MLSecOps/blob/main/releases/v1.3.0-RELEASE-BODY.md",
     "releases/v1.4.0-RELEASE-BODY.md": "https://github.com/MHaghighian/MLSecOps/blob/main/releases/v1.4.0-RELEASE-BODY.md",
     "releases/v2.0.0-RELEASE-BODY.md": "https://github.com/MHaghighian/MLSecOps/blob/main/releases/v2.0.0-RELEASE-BODY.md",
+    "releases/v2.0.1-RELEASE-BODY.md": "https://github.com/MHaghighian/MLSecOps/blob/main/releases/v2.0.1-RELEASE-BODY.md",
     "scripts/README.md": "https://github.com/MHaghighian/MLSecOps/blob/main/scripts/README.md",
     "scripts/README.fa.md": "https://github.com/MHaghighian/MLSecOps/blob/main/scripts/README.fa.md",
     "scripts/README.zh.md": "https://github.com/MHaghighian/MLSecOps/blob/main/scripts/README.zh.md",
@@ -234,7 +235,7 @@ def build_english_docs() -> None:
 
 **Open-source MLSecOps reference model and practical guide for AI security, LLM/RAG, agentic AI, and secure MLOps.**
 
-**v2.0.0** — lifecycle control model (`CP 1–10`), machine-readable Evidence Pack schema + `in-toto` v1 / DSSE envelopes, OPA/Conftest Policy-as-Code + Witness/Archivista suites, zero-dependency static MCP/model scanner (`scripts/ai_security_scan.py`), controlled evaluation benchmark, `MLS-*` conformance profile, ISO/IEC 27090:2026 baseline, and Secure-by-Design blueprints across data, pretraining (`E.1.8`), deployment, runtime, SOC, and governance.
+**v2.0.1** — lifecycle control model (`CP 1–10`), machine-readable Evidence Pack schema + `in-toto` v1 / DSSE envelopes, OPA/Conftest Policy-as-Code + Witness/Archivista suites, zero-dependency static MCP/model scanner (`scripts/ai_security_scan.py`), controlled evaluation benchmark, `MLS-*` conformance profile, ISO/IEC 27090:2026 baseline, and Secure-by-Design blueprints across data, pretraining (`E.1.8`), deployment, runtime, SOC, and governance.
 
 **Authors:** [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001)
 

@@ -4,6 +4,27 @@
 
 ---
 
+## v2.0.1 — 2026-12-23
+
+**بازنویسی کامل و روان مستندات فارسی + ساده‌سازی README و گردش‌کارهای CI** — نسخهٔ اصلاحی (`patch`) شامل بازنویسی حرفه‌ای و طبیعی نثر تمام ۴۶ فایل فارسی، حذف جداول تکراری مقایسه در `README` سه زبان (با حفظ دیاگرام‌های تصویری اختصاصی هر زبان) و ساده‌سازی اکشن‌های مخزن.
+
+**DOI:** مفهومی [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) (DOI نسخه پس از ثبت در Zenodo به‌روزرسانی می‌شود)
+
+| فرمت | پیوند |
+|--------|------|
+| کد منبع (ZIP) | [Source code (zip)](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.1.zip) |
+| سایت مستندات (EN / FA / ZH) | https://mhaghighian.github.io/MLSecOps/ |
+| نگه‌دارنده | https://mhsec.me |
+| Word / PDF | پیوست‌شده از طریق گردش‌کار Handbook Artifacts روی تگ‌های انتشار (یا `python scripts/build-docx.py --render-mermaid --lang all --pdf`) |
+
+### نکات برجسته
+
+- **بازنویسی روان و مهندسی ۴۶ فایل فارسی:** بازنویسی کامل ترجمه‌های خشک به نثر فارسی طبیعی در `README.fa.md`، `GETTING-STARTED.fa.md`، فصل‌های `01–17`، `TABLE-OF-CONTENTS.md`، `references/fa/`، `policies/fa/`، `schemas/fa/`، `scripts/` و `i18n/fa/` با حفظ کامل لینک‌ها، انکرها، بلوک‌های کد و نمودارهای `Mermaid`.
+- **یکدست‌سازی READMEهای سه‌زبانه:** حذف دو جدول تکراری مقایسه و نگه‌داشتن دیاگرام‌های تصویری بومی‌شده به‌همراه ارجاع مستقیم به `STANDARDS-ALIGNMENT.md` و `AARM-ALIGNMENT.md`.
+- **ساده‌سازی CI:** حذف `dco.yml` و `docs-check.yml` و به‌روزرسانی `CONTRIBUTING.md` و `DCO.md` (با حفظ `pages.yml`، `handbook-artifacts.yml`، `release.yml` و `dependency-audit.yml`).
+
+---
+
 ## v2.0.0 — 2026-11-29
 
 **خط مبنای اصلی ISO/IEC 27090:2026 + پروفایل انطباق `MLS-*` + `in-toto` / DSSE / Witness / Archivista + پیش‌آموزش (`E.1.8`) + اسکنر ایستا و بنچمارک کنترل‌شده** — این نسخه استاندارد **ISO/IEC 27090:2026** را به‌عنوان خط مبنای فنی اصلی امنیت هوش مصنوعی تثبیت می‌کند و پروفایل انطباق قابل راستی‌آزمایی ماشینی `MLS-*` (`Levels 1–3` شامل `MLS-AG-03`) را با نگاشت‌های بندبه‌بند (`OWASP AISVS v1.01 & 1.02-dev C1–C12 + Appendix C`، `CSA MAESTRO L1–L7`، `ISO/IEC 42001`، `NIST AI RMF` و `MITRE ATLAS`) معرفی می‌کند. همچنین کنترل‌های جزئی AISVS را در اسکیما، قواعد Rego و اسکن MCP (`MCP-REF-01`، `MCP-SCHEMADEPTH-01`، `MCP-ELICIT-01`) یکپارچه می‌سازد، بسته‌های شواهد را در قالب `in-toto` Statement v1 و **DSSE (`application/vnd.in-toto+json`)** کنار گردش‌کارهای منشأ **Witness** و **Archivista** بسته‌بندی می‌کند، پوشش خوشه‌های پیش‌آموزش توزیع‌شده و RLHF/DPO (`Appendix E.1.8`) را می‌افزاید و اسکنر ایستای سخت‌سازی‌شده `scripts/ai_security_scan.py` به‌همراه بنچمارک قطعی `scripts/eval_benchmark.py` را ارائه می‌دهد.

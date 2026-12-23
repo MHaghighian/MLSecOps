@@ -4,6 +4,13 @@ All notable changes to the MLSecOps Reference Model & Practical Guide are docume
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-23
+
+### Changed
+
+- **Persian (`fa`) full editorial rewrite** — rewrote prose across all 46 Persian documentation files (`README.fa.md`, `GETTING-STARTED.fa.md`, `chapters-fa/01–17`, `TABLE-OF-CONTENTS.md`, `references/fa/`, `policies/fa/`, `schemas/fa/`, `scripts/`, and `i18n/fa/`) into natural, fluent, idiomatic Persian technical writing while preserving all headings, anchors, Mermaid/code blocks, links, control IDs, and metrics.
+- **README & CI workflow cleanup** — removed the two duplicate Markdown comparison tables from `README.md`, `README.fa.md`, and `README.zh.md` (retaining the localized comparison PNG diagrams and reference links), removed redundant `dco.yml` and `docs-check.yml` PR gate workflows, and updated `CONTRIBUTING.md` / `DCO.md` accordingly.
+
 ## [2.0.0] — 2026-11-29
 
 ### Added

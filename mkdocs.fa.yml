@@ -109,7 +109,7 @@ nav:
       - فرآیند انتشار: releasing.md
 
 extra:
-  version: 2.0.0
+  version: 2.0.1
   alternate:
     - name: English
       link: /MLSecOps/
